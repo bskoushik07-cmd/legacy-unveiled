@@ -71,7 +71,7 @@ export function Hero({ active }: { active: boolean }) {
       {/* Copy */}
       <div className="hero-copy relative z-10 flex h-full flex-col items-center justify-end pb-[14vh] text-center">
         <p className="hero-fade mb-6 font-sans text-[10px] font-light tracking-[0.6em] text-gold uppercase opacity-0">
-          The House of Koushik
+          The House of Legacy
         </p>
         <h1 className="overflow-hidden font-serif text-[13vw] leading-[0.95] font-light text-ivory md:text-[7.5vw]">
           <span className="block overflow-hidden">

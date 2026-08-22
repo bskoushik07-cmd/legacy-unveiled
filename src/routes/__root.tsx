@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      { title: "Legacy Jewellers — Fine Jewellery Since 1956" },
       {
         name: "description",
         content:
           "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
       },
-      { name: "author", content: "House of Koushik" },
-      { property: "og:title", content: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      { name: "author", content: "House of Legacy" },
+      { property: "og:title", content: "Legacy Jewellers — Fine Jewellery Since 1956" },
       {
         property: "og:description",
         content:
@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Jost:wght@300;400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;500;600;700;800;900&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap",
       },
     ],
   }),

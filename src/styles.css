@@ -43,9 +43,10 @@
 }
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Georgia", serif;
-  --font-display: "Marcellus", "Georgia", serif;
-  --font-sans: "Jost", "Helvetica Neue", sans-serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", serif;
+  --font-display: "Cinzel", "Italiana", serif;
+  --font-sans: "Plus Jakarta Sans", "Jost", sans-serif;
+  --font-royal: "Cinzel Decorative", "Cinzel", serif;
 }
 
 :root {

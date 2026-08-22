@@ -4,13 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Logo } from "./Logo";
 import { GoldButton } from "./Magnetic";
 import { scrollToSection, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { Calendar } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * The signature moment: maroon closes in, 1956 becomes TODAY,
- * the seal draws its circle, and the site exhales back into ivory.
- */
 export function Finale() {
   const ref = useRef<HTMLElement>(null);
 
@@ -22,7 +19,7 @@ export function Finale() {
           scrollTrigger: {
             trigger: ref.current,
             start: "top top",
-            end: "+=280%",
+            end: "+=200%",
             scrub: 0.8,
             pin: true,
           },
@@ -36,8 +33,7 @@ export function Finale() {
           ref.current?.querySelector(".logo-draw")?.classList.add("animate");
         }, 3.5)
         .fromTo(".finale-word", { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.12, duration: 0.7, ease: "power3.out" }, 3.9)
-        .fromTo(".finale-cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.4)
-        .to(".finale-ivory", { opacity: 1, duration: 1, ease: "power1.inOut" }, 5.0);
+        .fromTo(".finale-cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.4);
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -51,22 +47,38 @@ export function Finale() {
         TODAY
       </span>
 
-      <div className="finale-logo relative z-10 flex flex-col items-center opacity-0">
-        <Logo tone="light" className="h-44 w-44 md:h-52 md:w-52" showLegacy={false} />
-        <h2 className="mt-8 overflow-hidden text-center font-serif text-3xl font-light tracking-wide text-ivory md:text-5xl">
+      <div className="finale-logo relative z-10 flex flex-col items-center px-6 text-center opacity-0">
+        <Logo tone="light" className="h-36 w-36 md:h-48 md:w-48" showLegacy={false} />
+        
+        <p className="mt-4 font-sans text-xs font-medium tracking-[0.4em] text-gold uppercase">
+          ✦ Four Generations of Excellence ✦
+        </p>
+
+        <h2 className="mt-4 max-w-2xl overflow-hidden font-serif text-3xl font-light tracking-wide text-ivory sm:text-4xl md:text-6xl">
           <span className="finale-word inline-block">A&nbsp;LEGACY</span>{" "}
           <span className="finale-word inline-block">THAT</span>{" "}
           <span className="finale-word inline-block italic text-gold-brush">CONTINUES.</span>
         </h2>
-        <div className="finale-cta mt-10 opacity-0">
+
+        <p className="mt-4 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide text-ivory/80">
+          Experience timeless goldsmithing in person. Book a private viewing at our heritage atelier or explore our digital catalogue.
+        </p>
+
+        <div className="finale-cta mt-8 flex flex-wrap items-center justify-center gap-4 opacity-0">
           <GoldButton tone="dark" onClick={() => scrollToSection("#collections")}>
-            Explore the Collection
+            Explore Collections
           </GoldButton>
+          
+          <button
+            onClick={() => scrollToSection("#contact")}
+            className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-maroon-deep/60 px-6 py-3 font-sans text-[11px] font-semibold tracking-[0.3em] text-ivory uppercase transition-all duration-300 hover:border-gold hover:bg-gold hover:text-maroon-ink"
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            <span>Book Appointment</span>
+          </button>
         </div>
       </div>
-
-      {/* final exhale into ivory */}
-      <div className="finale-ivory pointer-events-none absolute inset-0 z-20 bg-ivory opacity-0" />
     </section>
   );
 }
+

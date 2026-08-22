@@ -15,17 +15,18 @@ import { Diamonds } from "@/components/Diamonds";
 import { Silver } from "@/components/Silver";
 import { Finale } from "@/components/Finale";
 import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      { title: "Legacy Jewellers — Fine Jewellery Since 1956" },
       {
         name: "description",
         content:
           "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
       },
-      { property: "og:title", content: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      { property: "og:title", content: "Legacy Jewellers — Fine Jewellery Since 1956" },
       {
         property: "og:description",
         content:
@@ -63,6 +64,7 @@ function Index() {
         <Finale />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

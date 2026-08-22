@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import bridalImg from "@/assets/bridal-editorial.jpg";
 import { GoldButton } from "./Magnetic";
+import { LogoMark } from "./Logo";
 import { scrollToSection, prefersReducedMotion } from "@/lib/smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -88,22 +89,41 @@ export function Bridal() {
       </div>
 
       <div className="relative z-20 grid min-h-[100svh] grid-cols-1 items-center gap-10 px-8 py-24 md:grid-cols-2 md:px-16 lg:px-24">
-        <div className="order-2 md:order-1">
-          <span className="bridal-frame gold-hairline block h-px w-28 origin-left" />
-          <h2 className="mt-8 font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
-            <span className="block overflow-hidden"><span className="bridal-word inline-block">FOR&nbsp;THE</span></span>
-            <span className="block overflow-hidden"><span className="bridal-word inline-block">MOMENTS</span></span>
-            <span className="block overflow-hidden"><span className="bridal-word inline-block">THAT&nbsp;BECOME</span></span>
-            <span className="block overflow-hidden"><span className="bridal-word inline-block italic text-gold-brush">LEGACY</span></span>
-          </h2>
-          <p className="mt-8 max-w-md font-sans text-sm font-light leading-relaxed tracking-wide text-ivory/70">
-            The Bridal Kundan atelier — where a wedding set is begun months before the
-            ceremony, and finished only when it is worthy of being inherited.
-          </p>
-          <div className="mt-10">
-            <GoldButton tone="dark" onClick={() => scrollToSection("#collections")}>
-              Discover Bridal Kundan
-            </GoldButton>
+        
+        {/* Left Copy Block */}
+        <div className="relative order-2 md:order-1">
+          <div className="relative z-10">
+            <span className="bridal-frame gold-hairline block h-px w-28 origin-left" />
+            <span className="mt-4 block font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
+              ✦ BESPOKE BRIDAL ATELIER
+            </span>
+
+            <h2 className="mt-6 font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
+              <span className="block overflow-hidden"><span className="bridal-word inline-block">FOR&nbsp;THE</span></span>
+              <span className="block overflow-hidden"><span className="bridal-word inline-block">MOMENTS</span></span>
+              <span className="block overflow-hidden"><span className="bridal-word inline-block">THAT&nbsp;BECOME</span></span>
+              <span className="block overflow-hidden"><span className="bridal-word inline-block italic text-gold-brush">LEGACY</span></span>
+            </h2>
+            
+            <p className="mt-6 max-w-md font-sans text-sm font-light leading-relaxed tracking-wide text-ivory/80">
+              The Bridal Kundan atelier — where a wedding set is begun months before the
+              ceremony, and finished only when it is worthy of being inherited for generations.
+            </p>
+
+            {/* Specs Row */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-gold/20 py-4 font-sans text-[11px] font-medium tracking-widest text-gold/90">
+              <span>22K PURE GOLD</span>
+              <span className="text-gold/40">•</span>
+              <span>UNCUT NATURAL POLKI</span>
+              <span className="text-gold/40">•</span>
+              <span>240+ HOURS CRAFT</span>
+            </div>
+
+            <div className="mt-8">
+              <GoldButton tone="dark" onClick={() => scrollToSection("#collections")}>
+                Discover Bridal Kundan
+              </GoldButton>
+            </div>
           </div>
         </div>
 
@@ -111,7 +131,7 @@ export function Bridal() {
           <div className="relative overflow-hidden">
             <img
               src={bridalImg}
-              alt="Bride in profile wearing the Koushik Kundan bridal set against royal maroon"
+              alt="Bride in profile wearing the Legacy Kundan bridal set against royal maroon"
               loading="lazy"
               width={1280}
               height={1600}

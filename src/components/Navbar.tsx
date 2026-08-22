@@ -59,7 +59,7 @@ export function Navbar() {
           <button
             onClick={() => go("#top")}
             className="flex items-center gap-3"
-            aria-label="Koushik Jewellers home"
+            aria-label="Legacy Jewellers home"
           >
             <LogoMark
               tone={scrolled ? "dark" : "light"}
@@ -71,7 +71,7 @@ export function Navbar() {
                 scrolled ? "text-maroon" : "text-ivory",
               )}
             >
-              Koushik
+              LEGACY
             </span>
           </button>
 
