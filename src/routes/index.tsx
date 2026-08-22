@@ -50,7 +50,7 @@ function Index() {
       <Cursor />
       <ScrollProgress />
       <Intro onDone={() => setIntroDone(true)} />
-      <Navbar />
+      {introDone && <Navbar />}
       <main>
         <Hero active={introDone} />
         <Era />
