@@ -4,28 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,91 +28,61 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  /* Heritage palette */
+  --color-ivory: var(--ivory);
+  --color-sandstone: var(--sandstone);
+  --color-sandstone-deep: var(--sandstone-deep);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-maroon-ink: var(--maroon-ink);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-emerald-seal: var(--emerald-seal);
+  --color-crimson: var(--crimson);
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  --font-display: "Marcellus", "Georgia", serif;
+  --font-sans: "Jost", "Helvetica Neue", sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 0.25rem;
+  /* Core brand palette */
+  --ivory: oklch(0.965 0.009 88);
+  --sandstone: oklch(0.892 0.032 82);
+  --sandstone-deep: oklch(0.82 0.045 78);
+  --maroon: oklch(0.305 0.093 22);
+  --maroon-deep: oklch(0.245 0.072 22);
+  --maroon-ink: oklch(0.185 0.05 24);
+  --gold: oklch(0.722 0.113 84);
+  --gold-soft: oklch(0.83 0.085 88);
+  --gold-deep: oklch(0.58 0.1 78);
+  --emerald-seal: oklch(0.43 0.08 158);
+  --crimson: oklch(0.47 0.14 27);
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  /* Semantic mapping (ivory light scheme) */
+  --background: var(--ivory);
+  --foreground: var(--maroon-ink);
+  --card: var(--ivory);
+  --card-foreground: var(--maroon-ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--maroon-ink);
+  --primary: var(--maroon);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sandstone);
+  --secondary-foreground: var(--maroon-ink);
+  --muted: var(--sandstone);
+  --muted-foreground: oklch(0.45 0.05 40);
+  --accent: var(--gold);
+  --accent-foreground: var(--maroon-ink);
+  --destructive: var(--crimson);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.58 0.1 78 / 30%);
+  --input: oklch(0.58 0.1 78 / 35%);
+  --ring: var(--gold);
 }
 
 @layer base {
@@ -137,8 +90,163 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background-color: var(--maroon-ink);
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--maroon-ink);
+  }
+
+  /* Hide native cursor when custom cursor is active (fine pointers only) */
+  @media (pointer: fine) {
+    body.custom-cursor,
+    body.custom-cursor a,
+    body.custom-cursor button {
+      cursor: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------- Signature utilities ------- */
+
+/* Cinematic film grain overlay */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Thin antique-gold hairline */
+@utility gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 18%,
+    var(--gold-soft) 50%,
+    var(--gold) 82%,
+    transparent
+  );
+}
+
+/* Brushed antique gold text */
+@utility text-gold-brush {
+  background: linear-gradient(
+    105deg,
+    var(--gold-deep) 0%,
+    var(--gold) 28%,
+    var(--gold-soft) 50%,
+    var(--gold) 72%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Outlined display type */
+@utility text-hollow {
+  -webkit-text-stroke: 1px var(--gold);
+  color: transparent;
+}
+
+@utility text-hollow-ivory {
+  -webkit-text-stroke: 1px oklch(0.965 0.009 88 / 35%);
+  color: transparent;
+}
+
+/* Spotlight sweep that follows the cursor (position via --mx / --my) */
+@utility spotlight {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 40%),
+      oklch(0.95 0.06 90 / 22%),
+      transparent 65%
+    );
+    mix-blend-mode: screen;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 0.6s ease;
+  }
+}
+
+/* Logo stroke drawing */
+.logo-draw path,
+.logo-draw circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.logo-draw.animate path,
+.logo-draw.animate circle {
+  animation: draw-stroke 2.2s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+}
+.logo-draw.animate .draw-delay-1 { animation-delay: 0.25s; }
+.logo-draw.animate .draw-delay-2 { animation-delay: 0.5s; }
+.logo-draw.animate .draw-delay-3 { animation-delay: 0.75s; }
+
+@keyframes draw-stroke {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Slow luxurious float for dust particles */
+@keyframes gold-dust {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.8; }
+  60% { opacity: 0.35; }
+  80% { opacity: 0.7; }
+  50% { transform: translate3d(6px, -42px, 0); }
+}
+
+@utility animate-gold-dust {
+  animation: gold-dust 9s ease-in-out infinite;
+}
+
+/* Nav link gold underline */
+@utility nav-link {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
   }
 }
