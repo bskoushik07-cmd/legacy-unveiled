@@ -36,7 +36,7 @@ export function Cursor() {
     const onOver = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
       if (target) {
-        const kind = target.dataset.cursor ?? "explore";
+        const kind = target.dataset["cursor"] ?? "explore";
         label.textContent = kind === "cta" ? "" : kind.toUpperCase();
         gsap.to(ring, {
           scale: kind === "cta" ? 2.2 : 3.4,
