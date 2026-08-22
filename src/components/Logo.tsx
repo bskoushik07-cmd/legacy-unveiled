@@ -11,11 +11,11 @@ export function Logo({
   animate = false,
   showLegacy = true,
 }: {
-  className?: string;
+  className?: string | undefined;
   /** dark = black monogram for light backgrounds, light = ivory for maroon */
-  tone?: "dark" | "light";
-  animate?: boolean;
-  showLegacy?: boolean;
+  tone?: "dark" | "light" | undefined;
+  animate?: boolean | undefined;
+  showLegacy?: boolean | undefined;
 }) {
   const ink = tone === "dark" ? "oklch(0.185 0.05 24)" : "oklch(0.965 0.009 88)";
   return (
@@ -100,6 +100,6 @@ export function Logo({
   );
 }
 
-export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+export function LogoMark({ className, tone = "dark" }: { className?: string | undefined; tone?: "dark" | "light" | undefined }) {
   return <Logo className={className} tone={tone} showLegacy={false} />;
 }
