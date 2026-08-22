@@ -1,24 +1,68 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { initSmoothScroll } from "@/lib/smooth-scroll";
+import { Cursor } from "@/components/Cursor";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { Navbar } from "@/components/Navbar";
+import { Intro } from "@/components/Intro";
+import { Hero } from "@/components/Hero";
+import { Era } from "@/components/Era";
+import { Legacy } from "@/components/Legacy";
+import { Collections } from "@/components/Collections";
+import { Showcase } from "@/components/Showcase";
+import { Bridal } from "@/components/Bridal";
+import { Diamonds } from "@/components/Diamonds";
+import { Silver } from "@/components/Silver";
+import { Finale } from "@/components/Finale";
+import { Footer } from "@/components/Footer";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      {
+        name: "description",
+        content:
+          "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
+      },
+      { property: "og:title", content: "Koushik Jewellers — Fine Jewellery Since 1956" },
+      {
+        property: "og:description",
+        content:
+          "A cinematic journey through four generations of goldsmithing — from a single workbench in 1956 to today's high jewellery ateliers.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [introDone, setIntroDone] = useState(false);
+
+  useEffect(() => {
+    initSmoothScroll();
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="bg-ivory">
+      <Cursor />
+      <ScrollProgress />
+      <Intro onDone={() => setIntroDone(true)} />
+      {introDone && <Navbar />}
+      <main>
+        <Hero active={introDone} />
+        <Era />
+        <Legacy />
+        <Collections />
+        <Showcase />
+        <Bridal />
+        <Diamonds />
+        <Silver />
+        <Finale />
+      </main>
+      <Footer />
     </div>
   );
 }
