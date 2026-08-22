@@ -58,21 +58,18 @@ export function Navbar() {
           {/* Brand */}
           <button
             onClick={() => go("#top")}
-            className="flex items-center gap-3"
-            aria-label="Legacy Jewellers home"
+            className="flex items-center gap-3.5"
+            aria-label="Lalitha Jewellers home"
           >
             <LogoMark
               tone={scrolled ? "dark" : "light"}
-              className={cn("transition-all duration-700", scrolled ? "h-9 w-9" : "h-12 w-12")}
+              className={cn("transition-all duration-700", scrolled ? "h-12 w-12 md:h-14 md:w-14" : "h-14 w-14 md:h-16 md:w-16")}
             />
-            <span
-              className={cn(
-                "font-display text-sm tracking-[0.3em] uppercase transition-colors duration-700",
-                scrolled ? "text-maroon" : "text-ivory",
-              )}
-            >
-              LEGACY
-            </span>
+            {!scrolled && (
+              <span className="font-display text-base tracking-[0.3em] uppercase text-ivory transition-colors duration-700 font-semibold">
+                LALITHA
+              </span>
+            )}
           </button>
 
           {/* Desktop links */}

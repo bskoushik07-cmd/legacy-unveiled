@@ -20,13 +20,13 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Legacy Jewellers — Fine Jewellery Since 1956" },
+      { title: "Lalitha Jewellers — Fine Jewellery Since 1956" },
       {
         name: "description",
         content:
           "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
       },
-      { property: "og:title", content: "Legacy Jewellers — Fine Jewellery Since 1956" },
+      { property: "og:title", content: "Lalitha Jewellers — Fine Jewellery Since 1956" },
       {
         property: "og:description",
         content:

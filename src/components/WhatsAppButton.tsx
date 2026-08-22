@@ -12,7 +12,7 @@ export function WhatsAppButton() {
           target="_blank"
           rel="noopener noreferrer"
           className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-all duration-500 hover:scale-110 hover:bg-[#20ba5a] active:scale-95"
-          aria-label="Contact Legacy Jewellers on WhatsApp"
+          aria-label="Contact Lalitha Jewellers on WhatsApp"
         >
           {/* Subtle Outer Glow Ring */}
           <span className="absolute -inset-1 rounded-full border border-[#25D366]/40 animate-ping opacity-75" />

@@ -67,9 +67,9 @@ export function Footer() {
           {/* Brand Identity Column */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-4">
-              <LogoMark tone="dark" className="h-14 w-14" />
+              <LogoMark tone="dark" className="h-16 w-16" />
               <div>
-                <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">Legacy</p>
+                <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">Lalitha</p>
                 <p className="mt-0.5 font-sans text-[10px] tracking-[0.45em] text-gold-deep uppercase">
                   Fine Jewellery · Since 1956
                 </p>
@@ -138,8 +138,8 @@ export function Footer() {
 
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-gold-deep shrink-0" />
-                <a href="mailto:concierge@legacyjewellers.com" className="text-gold-deep hover:underline">
-                  concierge@legacyjewellers.com
+                <a href="mailto:concierge@lalithajewellers.com" className="text-gold-deep hover:underline">
+                  concierge@lalithajewellers.com
                 </a>
               </div>
             </div>
@@ -151,7 +151,7 @@ export function Footer() {
         <div className="gold-hairline mt-16 h-px w-full" />
         <div className="mt-6 flex flex-col items-center justify-between gap-4 md:flex-row">
           <p className="font-sans text-[10px] tracking-[0.3em] text-maroon-ink/60 uppercase">
-            © 1956–2026 House of Legacy. All rights reserved.
+            © 1956–2026 House of Lalitha. All rights reserved.
           </p>
           <p className="font-serif text-sm italic text-maroon-ink/70">
             Crafted through four generations of gold.
