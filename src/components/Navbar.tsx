@@ -4,6 +4,7 @@ import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 const LINKS = [
   { label: "Home", href: "#top" },
@@ -39,7 +40,7 @@ export function Navbar() {
 
   const go = (href: string) => {
     setOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(href);
   };
 
   return (
