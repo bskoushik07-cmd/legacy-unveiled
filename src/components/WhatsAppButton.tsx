@@ -1,8 +1,15 @@
 import { MessageCircle } from "lucide-react";
 import { Magnetic } from "./Magnetic";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 export function WhatsAppButton() {
-  const whatsappUrl = "https://wa.me/918884448400?text=Hello%20Legacy%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery.";
+  const { settings } = useStoreSettings();
+  const rawNumber = settings.payment?.whatsappNumber || "918884448400";
+  const sanitizedNumber = rawNumber.replace(/\D/g, "");
+
+  const whatsappUrl = `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(
+    "Hello Lalitha Jewellers, I would like to inquire about fine jewellery and gold schemes.",
+  )}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-[95] flex items-center gap-3">
@@ -12,11 +19,11 @@ export function WhatsAppButton() {
           target="_blank"
           rel="noopener noreferrer"
           className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-all duration-500 hover:scale-110 hover:bg-[#20ba5a] active:scale-95"
-          aria-label="Contact Lalitha Jewellers on WhatsApp"
+          aria-label="Contact Lalitha Jewellers on WhatsApp 8884448400"
         >
           {/* Subtle Outer Glow Ring */}
           <span className="absolute -inset-1 rounded-full border border-[#25D366]/40 animate-ping opacity-75" />
-          
+
           <MessageCircle className="h-7 w-7 fill-white stroke-[#25D366] transition-transform duration-300 group-hover:rotate-12" />
 
           {/* Hover Tooltip Badge */}

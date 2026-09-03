@@ -35,7 +35,12 @@ export function Diamonds() {
           clipPath: "inset(0% 0% 0% 0%)",
           scale: 1,
           ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top bottom", end: "center center", scrub: 0.6 },
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top bottom",
+            end: "center center",
+            scrub: 0.6,
+          },
         },
       );
 
@@ -46,7 +51,12 @@ export function Diamonds() {
           rotateZ: 2,
           yPercent: 4,
           ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
         },
       );
     }, ref);
@@ -96,7 +106,11 @@ export function Diamonds() {
         }}
       />
 
-      <div ref={imgWrapRef} className="relative w-[78vw] max-w-md md:w-[34vw]" data-cursor="explore">
+      <div
+        ref={imgWrapRef}
+        className="relative w-[78vw] max-w-md md:w-[34vw]"
+        data-cursor="explore"
+      >
         <img
           src={diamondImg}
           alt="Solitaire diamond ring catching a single beam of light on deep maroon"

@@ -20,17 +20,16 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lalitha Jewellers — Fine Jewellery Since 1956" },
+      { title: "Lalitha Jewellers — Fine Jewellery & Live Bullion Rates Since 1956" },
       {
         name: "description",
         content:
-          "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
+          "A heritage jewellery house since 1956. Check today's live Gold and Silver rates, explore bridal Kundan, Nakas, diamonds, Italian gold, and hand-engraved silver.",
       },
       { property: "og:title", content: "Lalitha Jewellers — Fine Jewellery Since 1956" },
       {
         property: "og:description",
-        content:
-          "A cinematic journey through four generations of goldsmithing — from a single workbench in 1956 to today's high jewellery ateliers.",
+        content: "Live bullion rates & cinematic journey through four generations of goldsmithing.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

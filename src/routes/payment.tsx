@@ -1,0 +1,503 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { Cursor } from "@/components/Cursor";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { PageHeader } from "@/components/PageHeader";
+import {
+  QrCode,
+  Copy,
+  Check,
+  Building2,
+  ShieldCheck,
+  ArrowRight,
+  MessageCircle,
+  FileCheck,
+  Lock,
+  Sparkles,
+  Smartphone,
+  ExternalLink,
+  CreditCard,
+} from "lucide-react";
+import { fmtCurrency } from "@/components/LiveRatesTicker";
+
+export const Route = createFileRoute("/payment")({
+  head: () => ({
+    meta: [
+      { title: "Official Payment & Remittance Portal — Lalitha Jewellers" },
+      {
+        name: "description",
+        content:
+          "Pay securely via UPI QR Code, Google Pay, PhonePe, or direct NEFT/RTGS bank transfer for bullion orders and monthly gold savings schemes.",
+      },
+      { property: "og:title", content: "Official Payment & Remittance Portal — Lalitha Jewellers" },
+      {
+        property: "og:description",
+        content: "Scan UPI QR code or transfer directly to verified atelier bank accounts.",
+      },
+    ],
+  }),
+  component: PaymentPage,
+});
+
+function PaymentPage() {
+  const { settings } = useStoreSettings();
+  const { payment, rates } = settings;
+
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [customerName, setCustomerName] = useState("");
+  const [transactionRef, setTransactionRef] = useState("");
+  const [paymentAmount, setPaymentAmount] = useState("");
+  const [paymentPurpose, setPaymentPurpose] = useState("Gold Jewellery Purchase");
+
+  const copyToClipboard = (text: string, fieldId: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(fieldId);
+    setTimeout(() => setCopiedField(null), 2500);
+  };
+
+  // WhatsApp verification link
+  const handleWhatsAppVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = encodeURIComponent(
+      `✦ *LALITHA JEWELLERS — PAYMENT VERIFICATION*\n\n` +
+        `• *Customer Name:* ${customerName || "Valued Customer"}\n` +
+        `• *Purpose:* ${paymentPurpose}\n` +
+        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
+        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
+        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
+        `Kindly verify my payment and issue the official stamped receipt. Thank you.`,
+    );
+    window.open(`https://wa.me/${payment.whatsappNumber || "918884448400"}?text=${text}`, "_blank");
+  };
+
+  // Generic fallback QR code if admin has not uploaded a custom QR image yet
+  const fallbackQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=${encodeURIComponent(
+    payment.upiId,
+  )}&pn=${encodeURIComponent(payment.accountName)}&cu=INR`;
+
+  const activeQrCodeUrl = payment.qrCodeUrl || fallbackQrUrl;
+
+  return (
+    <div className="min-h-screen bg-ivory text-maroon-ink grain">
+      <Cursor />
+      <ScrollProgress />
+      <Navbar />
+
+      <PageHeader
+        title="Secure Payment Portal"
+        subtitle="Official UPI QR Code & Atelier Bank Remittance"
+        tag="Verified Remittance"
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "Payment", to: "/payment" },
+        ]}
+      />
+
+      <main className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-20">
+        {/* Security Assurance Banner */}
+        <div className="mb-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-gold/40 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-6 text-ivory shadow-xl sm:flex-row">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold ring-1 ring-gold/40">
+              <ShieldCheck className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-serif text-lg font-medium text-ivory">
+                  Official Atelier Account Verification
+                </span>
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-sans text-[10px] font-semibold text-emerald-300">
+                  ● 100% Encrypted
+                </span>
+              </div>
+              <p className="mt-1 font-sans text-xs font-light text-ivory/75">
+                All transfers directly credited to Lalitha Jewellers Pvt. Ltd. Verified for Bullion,
+                Bespoke Bridal orders, and Swarna Nidhi schemes.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <Link
+              to="/scheme"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-4 py-2 font-sans text-[11px] font-semibold tracking-wider text-gold uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+            >
+              <span>Explore Schemes</span>
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Recommended Online Gateway: Qfix Portal */}
+        <div className="mb-12 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-br from-maroon-deep via-maroon to-maroon-deep p-8 text-ivory shadow-2xl sm:p-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-gold/20 px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-gold uppercase">
+                  ✦ Direct Online Gateway
+                </span>
+                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-sans text-[10px] font-semibold text-emerald-300">
+                  Instant Confirmation
+                </span>
+              </div>
+              <h2 className="mt-3 font-serif text-3xl font-light text-ivory sm:text-4xl">
+                Pay Online via Official <span className="italic text-gold-brush">Qfix Portal</span>
+              </h2>
+              <p className="mt-3 font-sans text-sm font-light leading-relaxed text-ivory/80">
+                Instantly settle payments for gold jewellery, bespoke creations, and Swarna Nidhi
+                monthly instalments using Credit Cards, Debit Cards, Net Banking, or UPI with
+                automated receipt generation.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4 font-sans text-xs text-gold">
+                <span className="flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5" /> 256-Bit SSL Encrypted
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1.5">
+                  <CreditCard className="h-3.5 w-3.5" /> All Cards & Net Banking Supported
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5" /> Direct Merchant Clearance
+                </span>
+              </div>
+            </div>
+
+            <div className="shrink-0">
+              <a
+                href={payment.onlinePortalUrl || "https://form.qfixonline.com/laithamart"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full border-2 border-gold bg-gold px-8 py-4 font-sans text-xs font-bold tracking-[0.2em] text-maroon-ink uppercase shadow-xl transition-all duration-300 hover:bg-transparent hover:text-gold hover:shadow-gold/20"
+              >
+                <span>Proceed to Qfix Portal</span>
+                <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Two-Column Payment Layout */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left Column: QR Code & UPI (5 Cols) */}
+          <div className="lg:col-span-5">
+            <div className="sticky top-28 rounded-3xl border border-gold/30 bg-white p-8 shadow-xl">
+              <div className="text-center">
+                <span className="font-sans text-[10px] font-semibold tracking-[0.4em] text-gold-deep uppercase">
+                  ✦ Instant Mobile Remittance
+                </span>
+                <h2 className="mt-2 font-serif text-2xl font-light text-maroon sm:text-3xl">
+                  Scan & Pay via UPI
+                </h2>
+                <p className="mt-2 font-sans text-xs font-light text-maroon-ink/75">
+                  Scan with Google Pay, PhonePe, Paytm, BHIM, or any banking app.
+                </p>
+              </div>
+
+              {/* QR Code Container */}
+              <div className="relative mx-auto mt-6 aspect-square max-w-[280px] overflow-hidden rounded-2xl border-2 border-gold/50 bg-sandstone/30 p-4 shadow-inner">
+                <img
+                  src={activeQrCodeUrl}
+                  alt="Lalitha Jewellers Official Payment QR Code"
+                  className="h-full w-full object-contain rounded-xl"
+                />
+                <span className="pointer-events-none absolute inset-2 rounded-xl border border-gold/40" />
+              </div>
+
+              {/* UPI ID Pill with Copy */}
+              <div className="mt-6 rounded-xl border border-gold/30 bg-sandstone/40 p-3.5">
+                <span className="block font-sans text-[10px] font-semibold text-maroon-ink/60 uppercase tracking-wider">
+                  Official UPI ID
+                </span>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <span className="font-mono text-sm font-semibold text-maroon">
+                    {payment.upiId}
+                  </span>
+                  <button
+                    onClick={() => copyToClipboard(payment.upiId, "upi")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-white px-3 py-1 font-sans text-[11px] font-medium text-maroon-ink transition-colors hover:bg-gold hover:text-maroon-ink"
+                  >
+                    {copiedField === "upi" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="text-emerald-700">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile Deep Link */}
+              <div className="mt-4 text-center">
+                <a
+                  href={`upi://pay?pa=${encodeURIComponent(payment.upiId)}&pn=${encodeURIComponent(
+                    payment.accountName,
+                  )}&cu=INR`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon bg-maroon py-3 font-sans text-xs font-semibold tracking-wider text-ivory uppercase shadow-md transition-colors hover:bg-maroon-deep md:hidden"
+                >
+                  <Smartphone className="h-4 w-4 text-gold" />
+                  <span>Open in UPI App</span>
+                </a>
+              </div>
+
+              {/* Qfix Portal Direct Link Button */}
+              <div className="mt-3 text-center">
+                <a
+                  href={payment.onlinePortalUrl || "https://form.qfixonline.com/laithamart"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/40 bg-sandstone/60 py-3 font-sans text-xs font-semibold tracking-wider text-maroon uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 text-gold-deep" />
+                  <span>Open Qfix Online Portal</span>
+                </a>
+              </div>
+
+              <div className="mt-6 border-t border-gold/20 pt-4 text-center">
+                <span className="font-sans text-[10px] text-maroon-ink/60">
+                  Beneficiary: {payment.accountName}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Bank NEFT/RTGS & Verification (7 Cols) */}
+          <div className="space-y-8 lg:col-span-7">
+            {/* Bank Details Card */}
+            <div className="rounded-3xl border border-gold/30 bg-white p-8 shadow-sm">
+              <div className="flex items-center justify-between border-b border-gold/20 pb-4">
+                <div className="flex items-center gap-3">
+                  <Building2 className="h-6 w-6 text-gold-deep" />
+                  <div>
+                    <h3 className="font-serif text-2xl font-light text-maroon">
+                      Bank Transfer (NEFT / RTGS / IMPS)
+                    </h3>
+                    <p className="font-sans text-xs text-maroon-ink/70">
+                      Recommended for high-value purchases, bullion bars, and advance bookings.
+                    </p>
+                  </div>
+                </div>
+                <span className="hidden sm:inline-block rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-semibold text-maroon uppercase">
+                  Direct Bank Remittance
+                </span>
+              </div>
+
+              <div className="mt-6 divide-y divide-gold/15">
+                {/* Account Name */}
+                <div className="flex items-center justify-between py-3.5">
+                  <div>
+                    <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
+                      Account Name
+                    </span>
+                    <p className="font-serif text-base font-semibold text-maroon-ink">
+                      {payment.accountName}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard(payment.accountName, "name")}
+                    className="rounded p-2 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
+                    title="Copy Account Name"
+                  >
+                    {copiedField === "name" ? (
+                      <Check className="h-4 w-4 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Bank Name & Branch */}
+                <div className="flex items-center justify-between py-3.5">
+                  <div>
+                    <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
+                      Bank & Branch
+                    </span>
+                    <p className="font-serif text-base font-semibold text-maroon-ink">
+                      {payment.bankName} — {payment.branch}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() =>
+                      copyToClipboard(`${payment.bankName}, ${payment.branch}`, "bank")
+                    }
+                    className="rounded p-2 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
+                    title="Copy Bank"
+                  >
+                    {copiedField === "bank" ? (
+                      <Check className="h-4 w-4 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Account Number */}
+                <div className="flex items-center justify-between py-3.5">
+                  <div>
+                    <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
+                      Account Number
+                    </span>
+                    <p className="font-mono text-lg font-bold text-maroon">
+                      {payment.accountNumber}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard(payment.accountNumber, "acc")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
+                  >
+                    {copiedField === "acc" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="text-emerald-700">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy Acc No</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* IFSC Code */}
+                <div className="flex items-center justify-between py-3.5">
+                  <div>
+                    <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
+                      IFSC Code
+                    </span>
+                    <p className="font-mono text-lg font-bold text-maroon">{payment.ifscCode}</p>
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard(payment.ifscCode, "ifsc")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
+                  >
+                    {copiedField === "ifsc" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="text-emerald-700">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy IFSC</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {payment.instructions && (
+                <div className="mt-6 rounded-xl border border-gold/30 bg-amber-50/50 p-4 text-xs text-maroon-ink/80">
+                  <span className="font-semibold text-maroon">Important Note: </span>
+                  {payment.instructions}
+                </div>
+              )}
+            </div>
+
+            {/* Payment Receipt Submission Form */}
+            <div className="rounded-3xl border border-gold/30 bg-white p-8 shadow-sm">
+              <div className="flex items-center gap-3 border-b border-gold/20 pb-4">
+                <MessageCircle className="h-6 w-6 text-[#25D366]" />
+                <div>
+                  <h3 className="font-serif text-2xl font-light text-maroon">
+                    Instant Receipt & Verification via WhatsApp (8884448400)
+                  </h3>
+                  <p className="font-sans text-xs text-maroon-ink/70">
+                    After completing payment, submit your transaction ID to receive an official
+                    stamped invoice.
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleWhatsAppVerify} className="mt-6 space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Your Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Rajesh Kumar"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Amount Paid (₹)
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      placeholder="e.g. 5000"
+                      value={paymentAmount}
+                      onChange={(e) => setPaymentAmount(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Payment Purpose
+                    </label>
+                    <select
+                      value={paymentPurpose}
+                      onChange={(e) => setPaymentPurpose(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:outline-none"
+                    >
+                      <option value="Swarna Nidhi Scheme Monthly Installment">
+                        Swarna Nidhi Scheme Monthly Installment
+                      </option>
+                      <option value="Gold Bullion Order">Gold Bullion Order</option>
+                      <option value="Bridal Jewellery Advance">Bridal Jewellery Advance</option>
+                      <option value="Silver Articles Purchase">Silver Articles Purchase</option>
+                      <option value="Custom Order Deposit">Custom Order Deposit</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Transaction Reference / UTR Number
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="12-digit UTR or UPI Ref ID"
+                      value={transactionRef}
+                      onChange={(e) => setTransactionRef(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3.5 font-sans text-xs font-semibold tracking-widest text-white uppercase shadow-md transition-all hover:bg-[#1EBE5D] hover:shadow-lg"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Send Confirmation to WhatsApp (8884448400)</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+}

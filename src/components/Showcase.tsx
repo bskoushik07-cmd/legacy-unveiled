@@ -1,74 +1,81 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import earringImg from "@/assets/product-earring.jpg";
-import bangleImg from "@/assets/product-bangle.jpg";
 import { prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
+import { getSectionImage } from "@/lib/assets-map";
+import { Link } from "@tanstack/react-router";
+import { Gem } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PIECES = [
   {
-    image: earringImg,
+    id: "showcaseEarring",
     alt: "Kundan earring with ruby drop suspended in warm light",
     name: "The Heirloom Earring",
     spec: "Polki · Ruby · 22k Gold",
     no: "Atelier Nº 07",
     rotate: -3,
+    route: "/collections",
   },
   {
-    image: bangleImg,
+    id: "showcaseBangle",
     alt: "Carved antique gold kada bangle with engraved heritage pattern",
     name: "The Heritage Kada",
     spec: "Hand-engraved · 22k Gold",
     no: "Atelier Nº 12",
     rotate: 3,
+    route: "/collections",
   },
 ];
 
 /** Atelier showcase — pieces rotate and draw the light as you scroll and hover. */
 export function Showcase() {
   const ref = useRef<HTMLElement>(null);
+  const { settings } = useStoreSettings();
+  const showImages = settings.display.showImages;
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".piece").forEach((piece, i) => {
-        const dir = i % 2 === 0 ? -1 : 1;
-        gsap.fromTo(
-          piece.querySelector(".piece-img"),
-          { rotateZ: 4 * dir, scale: 1.08 },
-          {
-            rotateZ: -4 * dir,
-            scale: 1,
-            ease: "none",
-            scrollTrigger: { trigger: piece, start: "top bottom", end: "bottom top", scrub: 0.8 },
-          },
-        );
-        gsap.fromTo(
-          piece.querySelector(".piece-frame"),
-          { opacity: 0, scale: 1.06 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 1.2,
-            ease: "power2.out",
-            scrollTrigger: { trigger: piece, start: "top 65%" },
-          },
-        );
-        gsap.fromTo(
-          piece.querySelectorAll(".piece-reveal"),
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: piece, start: "top 60%" },
-          },
-        );
-      });
+      if (showImages) {
+        gsap.utils.toArray<HTMLElement>(".piece").forEach((piece, i) => {
+          const dir = i % 2 === 0 ? -1 : 1;
+          const img = piece.querySelector(".piece-img");
+          if (img) {
+            gsap.fromTo(
+              img,
+              { rotateZ: 4 * dir, scale: 1.08 },
+              {
+                rotateZ: -4 * dir,
+                scale: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: piece,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.8,
+                },
+              },
+            );
+          }
+          const frame = piece.querySelector(".piece-frame");
+          if (frame) {
+            gsap.fromTo(
+              frame,
+              { opacity: 0, scale: 1.06 },
+              {
+                opacity: 1,
+                scale: 1,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: { trigger: piece, start: "top 65%" },
+              },
+            );
+          }
+        });
+      }
 
       gsap.fromTo(
         ".showcase-title span",
@@ -84,7 +91,7 @@ export function Showcase() {
       );
     }, ref);
     return () => ctx.revert();
-  }, []);
+  }, [showImages]);
 
   /* Luxury spotlight on hover */
   const onSpot = (e: React.MouseEvent<HTMLElement>) => {
@@ -102,7 +109,9 @@ export function Showcase() {
     <section ref={ref} className="relative overflow-hidden bg-ivory py-28 md:py-40 grain">
       <div className="mx-auto max-w-[1500px] px-8 md:px-16">
         <div className="text-center">
-          <span className="font-sans text-[10px] tracking-[0.5em] text-gold-deep uppercase">Selected Works</span>
+          <span className="font-sans text-[10px] tracking-[0.5em] text-gold-deep uppercase">
+            Selected Works
+          </span>
           <h2 className="showcase-title mt-6 overflow-hidden font-serif text-5xl font-light text-maroon-ink md:text-7xl">
             <span className="inline-block">THE&nbsp;</span>
             <span className="inline-block">ATELIER&nbsp;</span>
@@ -111,46 +120,73 @@ export function Showcase() {
         </div>
 
         <div className="mt-20 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-24">
-          {PIECES.map((p, i) => (
-            <article key={p.name} className={`piece ${i === 1 ? "md:mt-32" : ""}`}>
-              <div
-                className="spotlight relative overflow-hidden bg-sandstone"
-                data-cursor="view"
-                onMouseMove={onSpot}
-                onMouseLeave={offSpot}
-              >
-                <img
-                  src={p.image}
-                  alt={p.alt}
-                  loading="lazy"
-                  width={1024}
-                  height={1280}
-                  className="piece-img aspect-[4/5] w-full object-cover"
-                />
-                <span className="piece-frame pointer-events-none absolute inset-5 border border-gold/50" aria-hidden />
-              </div>
-              <div className="mt-6 flex items-end justify-between">
-                <div>
-                  <span className="piece-reveal block font-sans text-[10px] tracking-[0.4em] text-gold-deep uppercase">
-                    {p.no}
-                  </span>
-                  <h3 className="piece-reveal mt-2 font-serif text-3xl font-light text-maroon-ink">{p.name}</h3>
-                  <p className="piece-reveal mt-1 font-sans text-xs font-light tracking-[0.2em] text-maroon-ink/60 uppercase">
-                    {p.spec}
-                  </p>
+          {PIECES.map((p, i) => {
+            const imgSrc = getSectionImage(p.id, settings.sectionImages);
+            const hasImg = showImages && !!imgSrc;
+
+            return (
+              <article key={p.id} className={`piece ${i === 1 && hasImg ? "md:mt-32" : ""}`}>
+                {hasImg && imgSrc ? (
+                  <div
+                    className="spotlight relative overflow-hidden bg-sandstone"
+                    data-cursor="view"
+                    onMouseMove={onSpot}
+                    onMouseLeave={offSpot}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={p.alt}
+                      loading="lazy"
+                      width={1024}
+                      height={1280}
+                      className="piece-img aspect-[4/5] w-full object-cover"
+                    />
+                    <span
+                      className="piece-frame pointer-events-none absolute inset-5 border border-gold/50"
+                      aria-hidden
+                    />
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-gold/40 bg-sandstone/60 p-8">
+                    <div className="flex items-center justify-between">
+                      <span className="font-sans text-[10px] tracking-[0.3em] text-gold-deep uppercase">
+                        {p.no}
+                      </span>
+                      <Gem className="h-5 w-5 text-gold-deep" />
+                    </div>
+                    <h3 className="mt-4 font-serif text-3xl text-maroon-ink">{p.name}</h3>
+                    <p className="mt-2 font-sans text-xs tracking-wider text-maroon-ink/70 uppercase">
+                      {p.spec}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-6 flex items-end justify-between">
+                  <div>
+                    <span className="piece-reveal block font-sans text-[10px] tracking-[0.4em] text-gold-deep uppercase">
+                      {p.no}
+                    </span>
+                    <h3 className="piece-reveal mt-2 font-serif text-3xl font-light text-maroon-ink">
+                      {p.name}
+                    </h3>
+                    <p className="piece-reveal mt-1 font-sans text-xs font-light tracking-[0.2em] text-maroon-ink/60 uppercase">
+                      {p.spec}
+                    </p>
+                  </div>
+                  <Link
+                    to={p.route}
+                    data-cursor="cta"
+                    className="piece-reveal group relative hidden h-16 w-16 items-center justify-center rounded-full border border-gold/60 transition-colors duration-500 hover:bg-gold md:flex"
+                    aria-label={`View ${p.name}`}
+                  >
+                    <span className="font-sans text-[9px] tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:text-maroon-ink">
+                      VIEW
+                    </span>
+                  </Link>
                 </div>
-                <button
-                  data-cursor="cta"
-                  className="piece-reveal group relative hidden h-16 w-16 items-center justify-center rounded-full border border-gold/60 transition-colors duration-500 hover:bg-gold md:flex"
-                  aria-label={`View ${p.name}`}
-                >
-                  <span className="font-sans text-[9px] tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:text-maroon-ink">
-                    VIEW
-                  </span>
-                </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

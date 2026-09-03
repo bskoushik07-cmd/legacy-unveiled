@@ -1,150 +1,195 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, Search, X, Shield, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
-import { scrollToSection } from "@/lib/smooth-scroll";
+import { LiveRatesTicker } from "./LiveRatesTicker";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 const LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Collections", href: "#collections" },
-  { label: "Bridal", href: "#bridal" },
-  { label: "Diamonds", href: "#diamonds" },
-  { label: "Silver", href: "#silver" },
-  { label: "Heritage", href: "#heritage" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "Collections", to: "/collections" },
+  { label: "Gold Schemes", to: "/scheme" },
+  { label: "Payment", to: "/payment" },
 ];
 
 export function Navbar() {
   const barRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [wishlisted, setWishlisted] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
-  const badgeRef = useRef<HTMLSpanElement>(null);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+
+  const routerState = useRouterState();
+  const currentPath = routerState.location.pathname;
+
+  const { settings } = useStoreSettings();
+  const showTickerOnAllPages = settings.display.showTickerOnAllPages;
+  const isHomePage = currentPath === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const addToCart = () => {
-    setCartCount((c) => c + 1);
-    if (badgeRef.current) {
-      gsap.fromTo(badgeRef.current, { scale: 0.4 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" });
-    }
-  };
-
-  const go = (href: string) => {
+  // Close mobile drawer on route change
+  useEffect(() => {
     setOpen(false);
-    scrollToSection(href);
-  };
+  }, [currentPath]);
 
   return (
     <>
       <header
         ref={barRef}
+        role="banner"
         className={cn(
-          "fixed inset-x-0 top-0 z-[90] transition-all duration-700 ease-[cubic-bezier(0.65,0,0.2,1)]",
-          scrolled
-            ? "border-b border-gold/25 bg-ivory/85 py-3 shadow-[0_10px_40px_-20px_oklch(0.305_0.093_22/40%)] backdrop-blur-xl"
-            : "bg-transparent py-6",
+          "fixed top-0 left-0 right-0 z-40 transition-all duration-700",
+          scrolled ? "bg-ivory/95 backdrop-blur-md shadow-sm py-2" : "bg-transparent py-4",
         )}
       >
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-12">
-          {/* Brand */}
-          <button
-            onClick={() => go("#top")}
-            className="flex items-center gap-3.5"
-            aria-label="Lalitha Jewellers home"
-          >
-            <LogoMark
-              tone={scrolled ? "dark" : "light"}
-              className={cn("transition-all duration-700", scrolled ? "h-12 w-12 md:h-14 md:w-14" : "h-14 w-14 md:h-16 md:w-16")}
-            />
-            {!scrolled && (
-              <span className="font-display text-base tracking-[0.3em] uppercase text-ivory transition-colors duration-700 font-semibold">
-                LALITHA
-              </span>
-            )}
-          </button>
+        {(showTickerOnAllPages || isHomePage) && <LiveRatesTicker />}
 
-          {/* Desktop links */}
-          <nav className="hidden items-center gap-8 lg:flex">
-            {LINKS.map((l) => (
-              <button
-                key={l.label}
-                onClick={() => go(l.href)}
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-12">
+          {/* Logo */}
+          <Link
+            to="/"
+            aria-label="Lalitha Jewellers — Return to Homepage"
+            className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
+          >
+            <LogoMark tone={scrolled ? "dark" : "light"} className="h-10 w-10 md:h-12 md:w-12" />
+            <div className="flex flex-col">
+              <span
                 className={cn(
-                  "nav-link font-sans text-[11px] font-medium tracking-[0.25em] uppercase transition-colors duration-700",
-                  scrolled ? "text-maroon-ink" : "text-ivory/85 hover:text-ivory",
+                  "font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl",
+                  scrolled ? "text-maroon-ink" : "text-ivory",
                 )}
               >
-                {l.label}
-              </button>
-            ))}
+                Lalitha
+              </span>
+              <span
+                className={cn(
+                  "font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px]",
+                  scrolled ? "text-gold-deep font-semibold" : "text-gold",
+                )}
+              >
+                Jewellers · Since 1956
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden items-center gap-8 lg:flex"
+            onMouseLeave={() => setHoveredLink(null)}
+          >
+            {LINKS.map((l) => {
+              const isActive = l.to === "/" ? currentPath === "/" : currentPath.startsWith(l.to);
+              const isHovered = hoveredLink === l.label;
+
+              return (
+                <Link
+                  key={l.label}
+                  to={l.to}
+                  onMouseEnter={() => setHoveredLink(l.label)}
+                  className={cn(
+                    "group relative font-sans text-xs uppercase transition-all duration-300",
+                    scrolled
+                      ? "text-maroon-ink/90 hover:text-gold-deep"
+                      : "text-ivory/90 hover:text-gold",
+                    isActive
+                      ? scrolled
+                        ? "text-gold-deep font-bold"
+                        : "text-gold font-semibold"
+                      : "font-medium",
+                  )}
+                >
+                  <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
+                    {l.label}
+                  </span>
+
+                  {/* Elegant Golden Underline with smooth expansion */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute -bottom-1.5 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-gold to-gold-brush transition-transform duration-300 ease-out",
+                      isActive || isHovered ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
+
+                  {/* Little Sparkling Diamond Pip on Hover/Active */}
+                  {(isActive || isHovered) && (
+                    <span
+                      aria-hidden
+                      className="absolute -top-1 right-0 text-[8px] text-gold animate-in fade-in zoom-in duration-300"
+                    >
+                      ✦
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Icons */}
-          <div className="flex items-center gap-5">
+          {/* Search, WhatsApp and Admin Icons */}
+          <div className="flex items-center gap-3 md:gap-4">
+            {/* WhatsApp Direct Header Link */}
+            <a
+              href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Concierge: 8884448400"
+              className={cn(
+                "hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-xs font-semibold tracking-wider transition-all duration-300 hover:scale-105",
+                scrolled
+                  ? "border-[#25D366]/60 bg-[#25D366]/10 text-emerald-800 hover:bg-[#25D366] hover:text-white"
+                  : "border-[#25D366]/70 bg-[#25D366]/20 text-emerald-300 hover:bg-[#25D366] hover:text-white",
+              )}
+            >
+              <MessageCircle className="h-3.5 w-3.5 fill-current" />
+              <span>8884448400</span>
+            </a>
+
             <Magnetic strength={0.25}>
-              <button
-                aria-label="Search"
+              <Link
+                to="/collections"
+                aria-label="Search Collections"
                 className={cn(
-                  "transition-colors duration-500 hover:text-gold",
-                  scrolled ? "text-maroon-ink" : "text-ivory",
+                  "flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 hover:scale-110",
+                  scrolled
+                    ? "text-maroon-ink hover:bg-maroon-ink/5 hover:text-gold-deep"
+                    : "text-ivory hover:bg-white/10 hover:text-gold",
                 )}
               >
-                <Search className="h-[18px] w-[18px]" strokeWidth={1.25} />
-              </button>
+                <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
+              </Link>
             </Magnetic>
-            <Magnetic strength={0.25}>
-              <button
-                aria-label="Wishlist"
-                onClick={() => setWishlisted((w) => !w)}
-                className={cn(
-                  "transition-colors duration-500 hover:text-gold",
-                  scrolled ? "text-maroon-ink" : "text-ivory",
-                )}
-              >
-                <Heart
-                  className={cn(
-                    "h-[18px] w-[18px] transition-all duration-500",
-                    wishlisted && "fill-gold text-gold scale-110",
-                  )}
-                  strokeWidth={1.25}
-                />
-              </button>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <button
-                aria-label="Cart"
-                onClick={addToCart}
-                className={cn(
-                  "relative transition-colors duration-500 hover:text-gold",
-                  scrolled ? "text-maroon-ink" : "text-ivory",
-                )}
-              >
-                <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.25} />
-                {cartCount > 0 && (
-                  <span
-                    ref={badgeRef}
-                    className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-gold font-sans text-[9px] font-semibold text-maroon-ink"
-                  >
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-            </Magnetic>
+
+            <Link
+              to="/admin"
+              title="Admin Portal"
+              className={cn(
+                "hidden sm:flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105",
+                scrolled
+                  ? "border-maroon-ink/20 text-maroon-ink hover:border-gold hover:text-gold-deep"
+                  : "border-ivory/30 text-ivory/80 hover:border-gold hover:text-gold",
+              )}
+            >
+              <Shield className="h-3.5 w-3.5" />
+            </Link>
+
             <button
               aria-label="Open menu"
               onClick={() => setOpen(true)}
-              className={cn("lg:hidden", scrolled ? "text-maroon-ink" : "text-ivory")}
+              className={cn(
+                "flex h-9 w-9 items-center justify-center rounded-full lg:hidden",
+                scrolled ? "text-maroon-ink" : "text-ivory",
+              )}
             >
-              <Menu className="h-6 w-6" strokeWidth={1.25} />
+              <Menu className="h-6 w-6" strokeWidth={1.3} />
             </button>
           </div>
         </div>
@@ -153,32 +198,61 @@ export function Navbar() {
       {/* Mobile full-screen menu */}
       <div
         className={cn(
-          "fixed inset-0 z-[95] flex flex-col bg-maroon-deep transition-all duration-700 ease-[cubic-bezier(0.65,0,0.2,1)] lg:hidden",
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+          "pointer-events-auto fixed inset-0 z-[95] flex flex-col bg-maroon-deep transition-all duration-700 ease-[cubic-bezier(0.65,0,0.2,1)] lg:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
         <div className="flex items-center justify-between px-6 py-5">
-          <LogoMark tone="light" className="h-10 w-10" />
+          <Link to="/" onClick={() => setOpen(false)}>
+            <LogoMark tone="light" className="h-10 w-10" />
+          </Link>
           <button aria-label="Close menu" onClick={() => setOpen(false)} className="text-ivory">
             <X className="h-7 w-7" strokeWidth={1} />
           </button>
         </div>
+
         <nav className="flex flex-1 flex-col items-center justify-center gap-6">
-          {LINKS.map((l, i) => (
-            <button
-              key={l.label}
-              onClick={() => go(l.href)}
-              style={{ transitionDelay: open ? `${i * 60}ms` : "0ms" }}
-              className={cn(
-                "font-serif text-4xl text-ivory transition-all duration-500",
-                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-              )}
-            >
-              {l.label}
-            </button>
-          ))}
-          <span className="mt-8 gold-hairline h-px w-24" />
-          <span className="font-sans text-[10px] tracking-[0.5em] text-gold uppercase">Since 1956</span>
+          {LINKS.map((l, i) => {
+            const isActive = l.to === "/" ? currentPath === "/" : currentPath.startsWith(l.to);
+
+            return (
+              <Link
+                key={l.label}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                style={{ transitionDelay: open ? `${i * 50}ms` : "0ms" }}
+                className={cn(
+                  "group relative font-serif text-3xl md:text-4xl transition-all duration-500",
+                  open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+                  isActive ? "text-gold font-normal" : "text-ivory/80 hover:text-gold",
+                )}
+              >
+                <span>{l.label}</span>
+              </Link>
+            );
+          })}
+          <a
+            href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-105"
+          >
+            <MessageCircle className="h-4 w-4 fill-white" />
+            <span>Chat on WhatsApp · 8884448400</span>
+          </a>
+          <span className="gold-hairline mt-2 h-px w-24" />
+          <Link
+            to="/admin"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2 font-sans text-xs tracking-widest text-gold uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+          >
+            <Shield className="h-3.5 w-3.5" />
+            <span>Admin Rate & Media Portal</span>
+          </Link>
+          <span className="font-sans text-[10px] tracking-[0.5em] text-ivory/60 uppercase">
+            Since 1956 · House of Lalitha
+          </span>
         </nav>
       </div>
     </>

@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BridalRouteImport } from './routes/bridal'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DiamondsRouteImport } from './routes/diamonds'
+import { Route as HeritageRouteImport } from './routes/heritage'
+import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as SchemeRouteImport } from './routes/scheme'
+import { Route as SilverRouteImport } from './routes/silver'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BridalRoute = BridalRouteImport.update({
+  id: '/bridal',
+  path: '/bridal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiamondsRoute = DiamondsRouteImport.update({
+  id: '/diamonds',
+  path: '/diamonds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeritageRoute = HeritageRouteImport.update({
+  id: '/heritage',
+  path: '/heritage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentRoute = PaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemeRoute = SchemeRouteImport.update({
+  id: '/scheme',
+  path: '/scheme',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SilverRoute = SilverRouteImport.update({
+  id: '/silver',
+  path: '/silver',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
+  '/diamonds': typeof DiamondsRoute
+  '/heritage': typeof HeritageRoute
+  '/payment': typeof PaymentRoute
+  '/scheme': typeof SchemeRoute
+  '/silver': typeof SilverRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
+  '/diamonds': typeof DiamondsRoute
+  '/heritage': typeof HeritageRoute
+  '/payment': typeof PaymentRoute
+  '/scheme': typeof SchemeRoute
+  '/silver': typeof SilverRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
+  '/diamonds': typeof DiamondsRoute
+  '/heritage': typeof HeritageRoute
+  '/payment': typeof PaymentRoute
+  '/scheme': typeof SchemeRoute
+  '/silver': typeof SilverRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
+    | '/diamonds'
+    | '/heritage'
+    | '/payment'
+    | '/scheme'
+    | '/silver'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
+    | '/diamonds'
+    | '/heritage'
+    | '/payment'
+    | '/scheme'
+    | '/silver'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
+    | '/diamonds'
+    | '/heritage'
+    | '/payment'
+    | '/scheme'
+    | '/silver'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  BridalRoute: typeof BridalRoute
+  CollectionsRoute: typeof CollectionsRoute
+  ContactRoute: typeof ContactRoute
+  DiamondsRoute: typeof DiamondsRoute
+  HeritageRoute: typeof HeritageRoute
+  PaymentRoute: typeof PaymentRoute
+  SchemeRoute: typeof SchemeRoute
+  SilverRoute: typeof SilverRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bridal': {
+      id: '/bridal'
+      path: '/bridal'
+      fullPath: '/bridal'
+      preLoaderRoute: typeof BridalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diamonds': {
+      id: '/diamonds'
+      path: '/diamonds'
+      fullPath: '/diamonds'
+      preLoaderRoute: typeof DiamondsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heritage': {
+      id: '/heritage'
+      path: '/heritage'
+      fullPath: '/heritage'
+      preLoaderRoute: typeof HeritageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment': {
+      id: '/payment'
+      path: '/payment'
+      fullPath: '/payment'
+      preLoaderRoute: typeof PaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scheme': {
+      id: '/scheme'
+      path: '/scheme'
+      fullPath: '/scheme'
+      preLoaderRoute: typeof SchemeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/silver': {
+      id: '/silver'
+      path: '/silver'
+      fullPath: '/silver'
+      preLoaderRoute: typeof SilverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  BridalRoute: BridalRoute,
+  CollectionsRoute: CollectionsRoute,
+  ContactRoute: ContactRoute,
+  DiamondsRoute: DiamondsRoute,
+  HeritageRoute: HeritageRoute,
+  PaymentRoute: PaymentRoute,
+  SchemeRoute: SchemeRoute,
+  SilverRoute: SilverRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

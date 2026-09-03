@@ -21,7 +21,7 @@ const CHAPTERS = [
     specs: [
       { label: "Master Goldsmith", val: "1st Generation Atelier" },
       { label: "Signature Technique", val: "Hand-Forged 22K Gold" },
-      { label: "Archival Era", val: "Established 1956" }
+      { label: "Archival Era", val: "Established 1956" },
     ],
     image: heritageImg,
     alt: "Archival sepia photograph of the founding goldsmith at his workbench, 1956",
@@ -37,7 +37,7 @@ const CHAPTERS = [
     specs: [
       { label: "Artisan Motif", val: "Peacocks & Sacred Deities" },
       { label: "Gold Carving", val: "Deep Repoussé Nakashi" },
-      { label: "Heritage Standard", val: "22K Antique Polish" }
+      { label: "Heritage Standard", val: "22K Antique Polish" },
     ],
     image: nakasImg,
     alt: "Antique Nakas temple necklace with carved goddess motifs",
@@ -52,7 +52,7 @@ const CHAPTERS = [
     specs: [
       { label: "Gemstone Selection", val: "Uncut Natural Polki" },
       { label: "Foiling Method", val: "24K Pure Gold Foil" },
-      { label: "Bespoke Time", val: "240 Hours Per Piece" }
+      { label: "Bespoke Time", val: "240 Hours Per Piece" },
     ],
     image: heroImg,
     alt: "Kundan polki bridal necklace on maroon silk",
@@ -67,7 +67,7 @@ const CHAPTERS = [
     specs: [
       { label: "Modern Line", val: "Woven Milanese Mesh" },
       { label: "Weight Profile", val: "Featherweight 18K Gold" },
-      { label: "Design Vision", val: "Contemporary Geometry" }
+      { label: "Design Vision", val: "Contemporary Geometry" },
     ],
     image: italianImg,
     alt: "Fluid Italian gold chain on ivory marble",
@@ -82,7 +82,7 @@ const CHAPTERS = [
     specs: [
       { label: "Current House", val: "4th Generation Atelier" },
       { label: "Bespoke Service", val: "Private Atelier Viewings" },
-      { label: "Global Presence", val: "International Heritage" }
+      { label: "Global Presence", val: "International Heritage" },
     ],
     image: bridalImg,
     alt: "Bride in profile wearing a full Kundan bridal set",
@@ -189,7 +189,6 @@ export function Legacy() {
 
             {/* Rich Content Box */}
             <div className={`relative z-10 order-1 md:order-2 md:w-[50%] lg:w-[48%] ${c.ink}`}>
-              
               <div className="relative z-10">
                 <div className="flex items-center gap-4">
                   <span className="legacy-reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-gold-brush leading-none">
@@ -236,7 +235,6 @@ export function Legacy() {
                   </button>
                 </div>
               </div>
-
             </div>
           </article>
         ))}
@@ -244,4 +242,3 @@ export function Legacy() {
     </section>
   );
 }
-

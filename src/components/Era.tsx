@@ -22,9 +22,22 @@ export function Era() {
             pin: true,
           },
         })
-        .fromTo(".era-1956", { opacity: 0, scale: 1.25, letterSpacing: "0.2em" }, { opacity: 1, scale: 1, letterSpacing: "0em", duration: 1, ease: "none" })
-        .to(".era-1956", { opacity: 0, scale: 0.85, filter: "blur(14px)", duration: 1, ease: "none" }, 1.4)
-        .fromTo(".era-today", { opacity: 0, scale: 1.15, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1, ease: "none" }, 1.8)
+        .fromTo(
+          ".era-1956",
+          { opacity: 0, scale: 1.25, letterSpacing: "0.2em" },
+          { opacity: 1, scale: 1, letterSpacing: "0em", duration: 1, ease: "none" },
+        )
+        .to(
+          ".era-1956",
+          { opacity: 0, scale: 0.85, filter: "blur(14px)", duration: 1, ease: "none" },
+          1.4,
+        )
+        .fromTo(
+          ".era-today",
+          { opacity: 0, scale: 1.15, filter: "blur(14px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1, ease: "none" },
+          1.8,
+        )
         .fromTo(".era-line-h", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "none" }, 2.6)
         .fromTo(
           ".era-word",
@@ -38,7 +51,11 @@ export function Era() {
   }, []);
 
   return (
-    <section ref={ref} id="heritage" className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-maroon grain">
+    <section
+      ref={ref}
+      id="heritage"
+      className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-maroon grain"
+    >
       <span className="era-1956 absolute font-display text-[34vw] leading-none text-hollow opacity-0 select-none md:text-[26vw]">
         1956
       </span>

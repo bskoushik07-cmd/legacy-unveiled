@@ -76,7 +76,9 @@ export function GoldButton({
           aria-hidden
           className={cn(
             "absolute inset-0 border transition-colors duration-500",
-            tone === "dark" ? "border-gold/60 group-hover:border-gold" : "border-maroon/50 group-hover:border-maroon",
+            tone === "dark"
+              ? "border-gold/60 group-hover:border-gold"
+              : "border-maroon/50 group-hover:border-maroon",
           )}
         />
         <span

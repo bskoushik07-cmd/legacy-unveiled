@@ -18,13 +18,13 @@ Use the uploaded brand logo as the primary brand identity.
 
 The logo contains:
 
-* Elegant black calligraphic monogram
+- Elegant black calligraphic monogram
 
-* Green circular element
+- Green circular element
 
-* Red accent strokes
+- Red accent strokes
 
-* "SINCE 1956"
+- "SINCE 1956"
 
 Preserve the logo exactly. Do not redesign or distort it.
 
@@ -46,17 +46,17 @@ Use ONLY the following primary design palette:
 
 Use for:
 
-* Navigation
+- Navigation
 
-* Hero backgrounds
+- Hero backgrounds
 
-* Major CTA buttons
+- Major CTA buttons
 
-* Dark sections
+- Dark sections
 
-* Typography accents
+- Typography accents
 
-* Dramatic transitions
+- Dramatic transitions
 
 ### Secondary — Antique Gold
 
@@ -64,21 +64,21 @@ Use for:
 
 Use for:
 
-* Borders
+- Borders
 
-* Decorative lines
+- Decorative lines
 
-* Icons
+- Icons
 
-* Hover states
+- Hover states
 
-* Jewellery highlights
+- Jewellery highlights
 
-* Section dividers
+- Section dividers
 
-* Animated strokes
+- Animated strokes
 
-* Premium CTA accents
+- Premium CTA accents
 
 Gold should NEVER look overly bright or cheap.
 
@@ -90,15 +90,15 @@ Use a subtle antique/brushed-gold appearance.
 
 Use for:
 
-* Secondary backgrounds
+- Secondary backgrounds
 
-* Product sections
+- Product sections
 
-* Editorial blocks
+- Editorial blocks
 
-* Cards
+- Cards
 
-* Transitional sections
+- Transitional sections
 
 ### Background — Ivory
 
@@ -196,33 +196,33 @@ Transparent / minimal.
 
 As the user scrolls:
 
-* Navigation transforms into a compact glass-like Ivory/Maroon bar.
+- Navigation transforms into a compact glass-like Ivory/Maroon bar.
 
-* Logo smoothly scales down.
+- Logo smoothly scales down.
 
-* Menu items animate into position.
+- Menu items animate into position.
 
-* Gold underline appears on hover.
+- Gold underline appears on hover.
 
-* Navigation slightly changes depending on the section.
+- Navigation slightly changes depending on the section.
 
 Menu:
 
-* Home
+- Home
 
-* Collections
+- Collections
 
-* Bridal
+- Bridal
 
-* Diamonds
+- Diamonds
 
-* Silver
+- Silver
 
-* Heritage
+- Heritage
 
-* About
+- About
 
-* Contact
+- Contact
 
 Add:
 
@@ -298,19 +298,19 @@ Timeline:
 
 As each year/era enters the viewport:
 
-* Background changes
+- Background changes
 
-* Jewellery imagery changes
+- Jewellery imagery changes
 
-* Text reveals
+- Text reveals
 
-* Gold lines draw themselves
+- Gold lines draw themselves
 
-* Images slide in using masks
+- Images slide in using masks
 
-* Old photographs can appear with subtle grain
+- Old photographs can appear with subtle grain
 
-* Modern jewellery imagery gradually replaces historical imagery
+- Modern jewellery imagery gradually replaces historical imagery
 
 The transition from heritage to modern jewellery should feel cinematic.
 
@@ -344,25 +344,25 @@ Then the next category pushes the previous category away.
 
 Repeat for:
 
-* Bridal Kundan
+- Bridal Kundan
 
-* Nakas
+- Nakas
 
-* Italian
+- Italian
 
-* Contemporary Lightweight
+- Contemporary Lightweight
 
-* Fusion
+- Fusion
 
-* Men's
+- Men's
 
-* Kids
+- Kids
 
-* Diamond
+- Diamond
 
-* Silver Articles
+- Silver Articles
 
-* Silver Jewellery
+- Silver Jewellery
 
 ---
 
@@ -404,17 +404,17 @@ Large product image.
 
 On scroll:
 
-* Product slowly rotates
+- Product slowly rotates
 
-* Camera zooms toward details
+- Camera zooms toward details
 
-* Jewellery sparkle subtly reacts to movement
+- Jewellery sparkle subtly reacts to movement
 
-* Product name appears using typography animation
+- Product name appears using typography animation
 
-* Gold line draws around the product
+- Gold line draws around the product
 
-* Additional product information appears progressively
+- Additional product information appears progressively
 
 Hovering over jewellery should create a subtle:
 
@@ -444,17 +444,17 @@ LEGACY**
 
 As the user scrolls:
 
-* Jewellery image moves slowly
+- Jewellery image moves slowly
 
-* Background changes to Royal Maroon
+- Background changes to Royal Maroon
 
-* Gold typography appears
+- Gold typography appears
 
-* Product details reveal
+- Product details reveal
 
-* Image expands toward full screen
+- Image expands toward full screen
 
-* Next section emerges through the jewellery image
+- Next section emerges through the jewellery image
 
 Add subtle gold particles resembling floating dust.
 
@@ -554,13 +554,13 @@ Examples:
 
 When the cursor approaches:
 
-* Button slightly moves toward cursor
+- Button slightly moves toward cursor
 
-* Gold border animates
+- Gold border animates
 
-* Text shifts subtly
+- Text shifts subtly
 
-* Background smoothly changes
+- Background smoothly changes
 
 Use spring-like easing.
 
@@ -572,17 +572,17 @@ Every major image should enter using sophisticated masking.
 
 Use different reveal styles:
 
-* Circular reveal
+- Circular reveal
 
-* Vertical curtain reveal
+- Vertical curtain reveal
 
-* Diagonal reveal
+- Diagonal reveal
 
-* Image expansion
+- Image expansion
 
-* Clip-path reveal
+- Clip-path reveal
 
-* Split image reveal
+- Split image reveal
 
 Do NOT use the same animation repeatedly.
 
@@ -616,17 +616,17 @@ Create a recurring brand motif using thin Antique Gold lines.
 
 Gold lines should:
 
-* Draw themselves around sections
+- Draw themselves around sections
 
-* Connect products
+- Connect products
 
-* Form circles
+- Form circles
 
-* Underline headings
+- Underline headings
 
-* Create frames
+- Create frames
 
-* Expand during transitions
+- Expand during transitions
 
 This should become a recognizable visual language of the website.
 
@@ -674,25 +674,25 @@ Avoid conventional thick progress bars.
 
 Add small interactions everywhere:
 
-* Buttons
+- Buttons
 
-* Links
+- Links
 
-* Product cards
+- Product cards
 
-* Images
+- Images
 
-* Navigation
+- Navigation
 
-* Icons
+- Icons
 
-* Search
+- Search
 
-* Wishlist
+- Wishlist
 
-* Cart
+- Cart
 
-* Forms
+- Forms
 
 Examples:
 
@@ -716,19 +716,19 @@ Do NOT simply copy desktop animations.
 
 On mobile:
 
-* Reduce heavy 3D effects
+- Reduce heavy 3D effects
 
-* Reduce particle effects
+- Reduce particle effects
 
-* Reduce simultaneous animations
+- Reduce simultaneous animations
 
-* Keep scroll animations smooth
+- Keep scroll animations smooth
 
-* Maintain cinematic image transitions
+- Maintain cinematic image transitions
 
-* Preserve typography hierarchy
+- Preserve typography hierarchy
 
-* Use touch-friendly interactions instead of cursor interactions
+- Use touch-friendly interactions instead of cursor interactions
 
 The website should remain extremely fast.
 
@@ -746,27 +746,27 @@ Target:
 
 Use:
 
-* GSAP
+- GSAP
 
-* ScrollTrigger
+- ScrollTrigger
 
-* Lenis
+- Lenis
 
-* CSS transforms
+- CSS transforms
 
-* GPU-accelerated animations
+- GPU-accelerated animations
 
-* Lazy-loaded images
+- Lazy-loaded images
 
-* WebP/AVIF images
+- WebP/AVIF images
 
-* Lazy-loaded videos
+- Lazy-loaded videos
 
-* Intersection Observer
+- Intersection Observer
 
-* Code splitting
+- Code splitting
 
-* Optimized 3D assets
+- Optimized 3D assets
 
 Avoid animating expensive layout properties unnecessarily.
 
@@ -838,25 +838,25 @@ Every animation must have a purpose.
 
 Avoid:
 
-* Cartoon animations
+- Cartoon animations
 
-* Excessive bouncing
+- Excessive bouncing
 
-* Random particle explosions
+- Random particle explosions
 
-* Cheap glitter effects
+- Cheap glitter effects
 
-* Excessive glassmorphism
+- Excessive glassmorphism
 
-* Generic gradient backgrounds
+- Generic gradient backgrounds
 
-* Overly bright gold
+- Overly bright gold
 
-* Fast transitions
+- Fast transitions
 
-* Excessive 3D
+- Excessive 3D
 
-* Template-like card grids
+- Template-like card grids
 
 The visual language must remain:
 

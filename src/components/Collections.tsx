@@ -1,159 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Sparkles, ArrowRight, ShieldCheck, Gem } from "lucide-react";
-import bridalKundan from "@/assets/bridal-kundan.jpg";
-import nakas from "@/assets/nakas.jpg";
-import italian from "@/assets/italian.jpg";
-import contemporary from "@/assets/contemporary.jpg";
-import fusion from "@/assets/fusion.jpg";
-import mens from "@/assets/mens.jpg";
-import kids from "@/assets/kids.jpg";
-import diamond from "@/assets/diamond.jpg";
-import silverArticles from "@/assets/silver-articles.jpg";
-import silverJewellery from "@/assets/silver-jewellery.jpg";
+import {
+  ArrowRight,
+  Sparkles,
+  Gem,
+  ShieldCheck,
+  Filter,
+  ChevronUp,
+  ChevronDown,
+} from "lucide-react";
 import { prefersReducedMotion } from "@/lib/smooth-scroll";
-import { LogoMark } from "./Logo";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
+import { getCollectionImage } from "@/lib/assets-map";
+import { DEFAULT_COLLECTIONS, CollectionItem } from "@/lib/types";
+import { Link } from "@tanstack/react-router";
 
 gsap.registerPlugin(ScrollTrigger);
 
 type Theme = "maroon" | "ivory" | "sandstone";
-
-interface Category {
-  name: string;
-  title: string;
-  subtitle: string;
-  detail: string;
-  purity: string;
-  craft: string;
-  pieceCount: string;
-  image: string;
-  alt: string;
-  theme: Theme;
-}
-
-const CATEGORIES: Category[] = [
-  {
-    name: "Bridal Kundan",
-    title: "The Bridal Kundan",
-    subtitle: "Royal Uncut Polki & Emeralds",
-    detail: "Uncut polki foiled in pure gold — bridal jewellery crafted for the day that becomes eternal history.",
-    purity: "22K Pure Gold",
-    craft: "Hand-Foiled Polki",
-    pieceCount: "24 Masterpieces",
-    image: bridalKundan,
-    alt: "Complete bridal Kundan polki set on a burgundy velvet bust",
-    theme: "maroon",
-  },
-  {
-    name: "Nakas",
-    title: "Temple Nakas",
-    subtitle: "Sacred Hand-Carved Sculptures",
-    detail: "Goddesses, peacocks and paisleys — carved by master hands that learned from ancient temple walls.",
-    purity: "22K Antique Gold",
-    craft: "Nakashi Engraving",
-    pieceCount: "18 Heirlooms",
-    image: nakas,
-    alt: "Antique Nakas temple necklace with carved deity motifs",
-    theme: "sandstone",
-  },
-  {
-    name: "Italian",
-    title: "Italian Gold",
-    subtitle: "Milanese Woven Luxury",
-    detail: "Fluid chains and woven links — Milanese lightness, finished with a master artisan's touch.",
-    purity: "18K Yellow & White Gold",
-    craft: "Woven Mesh Links",
-    pieceCount: "32 Creations",
-    image: italian,
-    alt: "Woven Italian gold chain on ivory marble",
-    theme: "ivory",
-  },
-  {
-    name: "Contemporary",
-    title: "Featherweight",
-    subtitle: "Minimalist Everyday Elegance",
-    detail: "Gold for every day — slim hoops, fine chains, and modern forms that move seamlessly with you.",
-    purity: "18K Featherweight Gold",
-    craft: "Precision Casting",
-    pieceCount: "40 Daily Essentials",
-    image: contemporary,
-    alt: "Lightweight gold hoops and pendant on a ceramic dish",
-    theme: "sandstone",
-  },
-  {
-    name: "Fusion",
-    title: "Fusion Forms",
-    subtitle: "Modern Geometry & Heritage",
-    detail: "Geometry meets heritage — sculptural gold where traditional art and contemporary design agree.",
-    purity: "18K & 22K Gold",
-    craft: "Architectural Form",
-    pieceCount: "15 Sculptural Works",
-    image: fusion,
-    alt: "Sculptural fusion gold cuff and asymmetric earrings on linen",
-    theme: "ivory",
-  },
-  {
-    name: "Men's",
-    title: "For Him",
-    subtitle: "Solid Signets & Heavy Links",
-    detail: "Onyx signet rings, weighty links and quiet gold chains — masculine inheritance, worn daily.",
-    purity: "22K Solid Gold",
-    craft: "Heavy Bar Carving",
-    pieceCount: "20 Signets & Cufflinks",
-    image: mens,
-    alt: "Men's gold link bracelet and onyx signet ring on slate",
-    theme: "maroon",
-  },
-  {
-    name: "Kids",
-    title: "Little Heirlooms",
-    subtitle: "First Charms & Protective Bangles",
-    detail: "First bangles and tiny auspicious charms — the beginning of a child's own personal 1956 legacy.",
-    purity: "22K Safe Gold",
-    craft: "Smooth Edge Polishing",
-    pieceCount: "14 Tiny Charms",
-    image: kids,
-    alt: "Delicate children's gold bangle with charms on ivory silk",
-    theme: "ivory",
-  },
-  {
-    name: "Diamond",
-    title: "The Diamonds",
-    subtitle: "Solitaires Cut For Pure Light",
-    detail: "Cut for maximum radiance, set for eternity — rare solitaires that hold an entire room still.",
-    purity: "VVS1-EF Diamonds",
-    craft: "Micro-Pave Setting",
-    pieceCount: "12 Solitaire Sets",
-    image: diamond,
-    alt: "Diamond solitaire ring catching a beam of light on maroon",
-    theme: "maroon",
-  },
-  {
-    name: "Silver Articles",
-    title: "Silver Objects",
-    subtitle: "Devotional Ceremonial Vessels",
-    detail: "Bowls, lamps and ceremonial vases — intricate hand engraving as an act of pure devotion.",
-    purity: "925 Sterling Silver",
-    craft: "Repoussé & Chasing",
-    pieceCount: "28 Ceremonial Pieces",
-    image: silverArticles,
-    alt: "Engraved handcrafted silver bowls and vases",
-    theme: "sandstone",
-  },
-  {
-    name: "Silver Jewellery",
-    title: "Oxidised Silver",
-    subtitle: "Tribal Motifs & Modern Ritual",
-    detail: "Cool metal, warm memory — heritage tribal motifs softened into sophisticated modern rituals.",
-    purity: "925 Oxidised Silver",
-    craft: "Hand Antiqued",
-    pieceCount: "35 Tribal Ornaments",
-    image: silverJewellery,
-    alt: "Oxidised silver statement necklace and earrings on linen",
-    theme: "ivory",
-  },
-];
 
 const THEME_BG: Record<Theme, string> = {
   maroon: "bg-maroon-deep",
@@ -170,22 +35,62 @@ const REVEALS = [
   { from: "inset(100% 0% 0% 0%)", to: "inset(0% 0% 0% 0%)" },
   { from: "circle(0% at 50% 50%)", to: "circle(120% at 50% 50%)" },
   { from: "inset(0% 100% 0% 0%)", to: "inset(0% 0% 0% 0%)" },
-  { from: "inset(0% 0% 0% 100%)", to: "inset(0% 0% 0% 0%)" },
+  { from: "inset(0% 0% 100% 0%)", to: "inset(0% 0% 0% 0%)" },
 ];
 
+/** Fullscreen pinned scroll-story component for homepage and collections */
 export function Collections() {
   const ref = useRef<HTMLElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartY = useRef<number | null>(null);
+
+  const { settings } = useStoreSettings();
+  const showImages = settings.display.showImages;
+  const collections =
+    settings.collections && settings.collections.length > 0
+      ? settings.collections
+      : DEFAULT_COLLECTIONS;
+
+  const goToIndex = (targetIndex: number) => {
+    if (!ref.current) return;
+    const st = timelineRef.current?.scrollTrigger;
+    if (st) {
+      const total = collections.length;
+      const clamped = Math.max(0, Math.min(total - 1, targetIndex));
+      const targetScroll = st.start + (clamped / (total - 1)) * (st.end - st.start);
+      window.scrollTo({ top: targetScroll, behavior: "smooth" });
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0]?.clientY || null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartY.current === null) return;
+    const endY = e.changedTouches[0]?.clientY || 0;
+    const diff = touchStartY.current - endY;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        goToIndex(activeIndex + 1);
+      } else {
+        goToIndex(activeIndex - 1);
+      }
+    }
+    touchStartY.current = null;
+  };
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>(".cat-panel");
       const n = panels.length;
+      if (n === 0) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
+          id: "collections-st",
           trigger: ref.current,
           start: "top top",
           end: `+=${n * 90}%`,
@@ -203,154 +108,568 @@ export function Collections() {
 
       panels.forEach((panel, i) => {
         if (i === 0) {
-          tl.fromTo(
-            panel.querySelector(".cat-img"),
-            { scale: 1.2 },
-            { scale: 1.05, duration: 0.8, ease: "none" },
-            0,
-          );
+          if (showImages) {
+            const img = panel.querySelector(".cat-img");
+            if (img) {
+              tl.fromTo(img, { scale: 1.2 }, { scale: 1.05, duration: 0.8, ease: "none" }, 0);
+            }
+          }
           return;
         }
         const reveal = REVEALS[i % REVEALS.length]!;
         const at = (i - 1) * 1 + 0.35;
         const prev = panels[i - 1]!;
 
-        tl.to(prev.querySelector(".cat-img"), { scale: 1.18, duration: 1, ease: "none" }, at)
-          .to(prev, { filter: "brightness(0.55)", duration: 1, ease: "none" }, at)
-          .fromTo(panel, { clipPath: reveal.from }, { clipPath: reveal.to, duration: 1, ease: "power1.inOut" }, at)
-          .fromTo(panel.querySelector(".cat-img"), { scale: 1.25 }, { scale: 1.05, duration: 1, ease: "none" }, at)
-          .fromTo(
-            panel.querySelectorAll(".cat-reveal"),
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power2.out" },
-            at + 0.4,
-          );
+        if (showImages) {
+          const prevImg = prev.querySelector(".cat-img");
+          if (prevImg) {
+            tl.to(prevImg, { scale: 1.18, duration: 1, ease: "none" }, at);
+          }
+        }
+
+        tl.to(prev, { filter: "brightness(0.55)", duration: 1, ease: "none" }, at).fromTo(
+          panel,
+          { clipPath: reveal.from },
+          { clipPath: reveal.to, duration: 1, ease: "power1.inOut" },
+          at,
+        );
+
+        if (showImages) {
+          const currImg = panel.querySelector(".cat-img");
+          if (currImg) {
+            tl.fromTo(currImg, { scale: 1.25 }, { scale: 1.05, duration: 1, ease: "none" }, at);
+          }
+        }
+
+        tl.fromTo(
+          panel.querySelectorAll(".cat-reveal"),
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power2.out" },
+          at + 0.4,
+        );
       });
 
       tl.to({}, { duration: 0.5 });
     }, ref);
     return () => ctx.revert();
-  }, []);
-
-  const jumpToTab = (index: number) => {
-    if (!ref.current) return;
-    const st = ScrollTrigger.getById("collections-trigger") || ScrollTrigger.getAll().find(s => s.trigger === ref.current);
-    if (st) {
-      const targetProgress = (index / (CATEGORIES.length - 1));
-      const targetScroll = st.start + targetProgress * (st.end - st.start);
-      window.scrollTo({ top: targetScroll, behavior: "smooth" });
-    }
-  };
+  }, [showImages, collections]);
 
   return (
-    <section ref={ref} id="collections" className="relative h-[100svh] overflow-hidden bg-maroon-ink">
-      {CATEGORIES.map((c, i) => (
-        <article
-          key={c.name}
-          className={`cat-panel absolute inset-0 ${THEME_BG[c.theme]} ${THEME_INK[c.theme]} grain`}
-          style={{
-            zIndex: i + 1,
-            clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
-          }}
-        >
-          <div className="grid h-full grid-cols-1 md:grid-cols-12">
-            {/* Image (55% width on desktop for grand presentation) */}
-            <div className="relative order-1 h-[42svh] overflow-hidden md:order-2 md:col-span-6 md:h-full lg:col-span-7" data-cursor="explore">
-              <img
-                src={c.image}
-                alt={c.alt}
-                loading={i < 2 ? "eager" : "lazy"}
-                width={1024}
-                height={1280}
-                className="cat-img h-full w-full object-cover"
-              />
-              <div
-                className={`absolute inset-0 ${
-                  c.theme === "maroon"
-                    ? "bg-gradient-to-t from-maroon-deep/80 via-transparent to-transparent md:bg-gradient-to-r md:from-maroon-deep/40 md:to-transparent"
-                    : "bg-gradient-to-t from-ivory/60 via-transparent to-transparent md:bg-gradient-to-r md:from-ivory/30 md:to-transparent"
-                }`}
-              />
-            </div>
+    <section
+      ref={ref}
+      id="collections"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative h-[100svh] overflow-hidden bg-maroon-ink select-none"
+    >
+      {collections.map((c, i) => {
+        const catImgSrc = getCollectionImage(c, settings.sectionImages);
+        const hasImg = showImages && !!catImgSrc;
 
-            {/* Rich Copy & Interactive Controls (45% width on desktop) */}
-            <div className="relative order-2 flex flex-col justify-between p-6 md:order-1 md:col-span-6 md:p-10 lg:col-span-5 lg:p-14">
-              
-              {/* Pure Minimal Top Header */}
-              <div className="relative z-10 pt-6 md:pt-10 lg:pt-12">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="font-display text-sm font-semibold tracking-[0.25em] text-gold">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-sans text-[10px] font-light tracking-[0.3em] opacity-50 uppercase">
-                      / 10
-                    </span>
-                    <span className="mx-1 h-3 w-px bg-gold/30" />
-                    <span className="font-sans text-[10px] font-medium tracking-[0.3em] text-gold uppercase">
-                      {c.name}
+        return (
+          <article
+            key={c.id}
+            className={`cat-panel absolute inset-0 ${THEME_BG[c.theme]} ${THEME_INK[c.theme]} grain`}
+            style={{
+              zIndex: i + 1,
+              clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
+            }}
+          >
+            <div
+              className={`grid h-full ${
+                hasImg
+                  ? "grid-cols-1 md:grid-cols-12"
+                  : "grid-cols-1 max-w-5xl mx-auto items-center"
+              }`}
+            >
+              {/* Image (Only shown when hasImg is true) */}
+              {hasImg && catImgSrc && (
+                <div
+                  className="relative order-1 h-[42svh] overflow-hidden md:order-2 md:col-span-6 md:h-full lg:col-span-7"
+                  data-cursor="explore"
+                >
+                  <img
+                    src={catImgSrc}
+                    alt={c.alt || c.title}
+                    loading={i < 2 ? "eager" : "lazy"}
+                    width={1024}
+                    height={1280}
+                    className="cat-img h-full w-full object-cover"
+                  />
+                  <div
+                    className={`absolute inset-0 ${
+                      c.theme === "maroon"
+                        ? "bg-gradient-to-t from-maroon-deep/80 via-transparent to-transparent md:bg-gradient-to-r md:from-maroon-deep/40 md:to-transparent"
+                        : "bg-gradient-to-t from-ivory/60 via-transparent to-transparent md:bg-gradient-to-r md:from-ivory/30 md:to-transparent"
+                    }`}
+                  />
+                </div>
+              )}
+
+              {/* Rich Copy & Interactive Controls */}
+              <div
+                className={`relative order-2 flex flex-col justify-between p-6 ${
+                  hasImg
+                    ? "md:order-1 md:col-span-6 md:p-10 lg:col-span-5 lg:p-14"
+                    : "w-full p-8 md:p-16 text-center items-center"
+                }`}
+              >
+                {/* Minimal Top Header */}
+                <div className="relative z-10 w-full pt-4 md:pt-8">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-sm font-semibold tracking-[0.25em] text-gold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-sans text-[10px] font-light tracking-[0.3em] opacity-50 uppercase">
+                        / {String(collections.length).padStart(2, "0")}
+                      </span>
+                      <span className="mx-1 h-3 w-px bg-gold/30" />
+                      <span className="font-sans text-[10px] font-medium tracking-[0.3em] text-gold uppercase">
+                        {c.name}
+                      </span>
+                    </div>
+
+                    <span className="font-sans text-[10px] font-light tracking-[0.35em] opacity-50 uppercase">
+                      Since 1956
                     </span>
                   </div>
 
-                  <span className="font-sans text-[10px] font-light tracking-[0.35em] opacity-50 uppercase">
-                    Since 1956
-                  </span>
-                </div>
-
-                {/* Single Clean Gold Hairline Progress */}
-                <div className="relative mt-4 h-px w-full bg-gold/20">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-gold transition-all duration-500 ease-out"
-                    style={{ width: `${((i + 1) / CATEGORIES.length) * 100}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Minimal Editorial Content */}
-              <div className="relative z-10 my-auto py-6">
-                <p className="cat-reveal font-sans text-[10px] font-medium tracking-[0.45em] text-gold uppercase">
-                  {c.subtitle}
-                </p>
-
-                <h3 className="cat-reveal mt-3 font-serif text-4xl font-light leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
-                  {c.title}
-                </h3>
-
-                <p className="cat-reveal mt-5 max-w-md font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide opacity-80">
-                  {c.detail}
-                </p>
-
-                {/* Subtle Specs Line */}
-                <div className="cat-reveal mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[11px] font-light tracking-widest opacity-75">
-                  <span className="text-gold font-medium">{c.purity}</span>
-                  <span className="opacity-40">•</span>
-                  <span>{c.craft}</span>
-                  <span className="opacity-40">•</span>
-                  <span className="opacity-70">{c.pieceCount}</span>
-                </div>
-
-                {/* Clean CTA Link */}
-                <div className="cat-reveal mt-10">
-                  <button
-                    data-cursor="view"
-                    className="group relative inline-flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.35em] uppercase"
-                  >
-                    <span className={c.theme === "maroon" ? "text-gold" : "text-maroon"}>View Collection</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                    <span
-                      className={`absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 ${
-                        c.theme === "maroon" ? "bg-gold" : "bg-maroon"
-                      }`}
+                  {/* Clean Gold Hairline Progress */}
+                  <div className="relative mt-4 h-px w-full bg-gold/20">
+                    <div
+                      className="absolute inset-y-0 left-0 bg-gold transition-all duration-500 ease-out"
+                      style={{ width: `${((i + 1) / collections.length) * 100}%` }}
                     />
-                  </button>
+                  </div>
+                </div>
+
+                {/* Minimal Editorial Content */}
+                <div className="relative z-10 my-auto py-6">
+                  {c.badge && (
+                    <span className="cat-reveal mb-2 inline-block rounded-full bg-gold/20 px-3 py-0.5 font-sans text-[9px] font-bold tracking-widest text-gold uppercase">
+                      {c.badge}
+                    </span>
+                  )}
+                  <p className="cat-reveal font-sans text-[10px] font-medium tracking-[0.45em] text-gold uppercase">
+                    {c.subtitle}
+                  </p>
+
+                  <h3 className="cat-reveal mt-3 font-serif text-4xl font-light leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
+                    {c.title}
+                  </h3>
+
+                  <p
+                    className={`cat-reveal mt-5 font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide opacity-80 ${
+                      hasImg ? "max-w-md" : "max-w-xl mx-auto"
+                    }`}
+                  >
+                    {c.detail}
+                  </p>
+
+                  {/* Specs Line */}
+                  <div
+                    className={`cat-reveal mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[11px] font-light tracking-widest opacity-75 ${
+                      !hasImg ? "justify-center" : ""
+                    }`}
+                  >
+                    <span className="text-gold font-medium">{c.purity}</span>
+                    <span className="opacity-40">•</span>
+                    <span>{c.craft}</span>
+                    <span className="opacity-40">•</span>
+                    <span className="opacity-70">{c.pieceCount}</span>
+                  </div>
+
+                  {/* Clean CTA Link */}
+                  <div className="cat-reveal mt-10">
+                    <Link
+                      to={c.route || "/collections"}
+                      data-cursor="view"
+                      className="group relative inline-flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.35em] uppercase"
+                    >
+                      <span className={c.theme === "maroon" ? "text-gold" : "text-maroon"}>
+                        Explore {c.name}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      <span
+                        className={`absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 ${
+                          c.theme === "maroon" ? "bg-gold" : "bg-maroon"
+                        }`}
+                      />
+                    </Link>
+                  </div>
                 </div>
               </div>
-
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
+
+      {/* Floating Swipe Navigation Controls & Counter */}
+      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-3 rounded-full border border-gold/40 bg-maroon-ink/80 px-4 py-2 text-ivory shadow-2xl backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => goToIndex(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          className="rounded-full p-1 text-gold transition-colors hover:bg-gold/20 disabled:opacity-25"
+          title="Previous Collection (Swipe Up)"
+        >
+          <ChevronUp className="h-4 w-4" />
+        </button>
+        <div className="flex items-center gap-1.5 font-mono text-xs text-gold">
+          <span className="font-bold">{String(activeIndex + 1).padStart(2, "0")}</span>
+          <span className="opacity-40">/</span>
+          <span className="opacity-70">{String(collections.length).padStart(2, "0")}</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => goToIndex(activeIndex + 1)}
+          disabled={activeIndex === collections.length - 1}
+          className="rounded-full p-1 text-gold transition-colors hover:bg-gold/20 disabled:opacity-25"
+          title="Next Collection (Swipe Down)"
+        >
+          <ChevronDown className="h-4 w-4" />
+        </button>
+      </div>
     </section>
   );
 }
 
+/** Complete Dynamic Layouts Catalogue for /collections page */
+export function CollectionsCatalogue() {
+  const { settings } = useStoreSettings();
+  const collections =
+    settings.collections && settings.collections.length > 0
+      ? settings.collections
+      : DEFAULT_COLLECTIONS;
+
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  const categories = ["all", ...Array.from(new Set(collections.map((c) => c.name)))];
+
+  const filtered =
+    activeCategory === "all"
+      ? collections
+      : collections.filter((c) => c.name.toLowerCase() === activeCategory.toLowerCase());
+
+  return (
+    <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-20">
+      {/* Category Filter Pills */}
+      <div className="mb-14 flex flex-wrap items-center justify-center gap-2.5">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setActiveCategory(cat)}
+            className={`rounded-full px-5 py-2 font-sans text-xs font-medium tracking-wider uppercase transition-all duration-300 ${
+              activeCategory.toLowerCase() === cat.toLowerCase()
+                ? "bg-maroon text-ivory shadow-md scale-105"
+                : "border border-gold/30 bg-white/80 text-maroon-ink/75 hover:border-gold hover:text-maroon"
+            }`}
+          >
+            {cat === "all" ? "All Masterpieces" : cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Dynamic Layouts Grid & Stream */}
+      <div className="space-y-16">
+        {filtered.map((item, idx) => {
+          const imgSrc = getCollectionImage(item, settings.sectionImages);
+          const layout = item.layoutType || "standard";
+
+          // 1. FEATURED WIDE BANNER LAYOUT
+          if (layout === "featured-wide") {
+            return (
+              <div
+                key={item.id}
+                className="overflow-hidden rounded-3xl border border-gold/40 bg-maroon-deep text-ivory shadow-2xl transition-all duration-500 hover:shadow-gold/10"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="flex flex-col justify-center p-8 md:p-14 lg:col-span-6">
+                    {item.badge && (
+                      <span className="w-fit rounded-full bg-gold/20 px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-gold uppercase">
+                        {item.badge}
+                      </span>
+                    )}
+                    <span className="mt-3 font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
+                      {item.subtitle}
+                    </span>
+                    <h3 className="mt-3 font-serif text-3xl font-light leading-tight sm:text-4xl md:text-5xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 font-sans text-sm font-light leading-relaxed text-ivory/80">
+                      {item.detail}
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-gold/20 pt-6 font-sans text-xs text-gold">
+                      <span>{item.purity}</span>
+                      <span className="opacity-40">•</span>
+                      <span>{item.craft}</span>
+                      <span className="opacity-40">•</span>
+                      <span className="text-ivory/70">{item.pieceCount}</span>
+                    </div>
+
+                    <div className="mt-8">
+                      <Link
+                        to={item.route || "/collections"}
+                        className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-7 py-3 font-sans text-xs font-semibold tracking-wider text-maroon-ink uppercase transition-all hover:bg-transparent hover:text-gold"
+                      >
+                        <span>Explore Collection</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {imgSrc && (
+                    <div className="relative min-h-[350px] lg:col-span-6">
+                      <img
+                        src={imgSrc}
+                        alt={item.alt || item.title}
+                        className="h-full w-full object-cover"
+                        loading={idx < 2 ? "eager" : "lazy"}
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-maroon-deep lg:to-transparent" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          }
+
+          // 2. ATELIER SPOTLIGHT (Deep Obsidian Maroon Frame with Radiant Gold Halo)
+          if (layout === "atelier-spotlight") {
+            return (
+              <div
+                key={item.id}
+                className="group relative overflow-hidden rounded-3xl border-2 border-gold/50 bg-gradient-to-br from-maroon-deep via-black/90 to-maroon-deep p-8 text-ivory shadow-xl sm:p-12"
+              >
+                <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+                  <div className="md:col-span-5">
+                    {imgSrc && (
+                      <div className="relative mx-auto aspect-square max-w-[320px] overflow-hidden rounded-2xl border border-gold/40 bg-black/40 p-2 shadow-2xl">
+                        <img
+                          src={imgSrc}
+                          alt={item.alt || item.title}
+                          className="h-full w-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-gold/30" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="md:col-span-7">
+                    <div className="flex items-center gap-3">
+                      <Sparkles className="h-5 w-5 text-gold" />
+                      <span className="font-sans text-[10px] font-bold tracking-[0.4em] text-gold uppercase">
+                        {item.badge || "Atelier Masterwork"}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-3xl font-light text-ivory sm:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 font-sans text-xs font-semibold text-gold-brush uppercase tracking-widest">
+                      {item.subtitle}
+                    </p>
+                    <p className="mt-4 font-sans text-sm font-light leading-relaxed text-ivory/75">
+                      {item.detail}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 font-sans text-xs text-ivory/80">
+                      <span className="rounded-md bg-gold/15 px-2.5 py-1 text-gold font-semibold">
+                        {item.purity}
+                      </span>
+                      <span>{item.craft}</span>
+                      <span>•</span>
+                      <span>{item.pieceCount}</span>
+                    </div>
+
+                    <div className="mt-8">
+                      <Link
+                        to={item.route || "/collections"}
+                        className="inline-flex items-center gap-2 rounded-full border border-gold px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-gold uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          // 3. SPLIT REVERSED (Image Left, Text Right)
+          if (layout === "split-reversed") {
+            return (
+              <div
+                key={item.id}
+                className="overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-md transition-all hover:shadow-xl"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-12">
+                  {imgSrc && (
+                    <div className="relative min-h-[300px] overflow-hidden md:col-span-6">
+                      <img
+                        src={imgSrc}
+                        alt={item.alt || item.title}
+                        className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div
+                    className={`flex flex-col justify-center p-8 md:p-12 ${
+                      imgSrc ? "md:col-span-6" : "md:col-span-12"
+                    }`}
+                  >
+                    {item.badge && (
+                      <span className="w-fit rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                        {item.badge}
+                      </span>
+                    )}
+                    <span className="mt-2 font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
+                      {item.subtitle}
+                    </span>
+                    <h3 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 font-sans text-xs sm:text-sm font-light leading-relaxed text-maroon-ink/80">
+                      {item.detail}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-gold/20 pt-4 font-sans text-xs text-maroon-ink/70">
+                      <span className="font-semibold text-gold-deep">{item.purity}</span>
+                      <span>•</span>
+                      <span>{item.craft}</span>
+                      <span>•</span>
+                      <span>{item.pieceCount}</span>
+                    </div>
+
+                    <div className="mt-6">
+                      <Link
+                        to={item.route || "/collections"}
+                        className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-widest text-maroon uppercase hover:text-gold-deep"
+                      >
+                        <span>Explore Pieces</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          // 4. MINIMAL CARD
+          if (layout === "minimal-card") {
+            return (
+              <div
+                key={item.id}
+                className="group rounded-2xl border border-gold/30 bg-white p-6 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"
+              >
+                <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                  {imgSrc && (
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl bg-sandstone sm:col-span-4">
+                      <img
+                        src={imgSrc}
+                        alt={item.alt || item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className={imgSrc ? "sm:col-span-8" : "sm:col-span-12"}>
+                    <div className="flex items-center justify-between">
+                      <span className="font-sans text-[10px] font-bold text-gold-deep uppercase tracking-wider">
+                        {item.name}
+                      </span>
+                      {item.badge && (
+                        <span className="rounded-full bg-sandstone px-2.5 py-0.5 font-sans text-[9px] font-semibold text-maroon uppercase">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="mt-1 font-serif text-2xl font-light text-maroon">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 font-sans text-xs font-light text-maroon-ink/75">
+                      {item.detail}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-gold/20 pt-3">
+                      <span className="font-sans text-xs font-semibold text-gold-deep">
+                        {item.purity}
+                      </span>
+                      <Link
+                        to={item.route || "/collections"}
+                        className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-maroon hover:text-gold"
+                      >
+                        <span>View</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          // 5. STANDARD LUXURY CARD (Default)
+          return (
+            <div
+              key={item.id}
+              className="overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-md transition-all hover:shadow-xl"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                <div
+                  className={`flex flex-col justify-center p-8 md:p-12 ${
+                    imgSrc ? "md:col-span-6" : "md:col-span-12"
+                  }`}
+                >
+                  {item.badge && (
+                    <span className="w-fit rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                      {item.badge}
+                    </span>
+                  )}
+                  <span className="mt-2 font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
+                    {item.subtitle}
+                  </span>
+                  <h3 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-4xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 font-sans text-xs sm:text-sm font-light leading-relaxed text-maroon-ink/80">
+                    {item.detail}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-gold/20 pt-4 font-sans text-xs text-maroon-ink/70">
+                    <span className="font-semibold text-gold-deep">{item.purity}</span>
+                    <span>•</span>
+                    <span>{item.craft}</span>
+                    <span>•</span>
+                    <span>{item.pieceCount}</span>
+                  </div>
+
+                  <div className="mt-6">
+                    <Link
+                      to={item.route || "/collections"}
+                      className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-widest text-maroon uppercase hover:text-gold-deep"
+                    >
+                      <span>Explore Collection</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {imgSrc && (
+                  <div className="relative min-h-[300px] overflow-hidden md:col-span-6">
+                    <img
+                      src={imgSrc}
+                      alt={item.alt || item.title}
+                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -22,7 +22,7 @@ export function Logo({
       className={cn(
         "relative flex flex-col items-center justify-center select-none",
         animate && "animate-pulse",
-        className
+        className,
       )}
       role="img"
       aria-label="Legacy Jewellers — Since 1956"
@@ -34,7 +34,7 @@ export function Logo({
           "h-full w-full object-contain transition-all duration-500",
           tone === "light"
             ? "drop-shadow-[0_2px_14px_rgba(201,162,39,0.35)] filter brightness-125 contrast-125"
-            : "drop-shadow-sm"
+            : "drop-shadow-sm",
         )}
       />
     </div>
@@ -50,4 +50,3 @@ export function LogoMark({
 }) {
   return <Logo className={className} tone={tone} showLegacy={false} />;
 }
-
