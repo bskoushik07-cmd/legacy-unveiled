@@ -49,6 +49,31 @@ export interface PaymentSettings {
 export type CollectionLayoutType =
   "standard" | "featured-wide" | "split-reversed" | "atelier-spotlight" | "minimal-card";
 
+export type InstagramContentType = "reel" | "post";
+
+export interface InstagramMediaItem {
+  id: string;
+  type: InstagramContentType;
+  title: string;
+  mediaUrl: string; // custom image/video url or asset key
+  postUrl: string; // instagram link
+  caption: string;
+  viewsOrLikes: string; // e.g. "284K views" or "18.4K likes"
+  audioTrack?: string;
+  tag?: string;
+  aspectRatio?: "vertical" | "square";
+}
+
+export interface InstagramFeedConfig {
+  enabled: boolean;
+  handle: string;
+  profileUrl: string;
+  followersCount: string;
+  postsCount: string;
+  tagline: string;
+  items: InstagramMediaItem[];
+}
+
 export interface CollectionItem {
   id: string;
   name: string;
@@ -74,6 +99,7 @@ export interface StoreSettings {
   sectionImages: Record<string, string | null>; // id -> custom Image URL/Base64 or null if deleted
   payment: PaymentSettings;
   collections: CollectionItem[];
+  instagram?: InstagramFeedConfig;
   adminNote?: string;
 }
 
@@ -375,27 +401,113 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
 ];
 
+export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
+  enabled: true,
+  handle: "@lalithajewelleryofficial",
+  profileUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+  followersCount: "485K+",
+  postsCount: "1,420",
+  tagline: "Fine Craftsmanship • Heritage Gold, Uncut Polki & Solitaire Diamonds Since 1956",
+  items: [
+    {
+      id: "insta-1",
+      type: "reel",
+      title: "Royal Vivaha Choker in 22K Gold",
+      mediaUrl: "bridalEditorial",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "Grace sculpted in pure 22 Karat gold with hand-cut Burma rubies and uncut diamonds. An heirloom crafted for generations of royal brides. 👑✨ #LalithaJewellers #BridalJewellery #22KGold #IndianWedding",
+      viewsOrLikes: "284K views",
+      audioTrack: "Original Audio • Lalitha Royal Weddings",
+      tag: "Bridal Couture",
+      aspectRatio: "vertical",
+    },
+    {
+      id: "insta-2",
+      type: "reel",
+      title: "Nakas Temple Goddess Repoussé",
+      mediaUrl: "catNakas",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "Witness the divine patience behind Nakas repoussé art. Master artisans hand-chasing sacred temple motifs in pure 24K gold foil. 🪔 #TempleJewellery #HeritageGold #MasterCraft",
+      viewsOrLikes: "412K views",
+      audioTrack: "Vedic Flute Symphony • Temple Echoes",
+      tag: "Nakas Temple",
+      aspectRatio: "vertical",
+    },
+    {
+      id: "insta-3",
+      type: "reel",
+      title: "Solitaire Brilliance Light Performance",
+      mediaUrl: "catDiamond",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "Triple excellent cut, D-flawless brilliance. Watch the light performance and fire dispersion of our signature solitaire diamond rings. 💎 #SolitaireDiamonds #FineJewellery #LalithaDiamonds",
+      viewsOrLikes: "196K views",
+      audioTrack: "Atelier Acoustic Strings • Lalitha Solitaires",
+      tag: "Solitaires",
+      aspectRatio: "vertical",
+    },
+    {
+      id: "insta-4",
+      type: "post",
+      title: "Imperial Polki & Zambian Emerald Necklace",
+      mediaUrl: "catBridalKundan",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "The majestic symphony of luminous Zambian drops set amidst uncut polki diamonds. A statement crafted for grand soirées. 🌿👑 #PolkiJewellery #RoyalNecklace #LalithaCouture",
+      viewsOrLikes: "28.4K likes",
+      tag: "Imperial Polki",
+      aspectRatio: "square",
+    },
+    {
+      id: "insta-5",
+      type: "post",
+      title: "Contemporary Everyday Featherlight Bangles",
+      mediaUrl: "catContemporary",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "Understated everyday luxury. Featherlight flexible gold crafted with Italian precision meshes and silky smooth contours. #ContemporaryGold #EverydayLuxury #ModernElegance",
+      viewsOrLikes: "16.8K likes",
+      tag: "Contemporary",
+      aspectRatio: "square",
+    },
+    {
+      id: "insta-6",
+      type: "post",
+      title: "Sanctified 999.9 Fine Silver Pooja Collection",
+      mediaUrl: "catSilverArticles",
+      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      caption:
+        "Purity sanctified. Hand-engraved 999.9 fine silver pooja articles, kalash, and diyas for festive pujas and auspicious housewarmings. 🕉️ #SilverPooja #SilverArticles #PureSilver",
+      viewsOrLikes: "21.3K likes",
+      tag: "Pure Silver 999",
+      aspectRatio: "square",
+    },
+  ],
+};
+
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   rates: {
     gold24k: {
-      purity: "24K (99.9% Pure Gold)",
-      ratePerGram: 8745,
-      ratePer10g: 87450,
-      changeToday: 35,
+      purity: "24 Karat (99.9% Pure Gold)",
+      ratePerGram: 8890,
+      ratePer10g: 88900,
+      changeToday: 45,
       trend: "up",
     },
     gold22k: {
-      purity: "22K (91.6% Hallmark Gold)",
-      ratePerGram: 8016,
-      ratePer10g: 80160,
-      changeToday: 32,
+      purity: "22 Karat (91.6% Hallmark Gold)",
+      ratePerGram: 8149,
+      ratePer10g: 81490,
+      changeToday: 40,
       trend: "up",
     },
     gold18k: {
-      purity: "18K (75.0% Luxury Gold)",
-      ratePerGram: 6560,
-      ratePer10g: 65600,
-      changeToday: 26,
+      purity: "18 Karat (75.0% Fine Diamond Gold)",
+      ratePerGram: 6668,
+      ratePer10g: 66680,
+      changeToday: 30,
       trend: "up",
     },
     silver999: {
@@ -436,5 +548,6 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
     onlinePortalUrl: "https://form.qfixonline.com/laithamart",
   },
   collections: DEFAULT_COLLECTIONS,
+  instagram: DEFAULT_INSTAGRAM_FEED,
   adminNote: "Market rates verified with Bullion Association standards.",
 };

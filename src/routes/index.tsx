@@ -13,6 +13,7 @@ import { Showcase } from "@/components/Showcase";
 import { Bridal } from "@/components/Bridal";
 import { Diamonds } from "@/components/Diamonds";
 import { Silver } from "@/components/Silver";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import { Finale } from "@/components/Finale";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -60,6 +61,7 @@ function Index() {
         <Bridal />
         <Diamonds />
         <Silver />
+        <InstagramFeed />
         <Finale />
       </main>
       <Footer />

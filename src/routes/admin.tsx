@@ -8,8 +8,16 @@ import {
   CollectionItem,
   CollectionLayoutType,
   DEFAULT_COLLECTIONS,
+  InstagramMediaItem,
+  InstagramFeedConfig,
+  DEFAULT_INSTAGRAM_FEED,
 } from "@/lib/types";
-import { getSectionImage, getCollectionImage, DEFAULT_ASSETS } from "@/lib/assets-map";
+import {
+  getSectionImage,
+  getCollectionImage,
+  getInstagramMediaImage,
+  DEFAULT_ASSETS,
+} from "@/lib/assets-map";
 import { uploadImageToSupabase } from "@/lib/supabase";
 import {
   Lock,
@@ -37,6 +45,8 @@ import {
   Layers,
   LayoutGrid,
   X,
+  Film,
+  Play,
 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 
@@ -62,12 +72,27 @@ function AdminPage() {
 
   // Tab State
   const [activeTab, setActiveTab] = useState<
-    "sections" | "rates" | "collections" | "payment" | "media"
+    "sections" | "rates" | "collections" | "payment" | "instagram" | "media"
   >("collections");
   const [pageFilter, setPageFilter] = useState<string>("all");
   const [formData, setFormData] = useState<StoreSettings>(settings);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // Instagram Plugin State
+  const [isAddingInsta, setIsAddingInsta] = useState(false);
+  const [uploadingInstaMedia, setUploadingInstaMedia] = useState(false);
+  const [instaFormData, setInstaFormData] = useState<Partial<InstagramMediaItem>>({
+    type: "reel",
+    title: "",
+    mediaUrl: "",
+    postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+    caption: "",
+    viewsOrLikes: "250K views",
+    audioTrack: "Original Audio • Lalitha Royal Weddings",
+    tag: "Fine Jewellery",
+    aspectRatio: "vertical",
+  });
 
   // Collections Layouts State
   const [isAddingLayout, setIsAddingLayout] = useState(false);
@@ -497,6 +522,16 @@ function AdminPage() {
               }`}
             >
               💳 Payment & QR Code
+            </button>
+            <button
+              onClick={() => setActiveTab("instagram")}
+              className={`rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+                activeTab === "instagram"
+                  ? "bg-maroon text-ivory shadow-md"
+                  : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
+              }`}
+            >
+              📱 Instagram Reels & Posts
             </button>
             <button
               onClick={() => setActiveTab("media")}
@@ -2254,6 +2289,492 @@ function AdminPage() {
                 </div>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* TAB 5: INSTAGRAM FEED & REELS CMS */}
+        {activeTab === "instagram" && (
+          <div className="mt-8 space-y-8">
+            <div className="rounded-2xl border border-gold/30 bg-white p-8 shadow-sm">
+              <div className="flex flex-col justify-between gap-4 border-b border-gold/20 pb-6 sm:flex-row sm:items-center">
+                <div>
+                  <span className="font-sans text-[10px] font-semibold tracking-[0.4em] text-gold-deep uppercase">
+                    ✦ Social Dispatch & Video Engine
+                  </span>
+                  <h2 className="mt-1 font-serif text-3xl font-light text-maroon">
+                    Instagram Reels & Posts Plugin
+                  </h2>
+                  <p className="mt-1 font-sans text-xs font-light text-maroon-ink/75">
+                    Curate your visual journal displayed on the homepage. Add trending reels,
+                    couture stills, and upload photos/videos directly from your system.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInstaFormData({
+                        type: "reel",
+                        title: "",
+                        mediaUrl: "",
+                        postUrl: (formData.instagram || DEFAULT_INSTAGRAM_FEED).profileUrl,
+                        caption: "",
+                        viewsOrLikes: "250K views",
+                        audioTrack: "Original Audio • Lalitha Royal Weddings",
+                        tag: "Fine Jewellery",
+                        aspectRatio: "vertical",
+                      });
+                      setIsAddingInsta(true);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full border border-maroon bg-maroon px-5 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase shadow-md transition-all hover:bg-maroon-deep"
+                  >
+                    <Plus className="h-4 w-4 text-gold" />
+                    <span>Add Reel or Post</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Instagram Account Profile Settings */}
+              <div className="mt-8 rounded-2xl border border-gold/30 bg-sandstone/30 p-6">
+                <h3 className="font-serif text-xl font-light text-maroon">
+                  Account Badge & Header Settings
+                </h3>
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Instagram Handle
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="@lalithajewelleryofficial"
+                      value={(formData.instagram || DEFAULT_INSTAGRAM_FEED).handle}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          instagram: {
+                            ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                            handle: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Profile URL
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="https://www.instagram.com/lalithajewelleryofficial/"
+                      value={(formData.instagram || DEFAULT_INSTAGRAM_FEED).profileUrl}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          instagram: {
+                            ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                            profileUrl: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Followers Count Badge
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="485K+"
+                      value={(formData.instagram || DEFAULT_INSTAGRAM_FEED).followersCount}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          instagram: {
+                            ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                            followersCount: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                      Posts Count Badge
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="1,420"
+                      value={(formData.instagram || DEFAULT_INSTAGRAM_FEED).postsCount}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          instagram: {
+                            ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                            postsCount: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Active Reels & Posts Grid */}
+              <div className="mt-8 space-y-4">
+                <div className="flex items-center justify-between border-b border-gold/20 pb-3">
+                  <span className="font-serif text-lg font-medium text-maroon">
+                    Active Feed Showcase (
+                    {(formData.instagram || DEFAULT_INSTAGRAM_FEED).items.length} Items)
+                  </span>
+                  <span className="font-sans text-[11px] text-maroon-ink/65">
+                    Click trash icon to delete or Add button above to create new reels/posts.
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {(formData.instagram || DEFAULT_INSTAGRAM_FEED).items.map((item) => {
+                    const imgSrc = getInstagramMediaImage(item.mediaUrl);
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex gap-4 rounded-2xl border border-gold/30 bg-sandstone/20 p-4 shadow-sm"
+                      >
+                        <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-gold/40 bg-maroon-deep">
+                          <img
+                            src={imgSrc}
+                            alt={item.title}
+                            className="h-full w-full object-cover"
+                          />
+                          <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-0.5 text-[8px] font-bold text-white uppercase">
+                            {item.type}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-1 flex-col justify-between">
+                          <div>
+                            <div className="flex items-center justify-between">
+                              <span className="font-sans text-[10px] font-semibold text-gold-deep uppercase">
+                                {item.tag || "Atelier"}
+                              </span>
+                              <span className="text-[10px] text-maroon-ink/60">
+                                {item.viewsOrLikes}
+                              </span>
+                            </div>
+                            <h4 className="mt-1 font-serif text-sm font-semibold text-maroon line-clamp-1">
+                              {item.title}
+                            </h4>
+                            <p className="mt-1 font-sans text-[10px] text-maroon-ink/75 line-clamp-2">
+                              {item.caption}
+                            </p>
+                          </div>
+
+                          <div className="mt-2 flex items-center justify-end">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const curItems = (formData.instagram || DEFAULT_INSTAGRAM_FEED)
+                                  .items;
+                                const nextItems = curItems.filter((i) => i.id !== item.id);
+                                setFormData({
+                                  ...formData,
+                                  instagram: {
+                                    ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                                    items: nextItems,
+                                  },
+                                });
+                              }}
+                              className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-600 hover:text-white"
+                              title="Delete Item"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Dialog: Add New Reel or Post */}
+            {isAddingInsta && (
+              <div
+                onClick={() => setIsAddingInsta(false)}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-in fade-in"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gold/40 bg-ivory p-6 shadow-2xl sm:p-8"
+                >
+                  <div className="flex items-center justify-between border-b border-gold/20 pb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white">
+                        <Plus className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-2xl font-light text-maroon">
+                          Add New Instagram Content
+                        </h3>
+                        <p className="font-sans text-xs text-maroon-ink/70">
+                          Create a reel (9:16) or photo post for the homepage visual journal.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsAddingInsta(false)}
+                      className="rounded-full bg-sandstone p-2 text-maroon-ink hover:bg-gold hover:text-maroon-ink"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="mt-6 space-y-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                          Content Type
+                        </label>
+                        <select
+                          value={instaFormData.type}
+                          onChange={(e) =>
+                            setInstaFormData({
+                              ...instaFormData,
+                              type: e.target.value as "reel" | "post",
+                              viewsOrLikes:
+                                e.target.value === "reel" ? "250K views" : "15.4K likes",
+                            })
+                          }
+                          className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                        >
+                          <option value="reel">🎬 Instagram Reel (Vertical Video)</option>
+                          <option value="post">📸 Instagram Post (Still / Carousel)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                          Title / Headline
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g. Royal Polki Choker"
+                          value={instaFormData.title || ""}
+                          onChange={(e) =>
+                            setInstaFormData({ ...instaFormData, title: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                          Views or Likes Display Text
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 340K views or 18.2K likes"
+                          value={instaFormData.viewsOrLikes || ""}
+                          onChange={(e) =>
+                            setInstaFormData({ ...instaFormData, viewsOrLikes: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                          Category Tag
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Bridal 2026, Temple Gold, Solitaire"
+                          value={instaFormData.tag || ""}
+                          onChange={(e) =>
+                            setInstaFormData({ ...instaFormData, tag: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {instaFormData.type === "reel" && (
+                      <div>
+                        <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                          Audio Track Name
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Original Audio • Lalitha Royal Weddings"
+                          value={instaFormData.audioTrack || ""}
+                          onChange={(e) =>
+                            setInstaFormData({ ...instaFormData, audioTrack: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                        />
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                        Instagram Post Link
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://www.instagram.com/reel/... or https://www.instagram.com/p/..."
+                        value={instaFormData.postUrl || ""}
+                        onChange={(e) =>
+                          setInstaFormData({ ...instaFormData, postUrl: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                        Full Caption with Hashtags
+                      </label>
+                      <textarea
+                        rows={3}
+                        placeholder="Write your Instagram caption and #LalithaJewellers hashtags..."
+                        value={instaFormData.caption || ""}
+                        onChange={(e) =>
+                          setInstaFormData({ ...instaFormData, caption: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-gold/40 bg-white p-3 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+
+                    {/* Media File Upload */}
+                    <div className="rounded-2xl border border-gold/30 bg-sandstone/40 p-4">
+                      <span className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
+                        Upload Media Image / Thumbnail
+                      </span>
+                      <div className="mt-3 flex flex-wrap items-center gap-4">
+                        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-maroon bg-maroon px-5 py-2.5 font-sans text-xs font-semibold text-ivory uppercase shadow hover:bg-maroon-deep">
+                          {uploadingInstaMedia ? (
+                            <>
+                              <Loader2 className="h-4 w-4 animate-spin text-gold" />
+                              <span>Uploading...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="h-4 w-4 text-gold" />
+                              <span>📁 Upload from System</span>
+                            </>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/*,video/*"
+                            disabled={uploadingInstaMedia}
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                try {
+                                  setUploadingInstaMedia(true);
+                                  const url = await uploadImageToSupabase(
+                                    file,
+                                    `insta-${Date.now()}`,
+                                  );
+                                  if (url) {
+                                    setInstaFormData((prev) => ({ ...prev, mediaUrl: url }));
+                                  }
+                                } finally {
+                                  setUploadingInstaMedia(false);
+                                }
+                              }
+                            }}
+                          />
+                        </label>
+
+                        <div className="flex-1 min-w-[200px]">
+                          <input
+                            type="text"
+                            placeholder="Or paste direct image/video URL"
+                            value={instaFormData.mediaUrl || ""}
+                            onChange={(e) =>
+                              setInstaFormData({ ...instaFormData, mediaUrl: e.target.value })
+                            }
+                            className="w-full rounded-xl border border-gold/40 bg-white p-2.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      {instaFormData.mediaUrl && (
+                        <div className="mt-3 flex items-center gap-3">
+                          <img
+                            src={getInstagramMediaImage(instaFormData.mediaUrl)}
+                            alt="Preview"
+                            className="h-16 w-16 rounded-xl object-cover border border-gold"
+                          />
+                          <span className="text-xs font-semibold text-emerald-700">
+                            ✓ Media Loaded & Ready
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-6 flex justify-end gap-3 border-t border-gold/20 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setIsAddingInsta(false)}
+                        className="rounded-full border border-gold/40 bg-sandstone px-6 py-2.5 font-sans text-xs font-semibold text-maroon uppercase hover:bg-gold"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!instaFormData.title) {
+                            alert("Please enter a title.");
+                            return;
+                          }
+                          const newItem: InstagramMediaItem = {
+                            id: `insta-${Date.now()}`,
+                            type: instaFormData.type || "reel",
+                            title: instaFormData.title,
+                            mediaUrl: instaFormData.mediaUrl || "bridalEditorial",
+                            postUrl:
+                              instaFormData.postUrl ||
+                              (formData.instagram || DEFAULT_INSTAGRAM_FEED).profileUrl,
+                            caption: instaFormData.caption || "",
+                            viewsOrLikes: instaFormData.viewsOrLikes || "250K views",
+                            audioTrack: instaFormData.audioTrack,
+                            tag: instaFormData.tag || "Fine Jewellery",
+                            aspectRatio: instaFormData.type === "reel" ? "vertical" : "square",
+                          };
+                          const cur = (formData.instagram || DEFAULT_INSTAGRAM_FEED).items;
+                          setFormData({
+                            ...formData,
+                            instagram: {
+                              ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                              items: [newItem, ...cur],
+                            },
+                          });
+                          setIsAddingInsta(false);
+                        }}
+                        className="rounded-full border border-maroon bg-maroon px-8 py-2.5 font-sans text-xs font-semibold text-ivory uppercase shadow hover:bg-maroon-deep"
+                      >
+                        Add to Instagram Feed
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </main>

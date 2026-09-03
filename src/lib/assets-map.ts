@@ -72,3 +72,21 @@ export function getCollectionImage(
     getSectionImage(item.id, customMap) ?? DEFAULT_ASSETS[item.id] ?? DEFAULT_ASSETS.hero ?? null
   );
 }
+
+/**
+ * Helper to resolve Instagram item images:
+ * - If it's a web/storage URL or data URL, return it
+ * - If it matches a key in DEFAULT_ASSETS, return the imported asset
+ * - Otherwise fallback to hero/bridal asset
+ */
+export function getInstagramMediaImage(mediaKeyOrUrl: string): string {
+  if (!mediaKeyOrUrl) return DEFAULT_ASSETS.bridalEditorial;
+  if (
+    mediaKeyOrUrl.startsWith("http://") ||
+    mediaKeyOrUrl.startsWith("https://") ||
+    mediaKeyOrUrl.startsWith("data:")
+  ) {
+    return mediaKeyOrUrl;
+  }
+  return DEFAULT_ASSETS[mediaKeyOrUrl] || DEFAULT_ASSETS.bridalEditorial;
+}
