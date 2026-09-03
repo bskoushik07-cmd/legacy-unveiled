@@ -15,7 +15,7 @@ interface StoreSettingsContextType {
   toggleCompactMode: () => Promise<void>;
 }
 
-const LOCAL_STORAGE_KEY = "lalitha_store_settings_v2";
+const LOCAL_STORAGE_KEY = "lalitha_store_settings_v3";
 
 const StoreSettingsContext = createContext<StoreSettingsContextType>({
   settings: DEFAULT_STORE_SETTINGS,

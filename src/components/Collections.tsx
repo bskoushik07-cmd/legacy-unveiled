@@ -46,7 +46,7 @@ export function Collections() {
   const touchStartY = useRef<number | null>(null);
 
   const { settings } = useStoreSettings();
-  const showImages = settings.display.showImages;
+  const showImages = settings.display?.showImages !== false;
   const collections =
     settings.collections && settings.collections.length > 0
       ? settings.collections
@@ -164,7 +164,7 @@ export function Collections() {
     >
       {collections.map((c, i) => {
         const catImgSrc = getCollectionImage(c, settings.sectionImages);
-        const hasImg = showImages && !!catImgSrc;
+        const hasImg = !!catImgSrc;
 
         return (
           <article
