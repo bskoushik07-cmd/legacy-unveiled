@@ -71,6 +71,7 @@ export interface InstagramFeedConfig {
   followersCount: string;
   postsCount: string;
   tagline: string;
+  embedCode?: string; // Official Instagram widget HTML / iframe / script code
   items: InstagramMediaItem[];
 }
 

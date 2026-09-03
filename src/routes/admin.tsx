@@ -2425,6 +2425,38 @@ function AdminPage() {
                     />
                   </div>
                 </div>
+
+                {/* Official Instagram Plugin / Embed Code Box */}
+                <div className="mt-6 border-t border-gold/20 pt-6">
+                  <div>
+                    <h4 className="font-serif text-base font-medium text-maroon">
+                      Official Instagram Plugin / Embed Code (Script or Iframe)
+                    </h4>
+                    <p className="mt-1 font-sans text-xs text-maroon-ink/70">
+                      Paste the embed code or plugin script given by Instagram or your Instagram
+                      widget provider (e.g. SnapWidget, Elfsight, Behold, or Meta Embed Code). When
+                      provided, it will render your live Instagram stream directly on the homepage.
+                    </p>
+                  </div>
+                  <textarea
+                    rows={4}
+                    placeholder="<blockquote class='instagram-media' ...> or <iframe src='...'> or <script ...></script>"
+                    value={(formData.instagram || DEFAULT_INSTAGRAM_FEED).embedCode || ""}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        instagram: {
+                          ...(formData.instagram || DEFAULT_INSTAGRAM_FEED),
+                          embedCode: e.target.value,
+                        },
+                      })
+                    }
+                    className="mt-3 w-full rounded-xl border border-gold/40 bg-white p-3 font-mono text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                  />
+                  <span className="mt-1 block font-sans text-[10px] text-maroon-ink/60">
+                    Leave blank to use the curated visual strip of your atelier jewelry photos.
+                  </span>
+                </div>
               </div>
 
               {/* Active Reels & Posts Grid */}
