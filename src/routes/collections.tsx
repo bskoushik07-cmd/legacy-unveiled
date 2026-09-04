@@ -12,7 +12,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { GoldButton } from "@/components/Magnetic";
 import { ArrowRight } from "lucide-react";
 
-import bridalEditorialImg from "@/assets/bridal-editorial.jpg";
+import collectionsHeroImg from "@/assets/collections-hero.jpg";
 
 export const Route = createFileRoute("/collections")({
   head: () => ({
@@ -53,7 +53,8 @@ function CollectionsPage() {
           highlightedTitle="COLLECTIONS"
           subtitle="Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver."
           breadcrumb="Collections"
-          backgroundImage={bridalEditorialImg}
+          backgroundImage={collectionsHeroImg}
+          imageOpacity="opacity-95"
         />
 
         {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase */}
