@@ -4,8 +4,6 @@ import { Menu, Search, X, Shield, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
-import { LiveRatesTicker } from "./LiveRatesTicker";
-import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 const LINKS = [
   { label: "Home", to: "/" },
@@ -22,10 +20,6 @@ export function Navbar() {
 
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-
-  const { settings } = useStoreSettings();
-  const showTickerOnAllPages = settings.display.showTickerOnAllPages;
-  const isHomePage = currentPath === "/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,8 +44,6 @@ export function Navbar() {
           scrolled ? "bg-ivory/95 backdrop-blur-md shadow-sm py-2" : "bg-transparent py-4",
         )}
       >
-        {(showTickerOnAllPages || isHomePage) && <LiveRatesTicker />}
-
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-12">
           {/* Logo */}
           <Link
