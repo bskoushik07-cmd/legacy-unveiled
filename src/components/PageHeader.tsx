@@ -63,9 +63,8 @@ export function PageHeader({
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center md:px-12">
-        {/* Luxury Glass Scrim for pristine typography contrast against the photo */}
-        <div className="rounded-3xl border border-gold/30 bg-maroon-deep/65 p-8 shadow-2xl backdrop-blur-md md:p-12">
-          {/* Breadcrumbs */}
+        {/* Breadcrumbs - only rendered if passed */}
+        {(breadcrumbs || breadcrumb) && (
           <nav
             aria-label="Breadcrumb"
             className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/30 bg-maroon-ink/70 px-4 py-1.5 font-sans text-[11px] font-medium tracking-[0.2em] text-ivory/85 uppercase backdrop-blur-md"
@@ -93,32 +92,32 @@ export function PageHeader({
               </>
             )}
           </nav>
+        )}
 
-          {/* Badge */}
-          <div>
-            <span className="font-sans text-[10px] font-semibold tracking-[0.45em] text-gold uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-              ✦ {displayBadge}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="mt-4 font-serif text-3xl font-light tracking-tight text-ivory drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl lg:text-7xl">
-            {title}{" "}
-            {highlightedTitle && (
-              <span className="italic text-gold-brush block sm:inline mt-1 sm:mt-0 font-normal">
-                {highlightedTitle}
-              </span>
-            )}
-          </h1>
-
-          {/* Subtitle */}
-          <p className="mx-auto mt-6 max-w-2xl font-sans text-sm font-light leading-relaxed text-ivory/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] md:text-base">
-            {subtitle}
-          </p>
-
-          {/* Decorative gold hairline */}
-          <div className="gold-hairline mx-auto mt-8 h-px w-36" />
+        {/* Badge */}
+        <div>
+          <span className="font-sans text-[10px] font-semibold tracking-[0.45em] text-gold uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            ✦ {displayBadge}
+          </span>
         </div>
+
+        {/* Title */}
+        <h1 className="mt-4 font-serif text-3xl font-light tracking-tight text-ivory drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] sm:text-5xl md:text-6xl lg:text-7xl">
+          {title}{" "}
+          {highlightedTitle && (
+            <span className="italic text-gold-brush block sm:inline mt-1 sm:mt-0 font-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+              {highlightedTitle}
+            </span>
+          )}
+        </h1>
+
+        {/* Subtitle */}
+        <p className="mx-auto mt-6 max-w-2xl font-sans text-sm font-light leading-relaxed text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] md:text-base">
+          {subtitle}
+        </p>
+
+        {/* Decorative gold hairline */}
+        <div className="gold-hairline mx-auto mt-8 h-px w-36" />
       </div>
     </section>
   );
