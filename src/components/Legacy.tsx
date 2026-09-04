@@ -67,16 +67,17 @@ export function Legacy() {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       const track = trackRef.current!;
-      const getX = () => -(track.scrollWidth - window.innerWidth);
+      const totalPanels = CHAPTERS.length;
+      const getDistance = () => window.innerWidth * (totalPanels - 1);
 
       const tween = gsap.to(track, {
-        x: getX,
+        x: () => -getDistance(),
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
           start: "top top",
-          end: () => `+=${track.scrollWidth - window.innerWidth}`,
-          scrub: 0.8,
+          end: () => `+=${getDistance()}`,
+          scrub: 0.6,
           pin: true,
           invalidateOnRefresh: true,
         },
@@ -117,8 +118,8 @@ export function Legacy() {
         scrollTrigger: {
           trigger: ref.current,
           start: "top top",
-          end: () => `+=${track.scrollWidth - window.innerWidth}`,
-          scrub: 0.8,
+          end: () => `+=${getDistance()}`,
+          scrub: 0.6,
         },
       });
     }, ref);
@@ -136,70 +137,72 @@ export function Legacy() {
         {CHAPTERS.map((c, i) => (
           <article
             key={c.year}
-            className={`legacy-panel relative flex h-full w-screen flex-col items-center justify-center gap-10 px-8 md:flex-row md:gap-16 md:px-20 ${c.bg}`}
+            className={`legacy-panel relative flex h-full w-screen shrink-0 min-w-[100vw] max-w-[100vw] overflow-hidden items-center justify-center ${c.bg}`}
           >
-            {/* Image Box */}
-            <div className="relative order-2 md:order-1 md:w-[42%] lg:w-[45%]">
-              <div className="overflow-hidden shadow-2xl">
-                <img
-                  src={c.image}
-                  alt={c.alt}
-                  loading="lazy"
-                  width={1024}
-                  height={1280}
-                  className={`legacy-img aspect-[3/4] w-full object-cover ${c.sepia ? "sepia-[0.35]" : ""}`}
-                />
+            <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-center gap-8 px-6 md:flex-row md:gap-12 lg:gap-16 md:px-12">
+              {/* Image Box */}
+              <div className="relative order-2 md:order-1 w-full max-w-sm md:w-[42%] lg:w-[45%] shrink-0">
+                <div className="overflow-hidden shadow-2xl rounded-sm">
+                  <img
+                    src={c.image}
+                    alt={c.alt}
+                    loading="lazy"
+                    width={1024}
+                    height={1280}
+                    className={`legacy-img aspect-[3/4] w-full object-cover ${c.sepia ? "sepia-[0.35]" : ""}`}
+                  />
+                </div>
+                <span className="absolute -left-2.5 -top-2.5 h-12 w-12 border-l-2 border-t-2 border-gold/70" />
+                <span className="absolute -bottom-2.5 -right-2.5 h-12 w-12 border-b-2 border-r-2 border-gold/70" />
               </div>
-              <span className="absolute -left-3 -top-3 h-14 w-14 border-l-2 border-t-2 border-gold/70" />
-              <span className="absolute -bottom-3 -right-3 h-14 w-14 border-b-2 border-r-2 border-gold/70" />
-            </div>
 
-            {/* Rich Content Box */}
-            <div className={`relative z-10 order-1 md:order-2 md:w-[50%] lg:w-[48%] ${c.ink}`}>
-              <div className="relative z-10">
-                <div className="flex items-center gap-4">
-                  <span className="legacy-reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-gold-brush leading-none">
-                    {c.year}
-                  </span>
-                  <div className="h-10 w-px bg-gold/40" />
-                  <span className="legacy-reveal font-sans text-[10px] font-bold tracking-[0.4em] text-gold uppercase">
-                    CHAPTER 0{i + 1} OF 0{CHAPTERS.length}
-                  </span>
-                </div>
+              {/* Rich Content Box */}
+              <div className={`relative z-10 order-1 md:order-2 flex-1 max-w-xl ${c.ink}`}>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4">
+                    <span className="legacy-reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-gold-brush leading-none">
+                      {c.year}
+                    </span>
+                    <div className="h-10 w-px bg-gold/40" />
+                    <span className="legacy-reveal font-sans text-[10px] font-bold tracking-[0.4em] text-gold uppercase">
+                      CHAPTER 0{i + 1} OF 0{CHAPTERS.length}
+                    </span>
+                  </div>
 
-                <p className="legacy-reveal mt-3 font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-                  {c.subtitle}
-                </p>
+                  <p className="legacy-reveal mt-3 font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
+                    {c.subtitle}
+                  </p>
 
-                <h3 className="legacy-reveal mt-3 font-serif text-3xl font-normal sm:text-4xl md:text-5xl lg:text-6xl tracking-wide">
-                  {c.title}
-                </h3>
+                  <h3 className="legacy-reveal mt-3 font-serif text-3xl font-normal sm:text-4xl md:text-5xl lg:text-6xl tracking-wide">
+                    {c.title}
+                  </h3>
 
-                <p className="legacy-reveal mt-4 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide opacity-85">
-                  {c.text}
-                </p>
+                  <p className="legacy-reveal mt-4 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide opacity-85">
+                    {c.text}
+                  </p>
 
-                {/* Archival Specs Grid (Fills empty maroon space with rich heritage details) */}
-                <div className="legacy-reveal mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 border-y border-gold/20 py-4">
-                  {c.specs.map((s, idx) => (
-                    <div key={idx} className="flex flex-col">
-                      <span className="font-sans text-[9px] uppercase tracking-widest opacity-60">
-                        {s.label}
-                      </span>
-                      <span className="mt-0.5 font-sans text-xs font-semibold tracking-wider text-gold">
-                        {s.val}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                  {/* Archival Specs Grid (Fills empty maroon space with rich heritage details) */}
+                  <div className="legacy-reveal mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 border-y border-gold/20 py-4">
+                    {c.specs.map((s, idx) => (
+                      <div key={idx} className="flex flex-col">
+                        <span className="font-sans text-[9px] uppercase tracking-widest opacity-60">
+                          {s.label}
+                        </span>
+                        <span className="mt-0.5 font-sans text-xs font-semibold tracking-wider text-gold">
+                          {s.val}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
 
-                {/* Chapter Action Link */}
-                <div className="legacy-reveal mt-6">
-                  <button className="group relative inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-[0.35em] text-gold uppercase">
-                    <span>Explore Chapter Story</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                    <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
-                  </button>
+                  {/* Chapter Action Link */}
+                  <div className="legacy-reveal mt-6">
+                    <button className="group relative inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-[0.35em] text-gold uppercase">
+                      <span>Explore Chapter Story</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

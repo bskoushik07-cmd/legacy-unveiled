@@ -126,25 +126,8 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Search, WhatsApp and Admin Icons */}
+          {/* Search and Admin Icons */}
           <div className="flex items-center gap-3 md:gap-4">
-            {/* WhatsApp Direct Header Link */}
-            <a
-              href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp Concierge: 8884448400"
-              className={cn(
-                "hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-xs font-semibold tracking-wider transition-all duration-300 hover:scale-105",
-                scrolled
-                  ? "border-[#25D366]/60 bg-[#25D366]/10 text-emerald-800 hover:bg-[#25D366] hover:text-white"
-                  : "border-[#25D366]/70 bg-[#25D366]/20 text-emerald-300 hover:bg-[#25D366] hover:text-white",
-              )}
-            >
-              <MessageCircle className="h-3.5 w-3.5 fill-current" />
-              <span>8884448400</span>
-            </a>
-
             <Magnetic strength={0.25}>
               <Link
                 to="/collections"
