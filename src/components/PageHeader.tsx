@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ChevronDown } from "lucide-react";
 
 interface BreadcrumbItem {
   label: string;
@@ -28,16 +28,16 @@ export function PageHeader({
   breadcrumb,
   breadcrumbs,
   backgroundImage,
-  imageOpacity = "opacity-90",
+  imageOpacity = "opacity-100",
   className = "",
 }: PageHeaderProps) {
   const displayBadge = badge || tag || "Since 1956 · House of Lalitha";
 
   return (
     <section
-      className={`relative min-h-[560px] md:min-h-[640px] flex items-center justify-center overflow-hidden bg-maroon-deep pt-36 pb-20 md:pt-44 md:pb-28 text-ivory grain ${className}`}
+      className={`relative h-screen min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-maroon-deep pt-24 pb-12 text-ivory grain ${className}`}
     >
-      {/* Background Hero Image - High Visibility & Royal Brilliance */}
+      {/* Background Hero Image - Full Edge-to-Edge Coverage */}
       {backgroundImage && (
         <div className="absolute inset-0 z-0">
           <img
@@ -45,18 +45,16 @@ export function PageHeader({
             alt={title}
             className={`h-full w-full object-cover object-center ${imageOpacity} scale-100 transition-transform duration-1000`}
           />
-          {/* Top gradient for pristine header/navbar readability */}
-          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-maroon-deep/95 via-maroon-deep/50 to-transparent" />
-          {/* Subtle soft dark tone to enhance gold radiance without masking */}
-          <div className="absolute inset-0 bg-maroon-deep/30 mix-blend-multiply" />
-          {/* Bottom gradient seamlessly joining the body */}
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-maroon-deep via-maroon-deep/60 to-transparent" />
+          {/* Subtle top shade only for navbar readability */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
+          {/* Soft micro-edge at the very bottom */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/40 to-transparent" />
         </div>
       )}
 
       {/* Ambient gold glow */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full opacity-20 blur-[130px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full opacity-15 blur-[140px]"
         style={{
           background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)",
         }}
@@ -118,6 +116,14 @@ export function PageHeader({
 
         {/* Decorative gold hairline */}
         <div className="gold-hairline mx-auto mt-8 h-px w-36" />
+      </div>
+
+      {/* Subtle Scroll Down Prompt */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 opacity-60 transition-opacity hover:opacity-100 pointer-events-none">
+        <span className="font-sans text-[9px] font-medium tracking-[0.3em] text-gold uppercase">
+          Explore
+        </span>
+        <ChevronDown className="h-3.5 w-3.5 text-gold animate-bounce" />
       </div>
     </section>
   );

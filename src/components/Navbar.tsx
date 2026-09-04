@@ -40,8 +40,8 @@ export function Navbar() {
         ref={barRef}
         role="banner"
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-all duration-700",
-          scrolled ? "bg-ivory/95 backdrop-blur-md shadow-sm py-2" : "bg-transparent py-4",
+          "fixed top-0 left-0 right-0 z-40 transition-all duration-500",
+          scrolled ? "bg-maroon-deep/80 backdrop-blur-md shadow-lg py-3 border-b border-gold/15" : "bg-transparent py-4",
         )}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-12">
@@ -51,22 +51,12 @@ export function Navbar() {
             aria-label="Lalitha Jewellers — Return to Homepage"
             className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
           >
-            <LogoMark tone={scrolled ? "dark" : "light"} className="h-10 w-10 md:h-12 md:w-12" />
+            <LogoMark tone="light" className="h-10 w-10 md:h-12 md:w-12" />
             <div className="flex flex-col">
-              <span
-                className={cn(
-                  "font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl",
-                  scrolled ? "text-maroon-ink" : "text-ivory",
-                )}
-              >
+              <span className="font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl text-ivory">
                 Lalitha
               </span>
-              <span
-                className={cn(
-                  "font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px]",
-                  scrolled ? "text-gold-deep font-semibold" : "text-gold",
-                )}
-              >
+              <span className="font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px] text-gold">
                 Jewellers · Since 1956
               </span>
             </div>
@@ -89,14 +79,8 @@ export function Navbar() {
                   onMouseEnter={() => setHoveredLink(l.label)}
                   className={cn(
                     "group relative font-sans text-xs uppercase transition-all duration-300",
-                    scrolled
-                      ? "text-maroon-ink/90 hover:text-gold-deep"
-                      : "text-ivory/90 hover:text-gold",
-                    isActive
-                      ? scrolled
-                        ? "text-gold-deep font-bold"
-                        : "text-gold font-semibold"
-                      : "font-medium",
+                    "text-ivory/90 hover:text-gold",
+                    isActive ? "text-gold font-semibold" : "font-medium",
                   )}
                 >
                   <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
@@ -132,12 +116,7 @@ export function Navbar() {
               <Link
                 to="/collections"
                 aria-label="Search Collections"
-                className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 hover:scale-110",
-                  scrolled
-                    ? "text-maroon-ink hover:bg-maroon-ink/5 hover:text-gold-deep"
-                    : "text-ivory hover:bg-white/10 hover:text-gold",
-                )}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold"
               >
                 <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
               </Link>
@@ -146,12 +125,7 @@ export function Navbar() {
             <Link
               to="/admin"
               title="Admin Portal"
-              className={cn(
-                "hidden sm:flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105",
-                scrolled
-                  ? "border-maroon-ink/20 text-maroon-ink hover:border-gold hover:text-gold-deep"
-                  : "border-ivory/30 text-ivory/80 hover:border-gold hover:text-gold",
-              )}
+              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-ivory/30 text-ivory/80 transition-all duration-300 hover:scale-105 hover:border-gold hover:text-gold"
             >
               <Shield className="h-3.5 w-3.5" />
             </Link>
@@ -159,10 +133,7 @@ export function Navbar() {
             <button
               aria-label="Open menu"
               onClick={() => setOpen(true)}
-              className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-full lg:hidden",
-                scrolled ? "text-maroon-ink" : "text-ivory",
-              )}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-ivory lg:hidden"
             >
               <Menu className="h-6 w-6" strokeWidth={1.3} />
             </button>

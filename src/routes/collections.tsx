@@ -53,7 +53,7 @@ function CollectionsPage() {
           highlightedTitle="COLLECTIONS"
           subtitle="Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver."
           backgroundImage={collectionsHeroImg}
-          imageOpacity="opacity-95"
+          imageOpacity="opacity-100"
         />
 
         {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase */}

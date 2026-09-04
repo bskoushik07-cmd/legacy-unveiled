@@ -3,7 +3,7 @@ import logoImg from "@/assets/logo.png";
 
 /**
  * Brand Logo Component — Features the official calligraphic 'L' monogram seal
- * enclosed in an emerald ring with crimson accent strokes and "SINCE 1956".
+ * with radiating crest strokes and "SINCE 1956".
  */
 export function Logo({
   className,
@@ -25,16 +25,16 @@ export function Logo({
         className,
       )}
       role="img"
-      aria-label="Legacy Jewellers — Since 1956"
+      aria-label="Lalitha Jewellers — Since 1956"
     >
       <img
         src={logoImg}
-        alt="Legacy Jewellers Logo"
+        alt="Lalitha Jewellers Logo"
         className={cn(
-          "h-full w-full object-contain transition-all duration-500",
+          "h-full w-full object-contain transition-all duration-300",
           tone === "light"
-            ? "drop-shadow-[0_2px_14px_rgba(201,162,39,0.35)] filter brightness-125 contrast-125"
-            : "drop-shadow-sm",
+            ? "drop-shadow-[0_2px_12px_rgba(201,162,39,0.4)] brightness-100 contrast-100"
+            : "brightness-0 opacity-90 drop-shadow-sm",
         )}
       />
     </div>
