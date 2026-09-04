@@ -3,90 +3,57 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heritageImg from "@/assets/heritage.jpg";
 import nakasImg from "@/assets/nakas.jpg";
-import heroImg from "@/assets/hero.jpg";
-import italianImg from "@/assets/italian.jpg";
 import bridalImg from "@/assets/bridal-editorial.jpg";
 import { prefersReducedMotion } from "@/lib/smooth-scroll";
-import { LogoMark } from "./Logo";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CHAPTERS = [
   {
     year: "1956",
-    title: "The First Flame",
-    subtitle: "FOUNDING WORKBENCH · GENERATION I",
-    text: "A single workbench, a brazier of coal, and a goldsmith's sacred oath — every piece would be crafted as if for family.",
+    title: "A Journey of Trust",
+    subtitle: "THE FOUNDATION · 15TH AUGUST 1956",
+    text: "On 15th August 1956, as India celebrated its ninth Independence Day, a young entrepreneur, Shri. Ramachandra Shetty, began a journey of his own. With a modest 180-square-foot store in Mysuru, he laid the foundation of what would eventually become Lalitha Jewellery Mart. The business began primarily as a pawn broking establishment, built on something that would remain at the heart of the family for generations to come — trust.",
     specs: [
-      { label: "Master Goldsmith", val: "1st Generation Atelier" },
-      { label: "Signature Technique", val: "Hand-Forged 22K Gold" },
-      { label: "Archival Era", val: "Established 1956" },
+      { label: "Founder", val: "Shri. Ramachandra Shetty" },
+      { label: "Inception", val: "15th August 1956, Mysuru" },
+      { label: "Modest Beginning", val: "180-Sq-Ft Store" },
     ],
     image: heritageImg,
-    alt: "Archival sepia photograph of the founding goldsmith at his workbench, 1956",
+    alt: "Archival photograph of founding legacy in Mysuru, 1956",
     bg: "bg-sandstone",
     ink: "text-maroon-ink",
     sepia: true,
   },
   {
-    year: "Heritage",
-    title: "Temple & Tradition",
-    subtitle: "SACRED NAKASHI & KUNDAN MOTIFS",
-    text: "Nakas and Kundan techniques passed hand to hand through generations — motifs of gods, peacocks and mango paisleys carved in pure gold.",
+    year: "Lalitha",
+    title: "Named After Love",
+    subtitle: "A PERSONAL TRIBUTE · VALUES & EXPANSION",
+    text: "But the name of the store carried a story far more personal. Shri. Ramachandra Shetty named the business “Lalitha”, after his beloved wife. It was his way of giving the enterprise a name that represented not just his family, but someone who stood beside him as he began building his dream. What started as a humble establishment gradually grew beyond its beginnings. Over the decades, Lalitha Jewellery Mart evolved with the changing times, expanding into jewellery retail and manufacturing, while remaining rooted in the values on which it was founded.",
     specs: [
-      { label: "Artisan Motif", val: "Peacocks & Sacred Deities" },
-      { label: "Gold Carving", val: "Deep Repoussé Nakashi" },
-      { label: "Heritage Standard", val: "22K Antique Polish" },
+      { label: "Name Origin", val: "Beloved Wife “Lalitha”" },
+      { label: "Evolution", val: "Retail & Fine Manufacturing" },
+      { label: "Rooted Core", val: "Uncompromising Family Trust" },
     ],
     image: nakasImg,
-    alt: "Antique Nakas temple necklace with carved goddess motifs",
+    alt: "Handcrafted heritage Nakas gold jewelry representing four generations of craft",
     bg: "bg-maroon",
     ink: "text-ivory",
   },
   {
-    year: "Craft",
-    title: "The Polki Ateliers",
-    subtitle: "MUSEUM-CALIBRE UNCUT DIAMONDS",
-    text: "Uncut polki diamonds foiled in pure 24K gold foil — the house became renowned nationwide for bridal Kundan of museum calibre.",
+    year: "70 Years",
+    title: "More Than Jewellery",
+    subtitle: "FOUR GENERATIONS · 1956 TO PRESENT",
+    text: "From one small store to a growing jewellery house, the journey has always been about more than jewellery. It has been about trust earned, relationships built and a legacy passed from one generation to the next. As Lalitha Jewellery Mart celebrates its 70th anniversary, the legacy of Shri. Ramachandra Shetty continues to live on, carried forward by the third and fourth generations of the family. With the same spirit of enterprise with which it began in 1956, the family continues to build upon the foundation laid seven decades ago, while looking confidently towards the future.",
     specs: [
-      { label: "Gemstone Selection", val: "Uncut Natural Polki" },
-      { label: "Foiling Method", val: "24K Pure Gold Foil" },
-      { label: "Bespoke Time", val: "240 Hours Per Piece" },
-    ],
-    image: heroImg,
-    alt: "Kundan polki bridal necklace on maroon silk",
-    bg: "bg-maroon-deep",
-    ink: "text-ivory",
-  },
-  {
-    year: "Evolution",
-    title: "A Modern Hand",
-    subtitle: "MILANESE CHAINS & FEATHERWEIGHT FORMS",
-    text: "Italian woven links, featherweight forms, fusion geometry — the atelier learned a new, lighter language of daily gold.",
-    specs: [
-      { label: "Modern Line", val: "Woven Milanese Mesh" },
-      { label: "Weight Profile", val: "Featherweight 18K Gold" },
-      { label: "Design Vision", val: "Contemporary Geometry" },
-    ],
-    image: italianImg,
-    alt: "Fluid Italian gold chain on ivory marble",
-    bg: "bg-ivory",
-    ink: "text-maroon-ink",
-  },
-  {
-    year: "Today",
-    title: "The Legacy Worn",
-    subtitle: "FOUR GENERATIONS OF HIGH JEWELLERY",
-    text: "Four generations later, every bride still carries 1956 with her — in gold, in stone, in eternal family memory.",
-    specs: [
-      { label: "Current House", val: "4th Generation Atelier" },
-      { label: "Bespoke Service", val: "Private Atelier Viewings" },
-      { label: "Global Presence", val: "International Heritage" },
+      { label: "Historic Milestone", val: "70th Anniversary" },
+      { label: "Leadership", val: "3rd & 4th Generation Family" },
+      { label: "Living Legacy", val: "Trust Earned Across Generations" },
     ],
     image: bridalImg,
-    alt: "Bride in profile wearing a full Kundan bridal set",
-    bg: "bg-maroon",
+    alt: "Heirloom royal wedding jewelry worn with timeless family grace",
+    bg: "bg-maroon-deep",
     ink: "text-ivory",
   },
 ];
@@ -196,7 +163,7 @@ export function Legacy() {
                   </span>
                   <div className="h-10 w-px bg-gold/40" />
                   <span className="legacy-reveal font-sans text-[10px] font-bold tracking-[0.4em] text-gold uppercase">
-                    CHAPTER 0{i + 1} OF 05
+                    CHAPTER 0{i + 1} OF 0{CHAPTERS.length}
                   </span>
                 </div>
 
