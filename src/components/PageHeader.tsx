@@ -7,6 +7,7 @@ interface PageHeaderProps {
   highlightedTitle?: string;
   subtitle: string;
   breadcrumb: string;
+  backgroundImage?: string;
 }
 
 export function PageHeader({
@@ -15,12 +16,26 @@ export function PageHeader({
   highlightedTitle,
   subtitle,
   breadcrumb,
+  backgroundImage,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-maroon-deep pt-36 pb-20 md:pt-44 md:pb-28 text-ivory grain">
+    <section className="relative overflow-hidden bg-maroon-deep pt-36 pb-24 md:pt-48 md:pb-32 text-ivory grain">
+      {/* Background Hero Image */}
+      {backgroundImage && (
+        <div className="absolute inset-0">
+          <img
+            src={backgroundImage}
+            alt={title}
+            className="h-full w-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-ink/70 to-maroon-deep/85" />
+          <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/30 to-black/60" />
+        </div>
+      )}
+
       {/* Background ambient gold glow */}
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full opacity-20 blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full opacity-25 blur-[120px]"
         style={{
           background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)",
         }}
