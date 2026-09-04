@@ -46,12 +46,53 @@ function CollectionsPage() {
 
       <main>
         <PageHeader
-          badge="Curated Catalog · Dynamic Editions"
-          title="THE JEWELLERY"
-          highlightedTitle="COLLECTIONS"
-          subtitle="From uncut Royal Kundan polki to Milanese woven gold and sacred temple Nakashi sculptures — explore four generations of goldsmithing mastery."
+          badge="Curated Catalog · What We Sell"
+          title="WHAT WE"
+          highlightedTitle="SELL"
+          subtitle="Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver."
           breadcrumb="Collections"
         />
+
+        {/* What We Sell: 10 Curated Collections Quick Directory */}
+        <section className="border-b border-gold/30 bg-sandstone/30 py-6">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <span className="font-sans text-[10px] font-bold tracking-[0.35em] text-gold-deep uppercase">
+                  ✦ What We Sell · 10 Collections
+                </span>
+              </div>
+              <p className="font-sans text-xs text-maroon-ink/75">
+                Scroll through our immersive visual story below, or explore individual designs in
+                the catalogue.
+              </p>
+            </div>
+
+            {/* Quick Directory Pills */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {[
+                "1. Bridal Kundan Jewellery",
+                "2. Nakas Jewellery",
+                "3. Italian Jewellery",
+                "4. Contemporary Light weight jewellery",
+                "5. Fusion Jewellery",
+                "6. Men’s Jewellery",
+                "7. Kids Jewellery",
+                "8. Diamond Jewellery",
+                "9. Silver Articles",
+                "10. Silver Jewellery",
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white/90 px-3.5 py-1.5 font-sans text-xs font-medium text-maroon-ink shadow-sm transition-all hover:border-gold hover:bg-gold hover:text-maroon-ink"
+                >
+                  <span className="font-semibold text-gold-deep">{idx + 1}.</span>
+                  <span>{item.replace(/^\d+\.\s*/, "")}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase */}
         <Collections />

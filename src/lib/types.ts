@@ -229,8 +229,8 @@ export const SECTION_DEFINITIONS: SectionImageConfig[] = [
 export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   {
     id: "catBridalKundan",
-    name: "Bridal Kundan",
-    title: "The Bridal Kundan",
+    name: "Bridal Kundan Jewellery",
+    title: "Bridal Kundan Jewellery",
     subtitle: "Royal Uncut Polki & Emeralds",
     detail:
       "Uncut polki foiled in pure gold — bridal jewellery crafted for the day that becomes eternal history.",
@@ -247,9 +247,9 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catNakas",
-    name: "Nakas",
-    title: "Temple Nakas",
-    subtitle: "Sacred Hand-Carved Sculptures",
+    name: "Nakas Jewellery",
+    title: "Nakas Jewellery",
+    subtitle: "Sacred Hand-Carved Temple Sculptures",
     detail:
       "Goddesses, peacocks and paisleys — carved by master hands that learned from ancient temple walls.",
     purity: "22K Antique Gold",
@@ -265,8 +265,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catItalian",
-    name: "Italian",
-    title: "Italian Gold",
+    name: "Italian Jewellery",
+    title: "Italian Jewellery",
     subtitle: "Milanese Woven Luxury",
     detail:
       "Fluid chains and woven links — Milanese lightness, finished with a master artisan's touch.",
@@ -282,8 +282,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catContemporary",
-    name: "Contemporary",
-    title: "Featherweight",
+    name: "Contemporary Light weight jewellery",
+    title: "Contemporary Light weight jewellery",
     subtitle: "Minimalist Everyday Elegance",
     detail:
       "Gold for every day — slim hoops, fine chains, and modern forms that move seamlessly with you.",
@@ -299,8 +299,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catFusion",
-    name: "Fusion",
-    title: "Fusion Forms",
+    name: "Fusion Jewellery",
+    title: "Fusion Jewellery",
     subtitle: "Modern Geometry & Heritage",
     detail:
       "Geometry meets heritage — sculptural gold where traditional art and contemporary design agree.",
@@ -316,8 +316,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catMens",
-    name: "Men's",
-    title: "For Him",
+    name: "Men’s Jewellery",
+    title: "Men’s Jewellery",
     subtitle: "Solid Signets & Heavy Links",
     detail:
       "Onyx signet rings, weighty links and quiet gold chains — masculine inheritance, worn daily.",
@@ -333,8 +333,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catKids",
-    name: "Kids",
-    title: "Little Heirlooms",
+    name: "Kids Jewellery",
+    title: "Kids Jewellery",
     subtitle: "First Charms & Protective Bangles",
     detail:
       "First bangles and tiny auspicious charms — the beginning of a child's own personal 1956 legacy.",
@@ -350,8 +350,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catDiamond",
-    name: "Diamond",
-    title: "The Diamonds",
+    name: "Diamond Jewellery",
+    title: "Diamond Jewellery",
     subtitle: "Solitaires Cut For Pure Light",
     detail:
       "Cut for maximum radiance, set for eternity — rare solitaires that hold an entire room still.",
@@ -369,7 +369,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   {
     id: "catSilverArticles",
     name: "Silver Articles",
-    title: "Silver Objects",
+    title: "Silver Articles",
     subtitle: "Devotional Ceremonial Vessels",
     detail:
       "Bowls, lamps and ceremonial vases — intricate hand engraving as an act of pure devotion.",
@@ -386,7 +386,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   {
     id: "catSilverJewellery",
     name: "Silver Jewellery",
-    title: "Oxidised Silver",
+    title: "Silver Jewellery",
     subtitle: "Tribal Motifs & Modern Ritual",
     detail:
       "Cool metal, warm memory — heritage tribal motifs softened into sophisticated modern rituals.",
