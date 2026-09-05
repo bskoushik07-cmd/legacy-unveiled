@@ -8,7 +8,6 @@ import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/Hero";
 import { Era } from "@/components/Era";
 import { Legacy } from "@/components/Legacy";
-import { Showcase } from "@/components/Showcase";
 import { Bridal } from "@/components/Bridal";
 import { Diamonds } from "@/components/Diamonds";
 import { Silver } from "@/components/Silver";
@@ -55,7 +54,6 @@ function Index() {
         <Hero active={introDone} />
         <Era />
         <Legacy />
-        <Showcase />
         <Bridal />
         <Diamonds />
         <Silver />
