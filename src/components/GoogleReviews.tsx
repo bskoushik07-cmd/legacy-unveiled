@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Star, CheckCircle, ExternalLink, MessageSquareQuote, ShieldCheck } from "lucide-react";
 
 interface GoogleReviewItem {
@@ -9,7 +8,6 @@ interface GoogleReviewItem {
   timeAgo: string;
   badge?: string;
   review: string;
-  category: "Bridal" | "Gold Schemes" | "Temple Jewellery" | "Silver & Diamonds";
 }
 
 const REVIEWS_ROW_1: GoogleReviewItem[] = [
@@ -184,23 +182,9 @@ function ReviewCard({ item }: { item: GoogleReviewItem }) {
 }
 
 export function GoogleReviews() {
-  const [activeTab, setActiveTab] = useState<string>("All");
-
-  const categories = ["All", "Bridal", "Temple Jewellery", "Gold Schemes", "Silver & Diamonds"];
-
-  const filteredRow1 =
-    activeTab === "All"
-      ? REVIEWS_ROW_1
-      : REVIEWS_ROW_1.filter((r) => r.category === activeTab);
-
-  const filteredRow2 =
-    activeTab === "All"
-      ? REVIEWS_ROW_2
-      : REVIEWS_ROW_2.filter((r) => r.category === activeTab);
-
   // Duplicate arrays to create seamless infinite loop
-  const row1Items = [...filteredRow1, ...filteredRow1, ...filteredRow1, ...filteredRow1];
-  const row2Items = [...filteredRow2, ...filteredRow2, ...filteredRow2, ...filteredRow2];
+  const row1Items = [...REVIEWS_ROW_1, ...REVIEWS_ROW_1, ...REVIEWS_ROW_1, ...REVIEWS_ROW_1];
+  const row2Items = [...REVIEWS_ROW_2, ...REVIEWS_ROW_2, ...REVIEWS_ROW_2, ...REVIEWS_ROW_2];
 
   return (
     <section className="relative overflow-hidden bg-sandstone/30 py-20 md:py-28 text-maroon-ink border-t border-gold/20">
@@ -235,23 +219,6 @@ export function GoogleReviews() {
           <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-normal text-maroon-ink/75 sm:text-base">
             Four generations of families celebrating weddings, festivals, and lifetime milestones with Lalitha Jewellers since 1956.
           </p>
-
-          {/* Category Filter Pills */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveTab(cat)}
-                className={`rounded-full px-4 py-1.5 font-sans text-xs font-medium transition-all duration-300 ${
-                  activeTab === cat
-                    ? "bg-maroon-deep text-ivory shadow-md ring-1 ring-gold"
-                    : "bg-ivory/80 text-maroon-ink/75 hover:bg-ivory hover:text-maroon-ink border border-gold/20"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
