@@ -24,6 +24,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { fmtCurrency } from "@/components/LiveRatesTicker";
+import schemeHeroImg from "@/assets/scheme-hero.jpg";
 
 const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSd6K2pwhGzDtp8mi1LKf62fdhPM24oKl5JdOxaINvmh22DEmg/viewform";
@@ -198,6 +199,8 @@ function SchemePage() {
           { label: "Home", to: "/" },
           { label: "Gold Schemes", to: "/scheme" },
         ]}
+        backgroundImage={schemeHeroImg}
+        imageOpacity="opacity-100"
       />
 
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">

@@ -45,10 +45,12 @@ export function PageHeader({
             alt={title}
             className={`h-full w-full object-cover object-center ${imageOpacity} scale-100 transition-transform duration-1000`}
           />
-          {/* Subtle top shade only for navbar readability */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
-          {/* Soft micro-edge at the very bottom */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/40 to-transparent" />
+          {/* Rich luxury cinematic overlay for maximum contrast and readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-maroon-deep/45 to-black/65" />
+          {/* Top shade for navbar readability */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/80 via-black/30 to-transparent" />
+          {/* Soft micro-fade at the very bottom */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
       )}
 

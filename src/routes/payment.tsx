@@ -23,6 +23,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { fmtCurrency } from "@/components/LiveRatesTicker";
+import paymentHeroImg from "@/assets/payment-hero.jpg";
 
 export const Route = createFileRoute("/payment")({
   head: () => ({
@@ -95,6 +96,8 @@ function PaymentPage() {
           { label: "Home", to: "/" },
           { label: "Payment", to: "/payment" },
         ]}
+        backgroundImage={paymentHeroImg}
+        imageOpacity="opacity-100"
       />
 
       <main className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-20">

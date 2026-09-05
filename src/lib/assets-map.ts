@@ -13,6 +13,8 @@ import silverJewelleryImg from "@/assets/silver-jewellery.jpg";
 import productEarringImg from "@/assets/product-earring.jpg";
 import productBangleImg from "@/assets/product-bangle.jpg";
 import heritageImg from "@/assets/heritage.jpg";
+import schemeHeroImg from "@/assets/scheme-hero.jpg";
+import paymentHeroImg from "@/assets/payment-hero.jpg";
 
 export const DEFAULT_ASSETS: Record<string, string> = {
   hero: heroImg,
@@ -32,6 +34,8 @@ export const DEFAULT_ASSETS: Record<string, string> = {
   silverRoomA: silverJewelleryImg,
   silverRoomB: silverArticlesImg,
   heritageHistory: heritageImg,
+  schemeHero: schemeHeroImg,
+  paymentHero: paymentHeroImg,
 };
 
 /**
