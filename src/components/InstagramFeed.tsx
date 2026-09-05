@@ -1,156 +1,277 @@
-import { useEffect, useRef } from "react";
-import { useStoreSettings } from "@/context/StoreSettingsContext";
-import { getInstagramMediaImage } from "@/lib/assets-map";
-import { DEFAULT_STORE_SETTINGS, InstagramMediaItem } from "@/lib/types";
-import { ArrowRight, Instagram, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  getInstagramFeedServerFn,
+  LiveInstagramPost,
+  InstagramFeedResponse,
+} from "@/lib/instagram-server";
+import {
+  Instagram,
+  Play,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Sparkles,
+} from "lucide-react";
 
 /**
- * Safely mounts and executes official Instagram widget scripts or iframes
+ * Format relative date (e.g., "2d ago", "1w ago", "Sep 2")
  */
-function OfficialInstagramEmbed({ code }: { code: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
+function formatRelativeTime(dateStr?: string): string {
+  if (!dateStr) return "";
+  try {
+    const d = new Date(dateStr);
+    const now = new Date();
+    const diffMs = now.getTime() - d.getTime();
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffHours / 24);
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    containerRef.current.innerHTML = code;
-
-    // Dynamically re-execute any script tags inside the pasted embed code
-    const scripts = containerRef.current.querySelectorAll("script");
-    scripts.forEach((oldScript) => {
-      const newScript = document.createElement("script");
-      Array.from(oldScript.attributes).forEach((attr) => {
-        newScript.setAttribute(attr.name, attr.value);
-      });
-      newScript.appendChild(document.createTextNode(oldScript.innerHTML));
-      oldScript.parentNode?.replaceChild(newScript, oldScript);
-    });
-
-    // If Instagram official embed.js is loaded, trigger process
-    if (typeof window !== "undefined" && (window as any).instgrm) {
-      (window as any).instgrm.Embeds.process();
-    }
-  }, [code]);
-
-  return (
-    <div ref={containerRef} className="mx-auto w-full max-w-6xl overflow-hidden py-4 text-center" />
-  );
+    if (diffHours < 1) return "Just now";
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
+    return d.toLocaleDateString("en-IN", { month: "short", day: "numeric" });
+  } catch {
+    return "";
+  }
 }
 
 export function InstagramFeed() {
-  const { settings } = useStoreSettings();
-  const instagram = settings.instagram;
+  const [data, setData] = useState<InstagramFeedResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  // If disabled in admin, do not render
-  if (instagram && instagram.enabled === false) {
-    return null;
-  }
+  useEffect(() => {
+    let isMounted = true;
+    async function loadFeed() {
+      try {
+        setIsLoading(true);
+        const res = await getInstagramFeedServerFn();
+        if (isMounted) {
+          setData(res);
+        }
+      } catch (err) {
+        console.warn("[InstagramFeed] Failed to load server feed:", err);
+        if (isMounted) {
+          setData({
+            success: false,
+            isConfigured: false,
+            items: [],
+            handle: "@lalithajewelleryofficial",
+            profileUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+          });
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+    loadFeed();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
-  const profileUrl = instagram?.profileUrl || "https://www.instagram.com/lalithajewelleryofficial/";
-  const embedCode = instagram?.embedCode?.trim();
-  const fallbackItems = DEFAULT_STORE_SETTINGS.instagram?.items || [];
-  const items: InstagramMediaItem[] =
-    instagram?.items && instagram.items.length > 0 ? instagram.items : fallbackItems;
+  const handle = data?.handle || "@lalithajewelleryofficial";
+  const profileUrl = data?.profileUrl || "https://www.instagram.com/lalithajewelleryofficial/";
+  const items = data?.items || [];
+  const hasPosts = items.length > 0;
 
-  // Seamless infinite loop by repeating the track
-  const marqueeItems = [...items, ...items, ...items, ...items];
+  const scroll = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const container = scrollRef.current;
+    const cardWidth = container.firstElementChild
+      ? (container.firstElementChild as HTMLElement).clientWidth + 20
+      : 300;
+    const scrollAmount = direction === "left" ? -cardWidth * 2 : cardWidth * 2;
+    container.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  };
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF7F2] py-20 md:py-28 text-maroon-ink">
+    <section className="relative w-full overflow-hidden bg-[#FAF7F2] py-20 md:py-28 text-maroon-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header - Exactly matching the brand aesthetic */}
+        {/* Header - Brand Typography & Palette */}
         <div className="text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight uppercase sm:text-4xl md:text-5xl lg:text-6xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-gold-deep uppercase">
+            <Instagram className="h-3.5 w-3.5 text-gold-deep" />
+            <span>{handle}</span>
+          </div>
+
+          <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight uppercase sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-maroon-ink">EVERY PIXEL </span>
             <span className="text-gold-deep">TELLS A STORY.</span>
           </h2>
-          <p className="mt-3 font-sans text-sm font-normal text-maroon-ink/75 sm:text-base">
-            Tap in. Follow us on Instagram.
+
+          <p className="mx-auto mt-3 max-w-xl font-sans text-sm font-normal text-maroon-ink/75 sm:text-base">
+            Daily bridal unveilings, pure gold craftsmanship, and heritage stories from our atelier.
           </p>
         </div>
 
-        {/* Dynamic Content: Official Plugin Embed OR Continuous Smooth Infinite Marquee */}
-        <div className="relative mt-12 md:mt-16 overflow-hidden">
-          {embedCode ? (
-            /* When official Instagram widget / embed code is provided by Instagram */
-            <OfficialInstagramEmbed code={embedCode} />
-          ) : (
-            /* Infinite Auto-Scrolling Luxury Marquee Track */
-            <div className="relative overflow-hidden py-2">
-              <div className="animate-marquee gap-5 px-4">
-                {marqueeItems.map((item, idx) => {
-                  const imgSrc = getInstagramMediaImage(item.mediaUrl);
-                  return (
-                    <a
-                      key={`${item.id}-${idx}`}
-                      href={item.postUrl || profileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative flex-shrink-0 w-56 sm:w-64 md:w-72 aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl border border-gold/30 bg-maroon-deep shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-gold select-none"
-                    >
-                      <img
-                        src={imgSrc}
-                        alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+        {/* Carousel Container with Desktop Arrow Navigation */}
+        <div className="relative mt-12 md:mt-16">
+          {/* Left Navigation Arrow */}
+          {hasPosts && (
+            <button
+              onClick={() => scroll("left")}
+              aria-label="Scroll Instagram posts left"
+              className="absolute -left-3 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white/95 p-3 text-maroon shadow-lg backdrop-blur-md transition-all duration-300 hover:bg-gold hover:text-maroon-ink hover:scale-105 active:scale-95 md:flex"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          )}
 
-                      {/* Top Meta Tag: Reel / Post Badge */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-sans text-[10px] font-medium text-ivory/95 backdrop-blur-md border border-white/10 shadow-sm">
-                          {item.type === "reel" ? (
-                            <Play className="h-2.5 w-2.5 fill-current text-gold" />
-                          ) : (
-                            <Instagram className="h-2.5 w-2.5 text-gold" />
-                          )}
-                          <span>{item.tag || (item.type === "reel" ? "Reel" : "Post")}</span>
-                        </span>
-                      </div>
+          {/* Right Navigation Arrow */}
+          {hasPosts && (
+            <button
+              onClick={() => scroll("right")}
+              aria-label="Scroll Instagram posts right"
+              className="absolute -right-3 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white/95 p-3 text-maroon shadow-lg backdrop-blur-md transition-all duration-300 hover:bg-gold hover:text-maroon-ink hover:scale-105 active:scale-95 md:flex"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          )}
 
-                      {/* Bottom Gradient Scrim & Caption */}
-                      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 text-ivory transition-opacity duration-300">
-                        <p className="font-serif text-sm font-light leading-snug line-clamp-2 text-ivory">
-                          {item.title}
-                        </p>
-                        {item.viewsOrLikes && (
-                          <p className="mt-1.5 font-sans text-[10px] tracking-wide text-gold/90 flex items-center gap-1">
-                            <span>{item.viewsOrLikes}</span>
-                            {item.audioTrack && (
-                              <span className="text-ivory/50 truncate max-w-[130px]">
-                                · ♫ {item.audioTrack.split("•")[0]}
-                              </span>
-                            )}
-                          </p>
-                        )}
-                      </div>
+          {/* 1. Loading Skeleton State */}
+          {isLoading && (
+            <div className="flex gap-4 sm:gap-5 overflow-hidden py-2 px-1">
+              {[1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="w-[75vw] sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0 aspect-[4/5] rounded-2xl sm:rounded-3xl border border-gold/20 bg-sandstone/40 animate-pulse"
+                />
+              ))}
+            </div>
+          )}
 
-                      {/* Hover Instagram Icon Glassmorphism Overlay */}
-                      <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white shadow-xl backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                          <Instagram className="h-6 w-6 text-white" />
-                        </div>
-                      </div>
-                    </a>
-                  );
-                })}
+          {/* 2. Active Live Feed Carousel */}
+          {!isLoading && hasPosts && (
+            <div
+              ref={scrollRef}
+              className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth overscroll-x-contain snap-x snap-mandatory py-2 px-1 no-scrollbar focus:outline-none"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {items.map((post) => (
+                <a
+                  key={post.id}
+                  href={post.permalink || profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative w-[75vw] sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)] shrink-0 snap-start aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl border border-gold/30 bg-maroon-deep shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-gold select-none"
+                >
+                  {/* Post Image */}
+                  <img
+                    src={post.mediaUrl}
+                    alt={post.caption || "Instagram Post"}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  {/* Top Left Media Type Badge */}
+                  <div className="absolute left-3 top-3 z-10">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 font-sans text-[10px] font-medium text-ivory backdrop-blur-md shadow-sm">
+                      {post.mediaType === "VIDEO" ? (
+                        <>
+                          <Play className="h-2.5 w-2.5 fill-gold text-gold" />
+                          <span>Reel</span>
+                        </>
+                      ) : post.mediaType === "CAROUSEL_ALBUM" ? (
+                        <>
+                          <Layers className="h-2.5 w-2.5 text-gold" />
+                          <span>Album</span>
+                        </>
+                      ) : (
+                        <>
+                          <Instagram className="h-2.5 w-2.5 text-gold" />
+                          <span>Post</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  {/* Top Right Instagram Icon */}
+                  <div className="absolute right-3 top-3 z-10 opacity-75 transition-opacity group-hover:opacity-100">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md">
+                      <Instagram className="h-3.5 w-3.5 text-ivory" />
+                    </div>
+                  </div>
+
+                  {/* Bottom Gradient Scrim & Caption */}
+                  <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 text-ivory">
+                    {post.caption && (
+                      <p className="line-clamp-2 font-serif text-xs font-light leading-snug text-ivory">
+                        {post.caption}
+                      </p>
+                    )}
+                    <div className="mt-2 flex items-center justify-between font-sans text-[10px] text-ivory/70">
+                      <span className="text-gold font-medium">
+                        {formatRelativeTime(post.timestamp)}
+                      </span>
+                      <span className="flex items-center gap-1 text-ivory/80 group-hover:text-gold transition-colors">
+                        <span>View on Instagram</span>
+                        <ExternalLink className="h-2.5 w-2.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Hover Center Instagram Glassmorphism Badge */}
+                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/25 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                      <Instagram className="h-6 w-6 text-white" />
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* 3. Graceful Empty / Unconfigured State */}
+          {!isLoading && !hasPosts && (
+            <div className="mx-auto max-w-2xl rounded-3xl border border-gold/40 bg-white/80 p-8 text-center shadow-md backdrop-blur-sm sm:p-10">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white shadow-lg">
+                <Instagram className="h-8 w-8 text-white" />
               </div>
 
-              {/* Smooth Left & Right Gradient Fade Masks */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#FAF7F2] to-transparent z-20" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#FAF7F2] to-transparent z-20" />
+              <span className="mt-4 inline-block font-sans text-[11px] font-semibold tracking-widest text-gold-deep uppercase">
+                ✦ Official Instagram Atelier
+              </span>
+
+              <h3 className="mt-2 font-serif text-2xl font-light text-maroon sm:text-3xl">
+                Experience Our Heritage on Instagram
+              </h3>
+
+              <p className="mx-auto mt-2 max-w-lg font-sans text-xs font-light text-maroon-ink/75 sm:text-sm">
+                Follow <span className="font-semibold text-maroon">{handle}</span> to discover our
+                latest high-jewellery collections, real-time bullion updates, and mastercraft videos.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href={profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-maroon bg-maroon px-7 py-3 font-sans text-xs font-semibold tracking-wider text-ivory uppercase shadow-md transition-all duration-300 hover:bg-maroon-deep hover:shadow-lg"
+                >
+                  <Instagram className="h-4 w-4 text-gold" />
+                  <span>Connect on Instagram</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           )}
         </div>
 
-        {/* Footer Link */}
+        {/* Footer Link / Button */}
         <div className="mt-12 text-center md:mt-16">
           <a
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-sans text-sm font-semibold tracking-wide text-maroon-ink transition-colors hover:text-gold-deep sm:text-base"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-white/80 px-6 py-3 font-sans text-xs font-semibold tracking-wider text-maroon-ink uppercase shadow-sm backdrop-blur-sm transition-all duration-300 hover:bg-gold hover:text-maroon-ink hover:shadow-md sm:text-sm"
           >
-            <span>Follow our journey</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 text-gold-deep" />
+            <Instagram className="h-4 w-4 text-gold-deep transition-colors group-hover:text-maroon-ink" />
+            <span>Follow us on Instagram</span>
+            <ExternalLink className="h-3.5 w-3.5 opacity-60 transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>
