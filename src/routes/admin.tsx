@@ -338,7 +338,6 @@ function AdminPage() {
   };
 
   const [goldBasis, setGoldBasis] = useState<"22k" | "24k">("22k");
-  const [showAdvancedRates, setShowAdvancedRates] = useState(false);
 
   // Sync formData with settings when settings changes
   useEffect(() => {
@@ -408,22 +407,6 @@ function AdminPage() {
           ratePerGram: rate925,
           ratePerKg: rate925 * 1000,
         },
-      },
-    }));
-  };
-
-  // Global Trend & Daily Change Handler
-  const handleGlobalTrendChange = (trend: "up" | "down" | "neutral", changeVal?: number) => {
-    const change = changeVal !== undefined ? changeVal : (formData.rates.gold22k.changeToday || 0);
-    setFormData((prev) => ({
-      ...prev,
-      rates: {
-        ...prev.rates,
-        gold24k: { ...prev.rates.gold24k, trend, changeToday: change },
-        gold22k: { ...prev.rates.gold22k, trend, changeToday: change },
-        gold18k: { ...prev.rates.gold18k, trend, changeToday: Math.round((change * 75) / 91.6) },
-        silver999: { ...prev.rates.silver999, trend, changeToday: trend === "up" ? 1 : trend === "down" ? -1 : 0 },
-        silver925: { ...prev.rates.silver925, trend, changeToday: trend === "up" ? 1 : trend === "down" ? -1 : 0 },
       },
     }));
   };
@@ -976,70 +959,6 @@ function AdminPage() {
                   </div>
                 </div>
               </div>
-
-              {/* 3. Daily Movement Trend & Change Controls */}
-              <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-gold/30 bg-sandstone/40 p-5 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-3">
-                  <span className="font-sans text-xs font-bold text-maroon uppercase tracking-wider">
-                    Today's Market Trend:
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleGlobalTrendChange("up")}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold transition-all ${
-                        formData.rates.gold22k.trend === "up"
-                          ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300"
-                          : "border border-gold/30 bg-white text-emerald-800 hover:bg-emerald-50"
-                      }`}
-                    >
-                      <TrendingUp className="h-3.5 w-3.5" />
-                      <span>Market Up (▲)</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleGlobalTrendChange("down")}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold transition-all ${
-                        formData.rates.gold22k.trend === "down"
-                          ? "bg-rose-600 text-white shadow-sm ring-2 ring-rose-300"
-                          : "border border-gold/30 bg-white text-rose-800 hover:bg-rose-50"
-                      }`}
-                    >
-                      <TrendingDown className="h-3.5 w-3.5" />
-                      <span>Market Down (▼)</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleGlobalTrendChange("neutral")}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold transition-all ${
-                        formData.rates.gold22k.trend === "neutral"
-                          ? "bg-maroon text-ivory shadow-sm ring-2 ring-gold/40"
-                          : "border border-gold/30 bg-white text-maroon-ink hover:bg-sandstone"
-                      }`}
-                    >
-                      <Minus className="h-3.5 w-3.5" />
-                      <span>Stable (—)</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <label className="font-sans text-xs font-semibold text-maroon-ink uppercase whitespace-nowrap">
-                    Daily Change Amount:
-                  </label>
-                  <div className="relative w-32">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-maroon-ink/60">
-                      ₹
-                    </span>
-                    <input
-                      type="number"
-                      value={formData.rates.gold22k.changeToday || 0}
-                      onChange={(e) => handleGlobalTrendChange(formData.rates.gold22k.trend, Number(e.target.value))}
-                      className="w-full rounded-xl border border-gold/40 bg-white py-1.5 pl-6 pr-2 text-right font-sans text-xs font-bold text-maroon focus:border-gold focus:outline-none"
-                    />
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Live Synced Bullion Rates Matrix Preview */}
@@ -1082,15 +1001,8 @@ function AdminPage() {
                       ₹{(formData.rates.gold22k.ratePer10g || formData.rates.gold22k.ratePerGram * 10).toLocaleString("en-IN")} / 10g
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2 text-[10px]">
-                    <span className="text-maroon-ink/60">Purity: 91.6%</span>
-                    {formData.rates.gold22k.trend === "up" ? (
-                      <span className="font-semibold text-emerald-600">+{formData.rates.gold22k.changeToday} ▲</span>
-                    ) : formData.rates.gold22k.trend === "down" ? (
-                      <span className="font-semibold text-rose-600">-{Math.abs(formData.rates.gold22k.changeToday)} ▼</span>
-                    ) : (
-                      <span className="text-maroon-ink/50">—</span>
-                    )}
+                  <div className="mt-3 border-t border-gold/20 pt-2 text-[10px] text-maroon-ink/70">
+                    Purity: 91.6% BIS Hallmark
                   </div>
                 </div>
 
@@ -1113,15 +1025,8 @@ function AdminPage() {
                       ₹{(formData.rates.gold24k.ratePer10g || formData.rates.gold24k.ratePerGram * 10).toLocaleString("en-IN")} / 10g
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2 text-[10px]">
-                    <span className="text-maroon-ink/60">Pure Bullion</span>
-                    {formData.rates.gold24k.trend === "up" ? (
-                      <span className="font-semibold text-emerald-600">+{formData.rates.gold24k.changeToday} ▲</span>
-                    ) : formData.rates.gold24k.trend === "down" ? (
-                      <span className="font-semibold text-rose-600">-{Math.abs(formData.rates.gold24k.changeToday)} ▼</span>
-                    ) : (
-                      <span className="text-maroon-ink/50">—</span>
-                    )}
+                  <div className="mt-3 border-t border-gold/20 pt-2 text-[10px] text-maroon-ink/70">
+                    Pure 99.9% Bullion
                   </div>
                 </div>
 
@@ -1144,15 +1049,8 @@ function AdminPage() {
                       ₹{(formData.rates.gold18k.ratePer10g || formData.rates.gold18k.ratePerGram * 10).toLocaleString("en-IN")} / 10g
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2 text-[10px]">
-                    <span className="text-maroon-ink/60">Diamonds & Daily</span>
-                    {formData.rates.gold18k.trend === "up" ? (
-                      <span className="font-semibold text-emerald-600">+{formData.rates.gold18k.changeToday} ▲</span>
-                    ) : formData.rates.gold18k.trend === "down" ? (
-                      <span className="font-semibold text-rose-600">-{Math.abs(formData.rates.gold18k.changeToday)} ▼</span>
-                    ) : (
-                      <span className="text-maroon-ink/50">—</span>
-                    )}
+                  <div className="mt-3 border-t border-gold/20 pt-2 text-[10px] text-maroon-ink/70">
+                    Diamonds & Daily Wear
                   </div>
                 </div>
 
@@ -1175,15 +1073,8 @@ function AdminPage() {
                       ₹{(formData.rates.silver999.ratePerKg || formData.rates.silver999.ratePerGram * 1000).toLocaleString("en-IN")} / 1 Kg
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2 text-[10px]">
-                    <span className="text-slate-500">Bars & Idols</span>
-                    {formData.rates.silver999.trend === "up" ? (
-                      <span className="font-semibold text-emerald-600">+{formData.rates.silver999.changeToday} ▲</span>
-                    ) : formData.rates.silver999.trend === "down" ? (
-                      <span className="font-semibold text-rose-600">-{Math.abs(formData.rates.silver999.changeToday)} ▼</span>
-                    ) : (
-                      <span className="text-slate-400">—</span>
-                    )}
+                  <div className="mt-3 border-t border-slate-200 pt-2 text-[10px] text-slate-500">
+                    Pure Bars & Puja Idols
                   </div>
                 </div>
 
@@ -1206,128 +1097,11 @@ function AdminPage() {
                       ₹{(formData.rates.silver925.ratePerKg || formData.rates.silver925.ratePerGram * 1000).toLocaleString("en-IN")} / 1 Kg
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2 text-[10px]">
-                    <span className="text-slate-500">Articles & Ornaments</span>
-                    {formData.rates.silver925.trend === "up" ? (
-                      <span className="font-semibold text-emerald-600">+{formData.rates.silver925.changeToday} ▲</span>
-                    ) : formData.rates.silver925.trend === "down" ? (
-                      <span className="font-semibold text-rose-600">-{Math.abs(formData.rates.silver925.changeToday)} ▼</span>
-                    ) : (
-                      <span className="text-slate-400">—</span>
-                    )}
+                  <div className="mt-3 border-t border-slate-200 pt-2 text-[10px] text-slate-500">
+                    Articles & Ornaments
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Optional Collapsible: Manual Karat Fine-Tuning Override */}
-            <div className="rounded-2xl border border-gold/30 bg-sandstone/30 p-6">
-              <button
-                type="button"
-                onClick={() => setShowAdvancedRates(!showAdvancedRates)}
-                className="flex w-full items-center justify-between text-left"
-              >
-                <div>
-                  <h4 className="font-serif text-lg font-medium text-maroon">
-                    Optional: Manual Karat Customization & Fine-Tuning
-                  </h4>
-                  <p className="font-sans text-xs text-maroon-ink/70">
-                    Click to expand if you ever need to manually override individual karats or custom purity rates.
-                  </p>
-                </div>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-white text-maroon">
-                  {showAdvancedRates ? (
-                    <ChevronUp className="h-4 w-4" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
-                </div>
-              </button>
-
-              {showAdvancedRates && (
-                <div className="mt-6 space-y-6 border-t border-gold/20 pt-6 animate-in fade-in duration-200">
-                  {/* Detailed Gold Inputs */}
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    {/* 24K Custom */}
-                    <div className="rounded-xl border border-gold/40 bg-white p-4">
-                      <label className="block text-xs font-bold text-maroon uppercase">
-                        24K Pure Gold (₹ / g)
-                      </label>
-                      <input
-                        type="number"
-                        value={formData.rates.gold24k.ratePerGram}
-                        onChange={(e) => {
-                          const val = Number(e.target.value);
-                          setFormData({
-                            ...formData,
-                            rates: {
-                              ...formData.rates,
-                              gold24k: {
-                                ...formData.rates.gold24k,
-                                ratePerGram: val,
-                                ratePer10g: val * 10,
-                              },
-                            },
-                          });
-                        }}
-                        className="mt-2 w-full rounded-lg border border-gold/40 bg-white p-2.5 font-serif text-lg font-semibold text-maroon focus:border-gold focus:outline-none"
-                      />
-                    </div>
-
-                    {/* 22K Custom */}
-                    <div className="rounded-xl border border-gold/40 bg-white p-4">
-                      <label className="block text-xs font-bold text-maroon uppercase">
-                        22K Hallmark Gold (₹ / g)
-                      </label>
-                      <input
-                        type="number"
-                        value={formData.rates.gold22k.ratePerGram}
-                        onChange={(e) => {
-                          const val = Number(e.target.value);
-                          setFormData({
-                            ...formData,
-                            rates: {
-                              ...formData.rates,
-                              gold22k: {
-                                ...formData.rates.gold22k,
-                                ratePerGram: val,
-                                ratePer10g: val * 10,
-                              },
-                            },
-                          });
-                        }}
-                        className="mt-2 w-full rounded-lg border border-gold/40 bg-white p-2.5 font-serif text-lg font-semibold text-maroon focus:border-gold focus:outline-none"
-                      />
-                    </div>
-
-                    {/* 18K Custom */}
-                    <div className="rounded-xl border border-gold/40 bg-white p-4">
-                      <label className="block text-xs font-bold text-maroon uppercase">
-                        18K Fine Gold (₹ / g)
-                      </label>
-                      <input
-                        type="number"
-                        value={formData.rates.gold18k.ratePerGram}
-                        onChange={(e) => {
-                          const val = Number(e.target.value);
-                          setFormData({
-                            ...formData,
-                            rates: {
-                              ...formData.rates,
-                              gold18k: {
-                                ...formData.rates.gold18k,
-                                ratePerGram: val,
-                                ratePer10g: val * 10,
-                              },
-                            },
-                          });
-                        }}
-                        className="mt-2 w-full rounded-lg border border-gold/40 bg-white p-2.5 font-serif text-lg font-semibold text-maroon focus:border-gold focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         )}

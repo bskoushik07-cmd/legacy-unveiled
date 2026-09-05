@@ -144,17 +144,6 @@ export function LiveRatesTicker({ className }: { className?: string }) {
                 <span className="font-serif font-semibold text-gold tracking-wide text-xs whitespace-nowrap">
                   {item.perGram}
                 </span>
-                {item.trend === "up" ? (
-                  <span className="flex items-center text-[10px] text-emerald-400 font-medium">
-                    <TrendingUp className="h-3 w-3 mr-0.5" />+{item.change}
-                  </span>
-                ) : item.trend === "down" ? (
-                  <span className="flex items-center text-[10px] text-rose-400 font-medium">
-                    <TrendingDown className="h-3 w-3 mr-0.5" />-{Math.abs(item.change)}
-                  </span>
-                ) : (
-                  <span className="text-ivory/50 text-[10px]">—</span>
-                )}
               </div>
             ))}
           </div>
@@ -228,7 +217,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 <th className="p-3">Purity Standard</th>
                 <th className="p-3">Rate / Gram</th>
                 <th className="p-3">Rate / 10g / kg</th>
-                <th className="p-3 text-right">24h Movement</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gold/15">
@@ -241,9 +229,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 <td className="p-3 text-ivory/80">
                   {fmtCurrency(rates.gold24k.ratePer10g || rates.gold24k.ratePerGram * 10)}
                 </td>
-                <td className="p-3 text-right text-emerald-400 font-semibold">
-                  +{rates.gold24k.changeToday} ▲
-                </td>
               </tr>
               <tr className="bg-gold/5">
                 <td className="p-3 font-medium text-ivory">Gold 22K (Hallmark)</td>
@@ -253,9 +238,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 </td>
                 <td className="p-3 text-ivory/80">
                   {fmtCurrency(rates.gold22k.ratePer10g || rates.gold22k.ratePerGram * 10)}
-                </td>
-                <td className="p-3 text-right text-emerald-400 font-semibold">
-                  +{rates.gold22k.changeToday} ▲
                 </td>
               </tr>
               <tr>
@@ -267,9 +249,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 <td className="p-3 text-ivory/80">
                   {fmtCurrency(rates.gold18k.ratePer10g || rates.gold18k.ratePerGram * 10)}
                 </td>
-                <td className="p-3 text-right text-emerald-400 font-semibold">
-                  +{rates.gold18k.changeToday} ▲
-                </td>
               </tr>
               <tr>
                 <td className="p-3 font-medium text-ivory">Fine Silver 999</td>
@@ -280,9 +259,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 <td className="p-3 text-ivory/80">
                   {fmtCurrency(rates.silver999.ratePerKg || rates.silver999.ratePerGram * 1000)}
                 </td>
-                <td className="p-3 text-right text-rose-400 font-semibold">
-                  {rates.silver999.changeToday} ▼
-                </td>
               </tr>
               <tr>
                 <td className="p-3 font-medium text-ivory">Sterling Silver 925</td>
@@ -292,9 +268,6 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
                 </td>
                 <td className="p-3 text-ivory/80">
                   {fmtCurrency(rates.silver925.ratePerKg || rates.silver925.ratePerGram * 1000)}
-                </td>
-                <td className="p-3 text-right text-rose-400 font-semibold">
-                  {rates.silver925.changeToday} ▼
                 </td>
               </tr>
             </tbody>
