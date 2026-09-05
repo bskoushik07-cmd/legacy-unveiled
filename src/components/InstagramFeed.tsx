@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 import { getInstagramMediaImage } from "@/lib/assets-map";
-import { InstagramMediaItem } from "@/lib/types";
-import { ArrowRight, Instagram } from "lucide-react";
+import { DEFAULT_STORE_SETTINGS, InstagramMediaItem } from "@/lib/types";
+import { ArrowRight, Instagram, Play } from "lucide-react";
 
 /**
  * Safely mounts and executes official Instagram widget scripts or iframes
@@ -47,7 +47,12 @@ export function InstagramFeed() {
 
   const profileUrl = instagram?.profileUrl || "https://www.instagram.com/lalithajewelleryofficial/";
   const embedCode = instagram?.embedCode?.trim();
-  const items: InstagramMediaItem[] = instagram?.items || [];
+  const fallbackItems = DEFAULT_STORE_SETTINGS.instagram?.items || [];
+  const items: InstagramMediaItem[] =
+    instagram?.items && instagram.items.length > 0 ? instagram.items : fallbackItems;
+
+  // Seamless infinite loop by repeating the track
+  const marqueeItems = [...items, ...items, ...items, ...items];
 
   return (
     <section className="relative overflow-hidden bg-[#FAF7F2] py-20 md:py-28 text-maroon-ink">
@@ -63,25 +68,24 @@ export function InstagramFeed() {
           </p>
         </div>
 
-        {/* Dynamic Content: Official Plugin Embed OR Curated Horizontal Feed Strip */}
-        <div className="mt-12 md:mt-16">
+        {/* Dynamic Content: Official Plugin Embed OR Continuous Smooth Infinite Marquee */}
+        <div className="relative mt-12 md:mt-16 overflow-hidden">
           {embedCode ? (
             /* When official Instagram widget / embed code is provided by Instagram */
             <OfficialInstagramEmbed code={embedCode} />
           ) : (
-            /* Clean horizontal strip matching screenshot with real atelier jewelry items */
-            <div className="relative">
-              {/* Horizontal Scroll / Grid Container */}
-              <div className="flex gap-4 overflow-x-auto pb-4 pt-2 scrollbar-none sm:gap-6 lg:grid lg:grid-cols-6 lg:overflow-visible">
-                {items.map((item) => {
+            /* Infinite Auto-Scrolling Luxury Marquee Track */
+            <div className="relative overflow-hidden py-2">
+              <div className="animate-marquee gap-5 px-4">
+                {marqueeItems.map((item, idx) => {
                   const imgSrc = getInstagramMediaImage(item.mediaUrl);
                   return (
                     <a
-                      key={item.id}
+                      key={`${item.id}-${idx}`}
                       href={item.postUrl || profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex-shrink-0 w-44 sm:w-52 lg:w-auto aspect-square overflow-hidden rounded-2xl sm:rounded-3xl border border-gold/30 bg-sandstone/30 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:border-gold"
+                      className="group relative flex-shrink-0 w-56 sm:w-64 md:w-72 aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl border border-gold/30 bg-maroon-deep shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-gold select-none"
                     >
                       <img
                         src={imgSrc}
@@ -90,21 +94,54 @@ export function InstagramFeed() {
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
 
-                      {/* Instagram Hover Icon Overlay */}
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-maroon-ink shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                          <Instagram className="h-6 w-6" />
+                      {/* Top Meta Tag: Reel / Post Badge */}
+                      <div className="absolute top-3 left-3 z-10">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-sans text-[10px] font-medium text-ivory/95 backdrop-blur-md border border-white/10 shadow-sm">
+                          {item.type === "reel" ? (
+                            <Play className="h-2.5 w-2.5 fill-current text-gold" />
+                          ) : (
+                            <Instagram className="h-2.5 w-2.5 text-gold" />
+                          )}
+                          <span>{item.tag || (item.type === "reel" ? "Reel" : "Post")}</span>
+                        </span>
+                      </div>
+
+                      {/* Bottom Gradient Scrim & Caption */}
+                      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 text-ivory transition-opacity duration-300">
+                        <p className="font-serif text-sm font-light leading-snug line-clamp-2 text-ivory">
+                          {item.title}
+                        </p>
+                        {item.viewsOrLikes && (
+                          <p className="mt-1.5 font-sans text-[10px] tracking-wide text-gold/90 flex items-center gap-1">
+                            <span>{item.viewsOrLikes}</span>
+                            {item.audioTrack && (
+                              <span className="text-ivory/50 truncate max-w-[130px]">
+                                · ♫ {item.audioTrack.split("•")[0]}
+                              </span>
+                            )}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Hover Instagram Icon Glassmorphism Overlay */}
+                      <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white shadow-xl backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                          <Instagram className="h-6 w-6 text-white" />
                         </div>
                       </div>
                     </a>
                   );
                 })}
               </div>
+
+              {/* Smooth Left & Right Gradient Fade Masks */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#FAF7F2] to-transparent z-20" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#FAF7F2] to-transparent z-20" />
             </div>
           )}
         </div>
 
-        {/* Footer Link - Exactly matching screenshot */}
+        {/* Footer Link */}
         <div className="mt-12 text-center md:mt-16">
           <a
             href={profileUrl}
