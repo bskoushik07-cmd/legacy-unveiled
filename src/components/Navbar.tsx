@@ -75,32 +75,30 @@ export function Navbar() {
               </div>
             </Link>
 
-            {/* Aesthetic Live Gold & Silver Price Capsule */}
-            <div className="hidden md:flex items-center gap-2.5 rounded-full border border-gold/30 bg-maroon-ink/55 px-3.5 py-1 backdrop-blur-md transition-all duration-300 hover:border-gold/60 shadow-[0_2px_12px_rgba(0,0,0,0.25)]">
-              {/* Pulsing Live Dot */}
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold"></span>
-              </span>
+            {/* Subtle Divider */}
+            <span className="hidden md:block h-7 w-px bg-gold/25" />
 
-              {/* Gold 22K */}
-              <div className="flex items-center gap-1 font-sans text-[11px] tracking-wide">
-                <span className="font-semibold text-gold uppercase text-[9.5px]">GOLD 22K</span>
-                <span className="font-medium text-ivory">
+            {/* Aesthetic Minimalist Gold & Silver Price Display */}
+            <div className="hidden md:flex items-center gap-4 text-xs tracking-wider select-none">
+              <div className="flex items-baseline gap-1.5 font-sans">
+                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
+                  Gold 22K
+                </span>
+                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
                   {fmtRate(gold22kRate)}
-                  <span className="text-[9px] text-ivory/60">/g</span>
+                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
                 </span>
               </div>
 
-              {/* Divider */}
-              <span className="h-2.5 w-px bg-gold/30" />
+              <span className="h-3 w-px bg-gold/20" />
 
-              {/* Silver */}
-              <div className="flex items-center gap-1 font-sans text-[11px] tracking-wide">
-                <span className="font-semibold text-slate-300 uppercase text-[9.5px]">SILVER</span>
-                <span className="font-medium text-ivory">
+              <div className="flex items-baseline gap-1.5 font-sans">
+                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
+                  Silver
+                </span>
+                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
                   {fmtRate(silverRate)}
-                  <span className="text-[9px] text-ivory/60">/g</span>
+                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
                 </span>
               </div>
             </div>
