@@ -10,6 +10,7 @@ import { Era } from "@/components/Era";
 import { Legacy } from "@/components/Legacy";
 import { Bridal } from "@/components/Bridal";
 import { InstagramFeed } from "@/components/InstagramFeed";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { Finale } from "@/components/Finale";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -54,6 +55,7 @@ function Index() {
         <Legacy />
         <Bridal />
         <InstagramFeed />
+        <GoogleReviews />
         <Finale />
       </main>
       <Footer />
