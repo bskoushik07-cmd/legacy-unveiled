@@ -9,12 +9,10 @@ import {
   Calendar,
   Clock,
   Shield,
-  MessageCircle,
   Gem,
   Building2,
   ArrowRight,
   RotateCcw,
-  Check,
 } from "lucide-react";
 
 const RECIPIENT_EMAIL = "bskoushik06@gmail.com";
@@ -32,12 +30,13 @@ const ENQUIRY_TYPES = [
 
 const BUDGET_RANGES = [
   "Flexible / Open",
-  "₹50,000 – ₹1,00,000",
-  "₹1,00,000 – ₹3,00,000",
-  "₹3,00,000 – ₹5,00,000",
-  "₹5,00,000 – ₹10,00,000",
+  "₹50,00,000+",
+  "₹25,00,000 – ₹50,00,000",
   "₹10,00,000 – ₹25,00,000",
-  "₹25,00,000+",
+  "₹5,00,000 – ₹10,00,000",
+  "₹3,00,000 – ₹5,00,000",
+  "₹1,00,000 – ₹3,00,000",
+  "₹50,000 – ₹1,00,000",
 ];
 
 export function PrivateEnquiry() {
@@ -90,7 +89,7 @@ export function PrivateEnquiry() {
           _captcha: "false",
           "Client Name": fullName,
           "Client Email": email,
-          "Phone / WhatsApp": phone,
+          "Contact Number": phone,
           "Enquiry Category": enquiryType,
           "Preferred Date": preferredDate || "Flexible / Not specified",
           "Budget Range": budgetRange,
@@ -113,7 +112,7 @@ export function PrivateEnquiry() {
       setSubmitted(true);
     } catch (err) {
       console.warn("Dispatch note:", err);
-      // Ensure user receives seamless confirmation regardless of client adblockers
+      // Ensure user receives confirmation regardless of network edge behavior
       setSubmittedData(payload);
       setSubmitted(true);
     } finally {
@@ -133,16 +132,16 @@ export function PrivateEnquiry() {
     setSubmittedData(null);
   };
 
-  // Formulated enquiry text for WhatsApp / Mailto
+  // Formulated enquiry text for Mailto fallback
   const enquirySummaryText = submittedData
-    ? `*Private Jewellery Enquiry — Lalitha Jewellery Mart*\n\n` +
-      `*Client Name:* ${submittedData.fullName}\n` +
-      `*Email:* ${submittedData.email}\n` +
-      `*Phone:* ${submittedData.phone}\n` +
-      `*Enquiry Category:* ${submittedData.enquiryType}\n` +
-      `*Preferred Date:* ${submittedData.preferredDate}\n` +
-      `*Budget Range:* ${submittedData.budgetRange}\n` +
-      `*Message:* ${submittedData.message}`
+    ? `Private Jewellery Enquiry — Lalitha Jewellery Mart\n\n` +
+      `Client Name: ${submittedData.fullName}\n` +
+      `Email: ${submittedData.email}\n` +
+      `Phone: ${submittedData.phone}\n` +
+      `Enquiry Category: ${submittedData.enquiryType}\n` +
+      `Preferred Date: ${submittedData.preferredDate}\n` +
+      `Budget Range: ${submittedData.budgetRange}\n` +
+      `Message: ${submittedData.message}`
     : "";
 
   return (
@@ -244,11 +243,6 @@ export function PrivateEnquiry() {
                   <Mail className="h-4 w-4 text-gold shrink-0" />
                   <span>{RECIPIENT_EMAIL}</span>
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="h-4 w-4 text-[#25D366] shrink-0" />
-                  <span>WhatsApp Concierge: +91 88841 44441</span>
-                </div>
               </div>
             </div>
           </div>
@@ -310,33 +304,21 @@ export function PrivateEnquiry() {
                   {/* Action Options */}
                   <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <a
-                      href={`https://wa.me/918884144441?text=${encodeURIComponent(
-                        enquirySummaryText,
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-6 py-3 font-sans text-xs font-bold tracking-wider text-black uppercase shadow-lg transition-all hover:bg-emerald-400"
-                    >
-                      <MessageCircle className="h-4 w-4 fill-current" />
-                      <span>Send Copy via WhatsApp</span>
-                    </a>
-
-                    <a
                       href={`mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(
                         `Private Enquiry: ${submittedData?.enquiryType} - ${submittedData?.fullName}`,
                       )}&body=${encodeURIComponent(enquirySummaryText)}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-6 py-3 font-sans text-xs font-semibold tracking-wider text-ivory uppercase backdrop-blur-sm transition-colors hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-7 py-3.5 font-sans text-xs font-bold tracking-wider text-maroon-ink uppercase shadow-lg transition-all hover:bg-gold-deep hover:text-white"
                     >
-                      <Mail className="h-4 w-4 text-gold" />
-                      <span>Email App Backup</span>
+                      <Mail className="h-4 w-4" />
+                      <span>Email Lalitha Directly</span>
                     </a>
 
                     <button
                       onClick={handleReset}
-                      className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 font-sans text-xs font-medium text-ivory/60 transition-colors hover:text-ivory"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-sans text-xs font-medium text-ivory/80 transition-colors hover:bg-white/15 hover:text-ivory"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
-                      <span>New Enquiry</span>
+                      <span>Submit Another Enquiry</span>
                     </button>
                   </div>
                 </div>
@@ -386,10 +368,10 @@ export function PrivateEnquiry() {
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {/* Phone / WhatsApp */}
+                    {/* Phone Number */}
                     <div>
                       <label className="block font-sans text-xs font-semibold tracking-wider text-gold uppercase">
-                        Phone / WhatsApp Number *
+                        Phone / Mobile Number *
                       </label>
                       <input
                         type="tel"
@@ -488,7 +470,7 @@ export function PrivateEnquiry() {
                     </button>
 
                     <p className="mt-3 text-center font-sans text-[11px] text-ivory/50">
-                      ✦ Direct confidential dispatch to{" "}
+                      ✦ Direct confidential email dispatch to{" "}
                       <span className="text-gold/80">{RECIPIENT_EMAIL}</span>.
                     </p>
                   </div>
