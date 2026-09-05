@@ -9,8 +9,6 @@ import { Hero } from "@/components/Hero";
 import { Era } from "@/components/Era";
 import { Legacy } from "@/components/Legacy";
 import { Bridal } from "@/components/Bridal";
-import { Diamonds } from "@/components/Diamonds";
-import { Silver } from "@/components/Silver";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Finale } from "@/components/Finale";
 import { Footer } from "@/components/Footer";
@@ -55,8 +53,6 @@ function Index() {
         <Era />
         <Legacy />
         <Bridal />
-        <Diamonds />
-        <Silver />
         <InstagramFeed />
         <Finale />
       </main>
