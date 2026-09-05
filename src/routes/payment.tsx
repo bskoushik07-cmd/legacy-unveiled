@@ -114,8 +114,8 @@ function PaymentPage() {
                 </span>
               </div>
               <p className="mt-1 font-sans text-xs font-light text-ivory/75">
-                All transfers directly credited to Lalitha Jewellers Pvt. Ltd. Verified for Bullion,
-                Bespoke Bridal orders, and Swarna Nidhi schemes.
+                All transfers directly credited to Lalitha Jewellery Mart. Verified for Bullion,
+                Bespoke Bridal orders, and Advance Purchase Plan schemes.
               </p>
             </div>
           </div>
@@ -458,8 +458,11 @@ function PaymentPage() {
                       onChange={(e) => setPaymentPurpose(e.target.value)}
                       className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:outline-none"
                     >
-                      <option value="Swarna Nidhi Scheme Monthly Installment">
-                        Swarna Nidhi Scheme Monthly Installment
+                      <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
+                        Advance Purchase Plan Monthly Instalment (12 Months)
+                      </option>
+                      <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
+                        Advance Purchase Plan Monthly Instalment (18 Months)
                       </option>
                       <option value="Gold Bullion Order">Gold Bullion Order</option>
                       <option value="Bridal Jewellery Advance">Bridal Jewellery Advance</option>

@@ -96,7 +96,7 @@ export function Footer() {
               {[
                 { label: "Home", to: "/" },
                 { label: "Collections", to: "/collections" },
-                { label: "Gold Savings Schemes (Swarna Nidhi)", to: "/scheme" },
+                { label: "Gold Schemes (Advance Purchase Plan)", to: "/scheme" },
                 { label: "Official Payment & Remittance Portal", to: "/payment" },
                 { label: "Admin Rates & QR Management", to: "/admin" },
               ].map((l) => (
