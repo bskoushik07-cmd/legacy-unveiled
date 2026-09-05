@@ -5,8 +5,7 @@ import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
 import { PageHeader } from "@/components/PageHeader";
-import { Collections, CollectionsCatalogue } from "@/components/Collections";
-import { Showcase } from "@/components/Showcase";
+import { Collections } from "@/components/Collections";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { GoldButton } from "@/components/Magnetic";
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/collections")({
       {
         name: "description",
         content:
-          "Explore our exquisite collections of Bridal Kundan Polki, Temple Nakas, Italian Gold, Solitaires, and Sterling Silver.",
+          "Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver.",
       },
       { property: "og:title", content: "Curated Collections — Lalitha Jewellers" },
       {
@@ -56,16 +55,8 @@ function CollectionsPage() {
           imageOpacity="opacity-100"
         />
 
-        {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase */}
+        {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase for all 10 Collections */}
         <Collections />
-
-        {/* Dynamic Collections Catalogue with Multiple Layout Styles & Filter */}
-        <div className="border-t border-gold/30 bg-ivory">
-          <CollectionsCatalogue />
-        </div>
-
-        {/* Selected Atelier Masterworks Spotlight */}
-        <Showcase />
 
         {/* Bespoke Inquiry Banner */}
         <section className="relative overflow-hidden bg-maroon-deep py-20 text-ivory grain">
