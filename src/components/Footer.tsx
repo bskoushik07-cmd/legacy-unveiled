@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./Logo";
-import { ArrowRight, MapPin, Mail, Clock, MessageCircle, Shield } from "lucide-react";
+import { ArrowRight, MapPin, Mail, Clock, Phone, Globe, Shield } from "lucide-react";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -66,9 +66,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Footer Navigation Columns */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand Identity Column */}
+        {/* Footer Main 4 Columns */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Column 1: Brand Identity (3.5 cols) */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-4">
               <LogoMark tone="dark" className="h-16 w-16" />
@@ -77,28 +77,28 @@ export function Footer() {
                   Lalitha
                 </p>
                 <p className="mt-0.5 font-sans text-[10px] tracking-[0.45em] text-gold-deep uppercase">
-                  Fine Jewellery · Since 1956
+                  Jewellery Mart · Since 1956
                 </p>
               </div>
             </Link>
             <p className="mt-4 max-w-sm font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
               Four generations of master goldsmiths crafting bridal Kundan polki, Nakashi temple
-              sculptures, solitaires, and sterling silver objects since 1956.
+              sculptures, solitaires, and sterling silver articles since 1956.
             </p>
           </div>
 
-          {/* Navigation Links Column */}
-          <div className="lg:col-span-4">
+          {/* Column 2: Navigation Links (2.5 cols) */}
+          <div className="lg:col-span-2">
             <p className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-              Explore Pages & Ateliers
+              Explore Pages
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
               {[
                 { label: "Home", to: "/" },
                 { label: "Collections", to: "/collections" },
-                { label: "Gold Schemes (Advance Purchase Plan)", to: "/scheme" },
-                { label: "Official Payment & Remittance Portal", to: "/payment" },
-                { label: "Admin Rates & QR Management", to: "/admin" },
+                { label: "Gold Schemes", to: "/scheme" },
+                { label: "Payment Portal", to: "/payment" },
+                { label: "Admin Panel", to: "/admin" },
               ].map((l) => (
                 <Link
                   key={l.label}
@@ -111,43 +111,73 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Atelier Concierge Contact Column with WhatsApp */}
-          <div className="lg:col-span-4">
+          {/* Column 3: Contact Info (from User Screenshot) (3.5 cols) */}
+          <div className="lg:col-span-3">
             <p className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-              The Flagship Atelier
+              Contact
             </p>
 
-            <div className="mt-4 space-y-3 font-sans text-xs font-light text-maroon-ink/80">
-              <div className="flex items-start gap-2.5">
+            <div className="mt-4 space-y-2.5 font-sans text-xs font-light text-maroon-ink/85">
+              <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
-                <span>Jewellers' Row Atelier, Heritage Quarter</span>
+                <div>
+                  <p className="font-medium text-maroon">#76/1, Ashoka Road, Mysore.</p>
+                  <p>Karnataka - 570001.</p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-gold-deep" />
-                <span>By Appointment Only • Mon to Sat (10am - 8pm)</span>
+              <div className="flex items-center gap-2 pt-1">
+                <Phone className="h-4 w-4 shrink-0 text-gold-deep" />
+                <p>
+                  <span className="font-medium text-maroon">SHOWROOM:</span> 0821-2442797
+                </p>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" />
-                <a
-                  href="https://wa.me/918884448400"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-maroon hover:text-gold-deep"
-                >
-                  WhatsApp Concierge: +91 8884448400
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-gold-deep" />
                 <a
-                  href="mailto:concierge@lalithajewellers.com"
-                  className="text-gold-deep hover:underline"
+                  href="mailto:ljmmysore@gmail.com"
+                  className="text-maroon hover:text-gold-deep transition-colors"
                 >
-                  concierge@lalithajewellers.com
+                  ljmmysore@gmail.com
                 </a>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Globe className="h-4 w-4 shrink-0 text-gold-deep" />
+                <a
+                  href="https://www.lalithajewellerymart.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-maroon hover:text-gold-deep transition-colors"
+                >
+                  www.lalithajewellerymart.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 4: Showroom Hours (from User Screenshot) (3 cols) */}
+          <div className="lg:col-span-3">
+            <p className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
+              Showroom Hours
+            </p>
+
+            <div className="mt-4 space-y-3 font-sans text-xs text-maroon-ink/85">
+              <div className="rounded-2xl border border-gold/30 bg-sandstone/30 p-4">
+                <div className="flex items-center gap-2 text-maroon font-semibold">
+                  <Clock className="h-4 w-4 text-gold-deep" />
+                  <span>Monday – Saturday</span>
+                </div>
+                <p className="mt-1 font-serif text-sm font-medium text-maroon pl-6">
+                  11:30 AM – 7:00 PM
+                </p>
+
+                <div className="mt-3 border-t border-gold/20 pt-2.5">
+                  <span className="inline-flex rounded-full bg-maroon/10 px-3 py-1 font-sans text-[10px] font-bold tracking-wider text-maroon uppercase">
+                    SUNDAY HOLIDAY
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -157,7 +187,7 @@ export function Footer() {
         <div className="gold-hairline mt-16 h-px w-full" />
         <div className="mt-6 flex flex-col items-center justify-between gap-4 md:flex-row">
           <p className="font-sans text-[10px] tracking-[0.3em] text-maroon-ink/60 uppercase">
-            © 1956–2026 House of Lalitha. All rights reserved.
+            © 1956–2026 Lalitha Jewellery Mart. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <p className="font-serif text-sm italic text-maroon-ink/70">

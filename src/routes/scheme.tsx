@@ -173,35 +173,7 @@ function SchemePage() {
         subtitle="A Smart & Flexible Way to Buy Gold, Diamond and Silver Jewellery with Attractive Completion Discounts & Average Rate Protection"
         backgroundImage={schemeHeroImg}
         imageOpacity="opacity-100"
-      >
-        <a
-          href={GOOGLE_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-7 py-3.5 font-sans text-xs font-bold tracking-wider text-maroon-ink uppercase shadow-xl transition-all hover:bg-gold-deep hover:text-white"
-        >
-          <FileText className="h-4 w-4" />
-          <span>Apply Online (Google Form)</span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-
-        <a
-          href={SCHEME_PDF_URL}
-          download="Lalitha_Jewellery_Advance_Purchase_Plan.pdf"
-          className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/35 px-6 py-3.5 font-sans text-xs font-semibold tracking-wider text-ivory backdrop-blur-md uppercase transition-colors hover:bg-white/20"
-        >
-          <Download className="h-4 w-4 text-gold" />
-          <span>Download Scheme PDF</span>
-        </a>
-
-        <Link
-          to="/payment"
-          className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/25 px-5 py-3.5 font-sans text-xs font-medium tracking-wider text-ivory backdrop-blur-md uppercase transition-colors hover:bg-white/10"
-        >
-          <CreditCard className="h-4 w-4 text-gold" />
-          <span>Pay Installment</span>
-        </Link>
-      </PageHeader>
+      />
 
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         {/* =========================================================================

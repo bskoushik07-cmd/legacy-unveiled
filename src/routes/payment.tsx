@@ -95,34 +95,7 @@ function PaymentPage() {
         subtitle="Instant UPI QR Code, Net Banking & RTGS/NEFT Transfers for Bullion, Bridal Jewellery, and Advance Purchase Plan Installments"
         backgroundImage={paymentHeroImg}
         imageOpacity="opacity-100"
-      >
-        <a
-          href={payment.onlinePortalUrl || "https://form.qfixonline.com/laithamart"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-7 py-3.5 font-sans text-xs font-bold tracking-wider text-maroon-ink uppercase shadow-xl transition-all hover:bg-gold-deep hover:text-white"
-        >
-          <CreditCard className="h-4 w-4" />
-          <span>Pay via Qfix Portal</span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-
-        <a
-          href="#upi-qr-section"
-          className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/35 px-6 py-3.5 font-sans text-xs font-semibold tracking-wider text-ivory backdrop-blur-md uppercase transition-colors hover:bg-white/20"
-        >
-          <QrCode className="h-4 w-4 text-gold" />
-          <span>Scan UPI QR Code</span>
-        </a>
-
-        <Link
-          to="/scheme"
-          className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/25 px-5 py-3.5 font-sans text-xs font-medium tracking-wider text-ivory backdrop-blur-md uppercase transition-colors hover:bg-white/10"
-        >
-          <Sparkles className="h-4 w-4 text-gold" />
-          <span>Explore Gold Schemes</span>
-        </Link>
-      </PageHeader>
+      />
 
       <main className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-20">
         {/* Security Assurance Banner */}
