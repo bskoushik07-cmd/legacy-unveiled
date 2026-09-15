@@ -63,17 +63,6 @@ export function Bridal() {
           scrollTrigger: { trigger: ref.current, start: "top 55%" },
         },
       );
-
-      gsap.fromTo(
-        ".bridal-frame",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.4,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: ref.current, start: "top 45%" },
-        },
-      );
     }, ref);
     return () => ctx.revert();
   }, [showImages]);
@@ -110,16 +99,7 @@ export function Bridal() {
         {/* Left Copy Block */}
         <div className={`relative ${showImages ? "order-2 md:order-1" : "w-full"}`}>
           <div className="relative z-10">
-            <span
-              className={`bridal-frame gold-hairline block h-px w-28 origin-left ${
-                !showImages ? "mx-auto" : ""
-              }`}
-            />
-            <span className="mt-4 block font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
-              ✦ BESPOKE BRIDAL ATELIER
-            </span>
-
-            <h2 className="mt-6 font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
+            <h2 className="font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
               <span className="block overflow-hidden">
                 <span className="bridal-word inline-block">FOR&nbsp;THE</span>
               </span>

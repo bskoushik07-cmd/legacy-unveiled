@@ -29,7 +29,7 @@ const CHAPTERS = [
   {
     year: "Lalitha",
     title: "Named After Love",
-    subtitle: "A PERSONAL TRIBUTE · VALUES & EXPANSION",
+    subtitle: "A PERSONAL TRIBUTE",
     text: "But the name of the store carried a story far more personal. Shri. Ramachandra Shetty named the business “Lalitha”, after his beloved wife. It was his way of giving the enterprise a name that represented not just his family, but someone who stood beside him as he began building his dream. What started as a humble establishment gradually grew beyond its beginnings. Over the decades, Lalitha Jewellery Mart evolved with the changing times, expanding into jewellery retail and manufacturing, while remaining rooted in the values on which it was founded.",
     specs: [
       { label: "Name Origin", val: "Beloved Wife “Lalitha”" },
