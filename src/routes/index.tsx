@@ -12,7 +12,6 @@ import { Bridal } from "@/components/Bridal";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Finale } from "@/components/Finale";
-import { PrivateEnquiry } from "@/components/PrivateEnquiry";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
@@ -58,7 +57,6 @@ function Index() {
         <InstagramFeed />
         <GoogleReviews />
         <Finale />
-        <PrivateEnquiry />
       </main>
       <Footer />
       <WhatsAppButton />
