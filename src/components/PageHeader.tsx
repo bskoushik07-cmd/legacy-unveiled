@@ -24,7 +24,7 @@ export function PageHeader({
   className = "",
   children,
 }: PageHeaderProps) {
-  const displayBadge = badge || tag || "Since 1956 · House of Lalitha";
+  const displayBadge = badge || tag || "Since 1956 · House of Lalitha Jewellery Mart";
 
   return (
     <section

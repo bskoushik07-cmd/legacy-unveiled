@@ -47,7 +47,7 @@ import { LogoMark } from "@/components/Logo";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Portal — Live Rates & Section Photos | Lalitha Jewellers" },
+      { title: "Admin Portal — Live Rates & Section Photos | Lalitha Jewellery Mart" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -410,7 +410,7 @@ function AdminPage() {
           <div className="flex flex-col items-center text-center">
             <LogoMark tone="light" className="h-16 w-16" />
             <span className="mt-4 font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
-              ✦ House of Lalitha · Executive Portal
+              ✦ House of Lalitha Jewellery Mart · Executive Portal
             </span>
             <h1 className="mt-2 font-serif text-3xl font-light text-ivory">Atelier Admin Access</h1>
             <p className="mt-2 font-sans text-xs font-light text-ivory/70">
@@ -476,7 +476,7 @@ function AdminPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-display text-lg tracking-widest text-gold uppercase">
-                  Lalitha Admin
+                  Lalitha Jewellery Mart Admin
                 </h1>
                 <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-sans text-[9px] font-semibold text-emerald-400">
                   ● Live Connected
@@ -1853,8 +1853,8 @@ function AdminPage() {
                         src={
                           formData.payment?.qrCodeUrl ||
                           `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=${encodeURIComponent(
-                            formData.payment?.upiId || "lalithajewellers@upi",
-                          )}&pn=${encodeURIComponent(formData.payment?.accountName || "Lalitha Jewellers")}&cu=INR`
+                            formData.payment?.upiId || "lalithajewellerymart@upi",
+                        )}&pn=${encodeURIComponent(formData.payment?.accountName || "Lalitha Jewellery Mart")}&cu=INR`
                         }
                         alt="QR Code Preview"
                         className="h-full w-full object-contain rounded-lg"

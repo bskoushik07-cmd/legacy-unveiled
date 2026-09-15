@@ -102,13 +102,13 @@ export function Finale() {
             <GoldButton tone="dark">Explore Collections</GoldButton>
           </Link>
 
-          <a
-            href="#private-enquiry"
+          <Link
+            to="/scheme"
             className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-maroon-deep/60 px-6 py-3 font-sans text-[11px] font-semibold tracking-[0.3em] text-ivory uppercase transition-all duration-300 hover:border-gold hover:bg-gold hover:text-maroon-ink shadow-md"
           >
             <Calendar className="h-3.5 w-3.5" />
-            <span>Private Enquiry</span>
-          </a>
+            <span>Gold Schemes</span>
+          </Link>
         </div>
       </div>
     </section>

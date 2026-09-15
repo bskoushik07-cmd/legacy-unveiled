@@ -16,13 +16,13 @@ import collectionsHeroImg from "@/assets/collections-hero.jpg";
 export const Route = createFileRoute("/collections")({
   head: () => ({
     meta: [
-      { title: "Curated Jewellery Collections — Lalitha Jewellers Since 1956" },
+      { title: "Curated Jewellery Collections — Lalitha Jewellery Mart Since 1956" },
       {
         name: "description",
         content:
           "Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver.",
       },
-      { property: "og:title", content: "Curated Collections — Lalitha Jewellers" },
+      { property: "og:title", content: "Curated Collections — Lalitha Jewellery Mart" },
       {
         property: "og:description",
         content:

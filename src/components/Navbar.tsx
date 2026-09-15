@@ -61,7 +61,7 @@ export function Navbar() {
           <div className="flex items-center gap-3 sm:gap-5 lg:gap-6">
             <Link
               to="/"
-              aria-label="Lalitha Jewellers — Return to Homepage"
+              aria-label="Lalitha Jewellery Mart — Return to Homepage"
               className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
             >
               <LogoMark tone="light" className="h-10 w-10 md:h-12 md:w-12" />
@@ -70,7 +70,7 @@ export function Navbar() {
                   Lalitha
                 </span>
                 <span className="font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px] text-gold">
-                  Jewellers · Since 1956
+                  Jewellery Mart · Since 1956
                 </span>
               </div>
             </Link>
@@ -223,7 +223,7 @@ export function Navbar() {
             );
           })}
           <a
-            href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
+            href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
@@ -242,7 +242,7 @@ export function Navbar() {
             <span>Admin Rate & Media Portal</span>
           </Link>
           <span className="font-sans text-[10px] tracking-[0.5em] text-ivory/60 uppercase">
-            Since 1956 · House of Lalitha
+            Since 1956 · House of Lalitha Jewellery Mart
           </span>
         </nav>
       </div>

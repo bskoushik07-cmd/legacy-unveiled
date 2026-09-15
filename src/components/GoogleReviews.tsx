@@ -31,7 +31,7 @@ const REVIEWS_ROW_1: GoogleReviewItem[] = [
     badge: "3rd Generation Patron",
     category: "Temple Jewellery",
     review:
-      "My grandmother bought her wedding jewellery from Lalitha Jewellers back in 1968. Today, we came from Bengaluru to select our daughter's Nakas haram. The artistry is simply unmatched anywhere in South India.",
+      "My grandmother bought her wedding jewellery from Lalitha Jewellery Mart back in 1968. Today, we came from Bengaluru to select our daughter's Nakas haram. The artistry is simply unmatched anywhere in South India.",
   },
   {
     id: "rev-3",
@@ -217,7 +217,7 @@ export function GoogleReviews() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-normal text-maroon-ink/75 sm:text-base">
-            Four generations of families celebrating weddings, festivals, and lifetime milestones with Lalitha Jewellers since 1956.
+            Four generations of families celebrating weddings, festivals, and lifetime milestones with Lalitha Jewellery Mart since 1956.
           </p>
         </div>
       </div>

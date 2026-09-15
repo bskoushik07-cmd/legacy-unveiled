@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lalitha Jewellers — Fine Jewellery Since 1956" },
+      { title: "Lalitha Jewellery Mart — Fine Jewellery Since 1956" },
       {
         name: "description",
         content:
           "A heritage jewellery house since 1956. Bridal Kundan, Nakas, diamonds, Italian gold and hand-engraved silver — crafted through generations.",
       },
-      { name: "author", content: "House of Lalitha" },
-      { property: "og:title", content: "Lalitha Jewellers — Fine Jewellery Since 1956" },
+      { name: "author", content: "House of Lalitha Jewellery Mart" },
+      { property: "og:title", content: "Lalitha Jewellery Mart — Fine Jewellery Since 1956" },
       {
         property: "og:description",
         content:

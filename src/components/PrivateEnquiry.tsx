@@ -310,7 +310,7 @@ export function PrivateEnquiry() {
                       className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-7 py-3.5 font-sans text-xs font-bold tracking-wider text-maroon-ink uppercase shadow-lg transition-all hover:bg-gold-deep hover:text-white"
                     >
                       <Mail className="h-4 w-4" />
-                      <span>Email Lalitha Directly</span>
+                      <span>Email Lalitha Jewellery Mart</span>
                     </a>
 
                     <button

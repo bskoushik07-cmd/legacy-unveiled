@@ -25,11 +25,11 @@ export function Logo({
         className,
       )}
       role="img"
-      aria-label="Lalitha Jewellers — Since 1956"
+      aria-label="Lalitha Jewellery Mart — Since 1956"
     >
       <img
         src={logoImg}
-        alt="Lalitha Jewellers Logo"
+        alt="Lalitha Jewellery Mart Logo"
         className={cn(
           "h-full w-full object-contain transition-all duration-300",
           tone === "light"

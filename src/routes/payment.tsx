@@ -28,13 +28,13 @@ import paymentHeroImg from "@/assets/payment-hero.jpg";
 export const Route = createFileRoute("/payment")({
   head: () => ({
     meta: [
-      { title: "Official Payment & Remittance Portal — Lalitha Jewellers" },
+      { title: "Official Payment & Remittance Portal — Lalitha Jewellery Mart" },
       {
         name: "description",
         content:
           "Pay securely via UPI QR Code, Google Pay, PhonePe, or direct NEFT/RTGS bank transfer for bullion orders and monthly gold savings schemes.",
       },
-      { property: "og:title", content: "Official Payment & Remittance Portal — Lalitha Jewellers" },
+      { property: "og:title", content: "Official Payment & Remittance Portal — Lalitha Jewellery Mart" },
       {
         property: "og:description",
         content: "Scan UPI QR code or transfer directly to verified atelier bank accounts.",
@@ -64,7 +64,7 @@ function PaymentPage() {
   const handleWhatsAppVerify = (e: React.FormEvent) => {
     e.preventDefault();
     const text = encodeURIComponent(
-      `✦ *LALITHA JEWELLERS — PAYMENT VERIFICATION*\n\n` +
+      `✦ *LALITHA JEWELLERY MART — PAYMENT VERIFICATION*\n\n` +
         `• *Customer Name:* ${customerName || "Valued Customer"}\n` +
         `• *Purpose:* ${paymentPurpose}\n` +
         `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
@@ -201,7 +201,7 @@ function PaymentPage() {
               <div className="relative mx-auto mt-6 aspect-square max-w-[280px] overflow-hidden rounded-2xl border-2 border-gold/50 bg-sandstone/30 p-4 shadow-inner">
                 <img
                   src={activeQrCodeUrl}
-                  alt="Lalitha Jewellers Official Payment QR Code"
+                  alt="Lalitha Jewellery Mart Official Payment QR Code"
                   className="h-full w-full object-contain rounded-xl"
                 />
                 <span className="pointer-events-none absolute inset-2 rounded-xl border border-gold/40" />
