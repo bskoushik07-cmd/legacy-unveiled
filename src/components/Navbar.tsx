@@ -52,8 +52,8 @@ export function Navbar() {
         ref={barRef}
         role="banner"
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-all duration-500",
-          "bg-[#FAF7F2]/95 backdrop-blur-md border-b border-gold/35 shadow-[0_2px_15px_rgba(0,0,0,0.06)] py-2.5 sm:py-3",
+          "sticky top-0 left-0 right-0 z-40 w-full transition-all duration-300",
+          "bg-maroon-deep/95 backdrop-blur-md border-b border-gold/30 shadow-md py-3",
         )}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-12">
@@ -64,41 +64,41 @@ export function Navbar() {
               aria-label="Lalitha Jewellers — Return to Homepage"
               className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
             >
-              <LogoMark tone="dark" className="h-9 w-9 md:h-11 md:w-11" />
+              <LogoMark tone="light" className="h-10 w-10 md:h-12 md:w-12" />
               <div className="flex flex-col">
-                <span className="font-display text-lg tracking-[0.28em] uppercase transition-colors duration-500 md:text-xl text-maroon-ink font-semibold">
+                <span className="font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl text-ivory">
                   Lalitha
                 </span>
-                <span className="font-sans text-[8px] tracking-[0.42em] uppercase transition-colors duration-500 md:text-[9px] text-gold-deep font-medium">
+                <span className="font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px] text-gold">
                   Jewellers · Since 1956
                 </span>
               </div>
             </Link>
 
             {/* Subtle Divider */}
-            <span className="hidden md:block h-7 w-px bg-gold/30" />
+            <span className="hidden md:block h-7 w-px bg-gold/25" />
 
-            {/* Aesthetic Minimalist Gold & Silver Price Display inside framed ribbon pill */}
-            <div className="hidden md:flex items-center gap-3 rounded-full border border-gold/30 bg-sandstone/40 px-3.5 py-1 text-xs tracking-wider select-none shadow-xs">
+            {/* Aesthetic Minimalist Gold & Silver Price Display */}
+            <div className="hidden md:flex items-center gap-4 text-xs tracking-wider select-none">
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-bold tracking-[0.18em] text-gold-deep uppercase">
+                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
                   Gold 22K
                 </span>
-                <span className="font-serif text-sm font-semibold text-maroon-ink">
+                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
                   {fmtRate(gold22kRate)}
-                  <span className="font-sans text-[9.5px] text-maroon-ink/60 ml-0.5">/g</span>
+                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
                 </span>
               </div>
 
-              <span className="h-3 w-px bg-gold/30" />
+              <span className="h-3 w-px bg-gold/20" />
 
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-bold tracking-[0.18em] text-slate-700 uppercase">
+                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
                   Silver
                 </span>
-                <span className="font-serif text-sm font-semibold text-maroon-ink">
+                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
                   {fmtRate(silverRate)}
-                  <span className="font-sans text-[9.5px] text-maroon-ink/60 ml-0.5">/g</span>
+                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
                 </span>
               </div>
             </div>
@@ -123,8 +123,8 @@ export function Navbar() {
                     onMouseEnter={() => setHoveredLink(l.label)}
                     className={cn(
                       "group relative font-sans text-xs uppercase transition-all duration-300 tracking-wider",
-                      "text-maroon-ink hover:text-gold-deep",
-                      isActive ? "text-gold-deep font-bold" : "font-semibold",
+                      "text-ivory/90 hover:text-gold",
+                      isActive ? "text-gold font-semibold" : "font-medium",
                     )}
                   >
                     <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
@@ -135,7 +135,7 @@ export function Navbar() {
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute -bottom-1 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-gold-deep to-gold transition-transform duration-300 ease-out",
+                        "absolute -bottom-1.5 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-gold to-gold-brush transition-transform duration-300 ease-out",
                         isActive || isHovered ? "scale-x-100" : "scale-x-0",
                       )}
                     />
@@ -144,7 +144,7 @@ export function Navbar() {
                     {(isActive || isHovered) && (
                       <span
                         aria-hidden
-                        className="absolute -top-1 right-0 text-[8px] text-gold-deep animate-in fade-in zoom-in duration-300"
+                        className="absolute -top-1 right-0 text-[8px] text-gold animate-in fade-in zoom-in duration-300"
                       >
                         ✦
                       </span>
@@ -155,21 +155,21 @@ export function Navbar() {
             </nav>
 
             {/* Search and Admin Icons */}
-            <div className="flex items-center gap-2.5 md:gap-3.5">
+            <div className="flex items-center gap-3 md:gap-4">
               <Magnetic strength={0.25}>
                 <Link
                   to="/collections"
                   aria-label="Search Collections"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-maroon-ink transition-all duration-300 hover:scale-110 hover:bg-gold/15 hover:text-gold-deep"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold"
                 >
-                  <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                  <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
                 </Link>
               </Magnetic>
 
               <Link
                 to="/admin"
                 title="Admin Portal"
-                className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-sandstone/30 text-maroon-ink transition-all duration-300 hover:scale-105 hover:bg-gold hover:text-maroon-ink"
+                className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 text-gold transition-all duration-300 hover:scale-105 hover:bg-gold hover:text-maroon-ink"
               >
                 <Shield className="h-3.5 w-3.5" />
               </Link>
@@ -177,9 +177,9 @@ export function Navbar() {
               <button
                 aria-label="Open menu"
                 onClick={() => setOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-maroon-ink hover:bg-gold/15 lg:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-ivory lg:hidden"
               >
-                <Menu className="h-6 w-6" strokeWidth={1.5} />
+                <Menu className="h-6 w-6" strokeWidth={1.3} />
               </button>
             </div>
           </div>
