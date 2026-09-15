@@ -113,15 +113,9 @@ export function Hero({ active }: { active: boolean }) {
         <p className="hero-fade mt-6 max-w-md font-sans text-sm font-light tracking-wide text-ivory/75 opacity-0">
           A legacy of fine jewellery and certified bullion rates.
         </p>
-        <div className="hero-fade mt-10 opacity-0 flex flex-wrap items-center justify-center gap-4">
+        <div className="hero-fade mt-10 opacity-0 flex items-center justify-center">
           <Link to="/collections">
             <GoldButton tone="dark">Explore Collections</GoldButton>
-          </Link>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-maroon-ink/50 px-5 py-3.5 font-sans text-[10px] font-semibold tracking-widest text-gold uppercase backdrop-blur-md transition-colors hover:border-gold hover:bg-gold hover:text-maroon-ink"
-          >
-            <span>Admin Portal</span>
           </Link>
         </div>
       </div>

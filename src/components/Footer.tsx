@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./Logo";
-import { MapPin, Mail, Clock, Phone, Globe, Shield } from "lucide-react";
+import { MapPin, Mail, Clock, Phone, Globe } from "lucide-react";
 
 export function Footer() {
   return (
@@ -42,7 +42,6 @@ export function Footer() {
                 { label: "Collections", to: "/collections" },
                 { label: "Gold Schemes", to: "/scheme" },
                 { label: "Payment Portal", to: "/payment" },
-                { label: "Admin Panel", to: "/admin" },
               ].map((l) => (
                 <Link
                   key={l.label}
@@ -133,18 +132,9 @@ export function Footer() {
           <p className="font-sans text-[10px] tracking-[0.3em] text-maroon-ink/60 uppercase">
             © 1956–2026 Lalitha Jewellery Mart. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            <p className="font-serif text-sm italic text-maroon-ink/70">
-              Crafted through four generations of gold.
-            </p>
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 font-sans text-[10px] tracking-widest text-gold-deep uppercase hover:underline"
-            >
-              <Shield className="h-3 w-3" />
-              <span>Admin</span>
-            </Link>
-          </div>
+          <p className="font-serif text-sm italic text-maroon-ink/70">
+            Crafted through four generations of gold.
+          </p>
         </div>
       </div>
     </footer>

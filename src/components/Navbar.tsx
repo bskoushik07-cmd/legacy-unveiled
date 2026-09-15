@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X, Shield, MessageCircle } from "lucide-react";
+import { Menu, Search, X, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
@@ -154,7 +154,7 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Search and Admin Icons */}
+            {/* Search Icon & Mobile Hamburger */}
             <div className="flex items-center gap-3 md:gap-4">
               <Magnetic strength={0.25}>
                 <Link
@@ -165,14 +165,6 @@ export function Navbar() {
                   <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
                 </Link>
               </Magnetic>
-
-              <Link
-                to="/admin"
-                title="Admin Portal"
-                className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 text-gold transition-all duration-300 hover:scale-105 hover:bg-gold hover:text-maroon-ink"
-              >
-                <Shield className="h-3.5 w-3.5" />
-              </Link>
 
               <button
                 aria-label="Open menu"
@@ -233,14 +225,6 @@ export function Navbar() {
             <span>Chat on WhatsApp · 8884448400</span>
           </a>
           <span className="gold-hairline mt-2 h-px w-24" />
-          <Link
-            to="/admin"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2 font-sans text-xs tracking-widest text-gold uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            <span>Admin Rate & Media Portal</span>
-          </Link>
           <span className="font-sans text-[10px] tracking-[0.5em] text-ivory/60 uppercase">
             Since 1956 · House of Lalitha Jewellery Mart
           </span>
