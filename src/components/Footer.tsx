@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./Logo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { MapPin, Mail, Clock, Phone, Globe } from "lucide-react";
 
 export function Footer() {
@@ -61,19 +62,46 @@ export function Footer() {
             </p>
 
             <div className="mt-4 space-y-2.5 font-sans text-xs font-light text-maroon-ink/85">
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+              <a
+                href="https://maps.app.goo.gl/CJoKR429aWZTEHbY9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-2 transition-colors hover:text-gold-deep"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep transition-transform duration-300 group-hover:scale-110" />
                 <div>
-                  <p className="font-medium text-maroon">#76/1, Ashoka Road, Mysore.</p>
+                  <p className="font-medium text-maroon group-hover:text-gold-deep transition-colors">
+                    #76/1, Ashoka Road, Mysore.
+                  </p>
                   <p>Karnataka - 570001.</p>
+                  <span className="mt-0.5 inline-block text-[11px] font-medium text-gold-deep underline decoration-gold/40 underline-offset-2">
+                    View on Google Maps →
+                  </span>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-2 pt-1">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                <div>
+                  <p className="font-medium text-maroon">SHOWROOM:</p>
+                  <p className="mt-0.5">
+                    <a href="tel:08212442797" className="hover:text-gold-deep transition-colors">0821-2442797</a>
+                    <span className="mx-1.5 text-gold-deep">/</span>
+                    <a href="tel:08212525891" className="hover:text-gold-deep transition-colors">0821-2525891</a>
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 pt-1">
-                <Phone className="h-4 w-4 shrink-0 text-gold-deep" />
-                <p>
-                  <span className="font-medium text-maroon">SHOWROOM:</span> 0821-2442797
-                </p>
+              <div className="flex items-center gap-2">
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                <a
+                  href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-maroon hover:text-gold-deep transition-colors"
+                >
+                  WhatsApp: 8884448400
+                </a>
               </div>
 
               <div className="flex items-center gap-2">
@@ -100,7 +128,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Showroom Hours (from User Screenshot) (3 cols) */}
+          {/* Column 4: Showroom Hours (3 cols) */}
           <div className="lg:col-span-3">
             <p className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
               Showroom Hours
@@ -113,13 +141,17 @@ export function Footer() {
                   <span>Monday – Saturday</span>
                 </div>
                 <p className="mt-1 font-serif text-sm font-medium text-maroon pl-6">
-                  11:30 AM – 7:00 PM
+                  11:00 AM – 7:15 PM
                 </p>
 
-                <div className="mt-3 border-t border-gold/20 pt-2.5">
-                  <span className="inline-flex rounded-full bg-maroon/10 px-3 py-1 font-sans text-[10px] font-bold tracking-wider text-maroon uppercase">
-                    SUNDAY HOLIDAY
-                  </span>
+                <div className="mt-3 border-t border-gold/20 pt-3">
+                  <div className="flex items-center gap-2 text-maroon font-semibold">
+                    <Clock className="h-4 w-4 text-gold-deep" />
+                    <span>Sunday</span>
+                  </div>
+                  <p className="mt-1 font-serif text-sm font-medium text-maroon pl-6">
+                    11:00 AM – 3:30 PM
+                  </p>
                 </div>
               </div>
             </div>

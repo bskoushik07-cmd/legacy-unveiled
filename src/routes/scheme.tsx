@@ -3,20 +3,16 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { useStoreSettings } from "@/context/StoreSettingsContext";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageHeader } from "@/components/PageHeader";
 import {
-  Sparkles,
   Download,
   ExternalLink,
   FileText,
   ShieldCheck,
-  Gem,
-  CheckCircle2,
-  Calendar,
-  CreditCard,
-  Building2,
 } from "lucide-react";
 import { fmtCurrency } from "@/components/LiveRatesTicker";
 import schemeHeroImg from "@/assets/scheme-hero.jpg";
@@ -100,32 +96,7 @@ const PLAN_BENEFIT_CHART: SchemePlanTier[] = [
   },
 ];
 
-const WHY_CHOOSE_POINTS = [
-  {
-    title: "Wide Collection / Custom-Made",
-    desc: "Choose from thousands of ready-to-wear pieces or custom design jewellery to your preference.",
-  },
-  {
-    title: "Flexible Tenure (12 or 18M)",
-    desc: "Opt for 12 months (1 month free discount) or 18 months (2 months free discount).",
-  },
-  {
-    title: "Affordable Installments",
-    desc: "Start with as little as ₹1,000 per month (and in multiples of ₹1,000).",
-  },
-  {
-    title: "Average Rate Purchase Option",
-    desc: "Gold price is recorded monthly upon payment, protecting you against market price surges.",
-  },
-  {
-    title: "Exclusive Completion Discounts",
-    desc: "Redeem full accumulated amount plus discount for Gold, Diamond Jewellery or Silver articles.",
-  },
-  {
-    title: "Flexible Payment Windows",
-    desc: "Pay anytime between the 1st and last day of each month via UPI, Net Banking, or Cash.",
-  },
-];
+
 
 const TERMS_AND_CONDITIONS = [
   {
@@ -155,7 +126,29 @@ const TERMS_AND_CONDITIONS = [
 ];
 
 function SchemePage() {
+  const { settings } = useStoreSettings();
+  const whatsappNum = settings.payment?.whatsappNumber || "918884448400";
   const [tableFilter, setTableFilter] = useState<"all" | "12" | "18">("all");
+  const [customerName, setCustomerName] = useState("");
+  const [transactionRef, setTransactionRef] = useState("");
+  const [paymentAmount, setPaymentAmount] = useState("");
+  const [paymentPurpose, setPaymentPurpose] = useState(
+    "Advance Purchase Plan Monthly Instalment (12 Months)",
+  );
+
+  const handleWhatsAppVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = encodeURIComponent(
+      `✦ *LALITHA JEWELLERY MART — ADVANCE PURCHASE PLAN VERIFICATION*\n\n` +
+        `• *Member Name:* ${customerName || "Valued Member"}\n` +
+        `• *Plan / Purpose:* ${paymentPurpose}\n` +
+        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
+        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
+        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
+        `Kindly verify my monthly instalment payment and issue the official stamped receipt. Thank you.`,
+    );
+    window.open(`https://wa.me/${whatsappNum}?text=${text}`, "_blank");
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-maroon-ink grain">
@@ -177,187 +170,9 @@ function SchemePage() {
 
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         {/* =========================================================================
-            SCHEME TIERS OVERVIEW CARDS (12 Months vs 18 Months vs Average Rate)
-            ========================================================================= */}
-        <div>
-          <div className="text-center">
-            <span className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-              Choose Your Tenure
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-4xl">
-              Available Advance Purchase Plans
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl font-sans text-xs font-light text-maroon-ink/75 sm:text-sm">
-              Save systematically starting from ₹1,000/month with guaranteed discounts on full
-              completion.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Card 1: 12-Month Plan */}
-            <div className="flex flex-col justify-between rounded-3xl border border-gold/30 bg-white p-6 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-lg sm:p-7">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-semibold text-maroon uppercase">
-                    1-Year Scheme
-                  </span>
-                  <span className="font-sans text-xs font-bold text-emerald-700">
-                    +1 Month Discount
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-serif text-2xl font-medium text-maroon">
-                  12-Month Advance Plan
-                </h3>
-                <p className="mt-1 font-sans text-xs font-semibold text-gold-deep uppercase">
-                  Pay 12 Months · Get 1 Month Free Value
-                </p>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
-                  Pay monthly installments from ₹1,000 for 12 months. Upon completion, receive an
-                  extra 1-month installment value discount on redeeming your jewellery.
-                </p>
-
-                <div className="mt-5 space-y-2 border-t border-gold/20 pt-4 font-sans text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Tenure:</span>
-                    <span className="font-semibold text-maroon-ink">12 Months</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Starting At:</span>
-                    <span className="font-semibold text-maroon-ink">₹1,000 / month</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Completion Discount:</span>
-                    <span className="font-bold text-emerald-700">1 Full Month Free</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <a
-                  href={GOOGLE_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon bg-maroon py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
-                >
-                  <span>Apply for 12 Months</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Card 2: 18-Month Plan (Highlighted) */}
-            <div className="relative flex flex-col justify-between rounded-3xl border-2 border-gold bg-white p-6 shadow-md ring-2 ring-gold/30 sm:p-7">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gold px-3.5 py-0.5 font-sans text-[9px] font-bold tracking-widest text-maroon-ink uppercase shadow-sm">
-                Maximum Benefits
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-emerald-100 px-3 py-1 font-sans text-[10px] font-bold text-emerald-800 uppercase">
-                    1.5-Year Scheme
-                  </span>
-                  <span className="font-sans text-xs font-bold text-emerald-700">
-                    +2 Months Discount
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-serif text-2xl font-medium text-maroon">
-                  18-Month Advance Plan
-                </h3>
-                <p className="mt-1 font-sans text-xs font-semibold text-gold-deep uppercase">
-                  Pay 18 Months · Get 2 Months Free Value
-                </p>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
-                  Ideal for grand weddings and major investments. Deposit for 18 months, and Lalitha
-                  Jewellery Mart grants a massive 2-month discount on completion!
-                </p>
-
-                <div className="mt-5 space-y-2 border-t border-gold/20 pt-4 font-sans text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Tenure:</span>
-                    <span className="font-semibold text-maroon-ink">18 Months</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Starting At:</span>
-                    <span className="font-semibold text-maroon-ink">₹1,000 / month</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Completion Discount:</span>
-                    <span className="font-bold text-emerald-700">2 Full Months Free</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <a
-                  href={GOOGLE_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold bg-gold py-2.5 font-sans text-xs font-bold tracking-wider text-maroon-ink uppercase shadow-sm transition-all hover:bg-maroon hover:text-ivory"
-                >
-                  <span>Apply for 18 Months</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Card 3: Average Rate Purchase Option */}
-            <div className="flex flex-col justify-between rounded-3xl border border-gold/30 bg-white p-6 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-lg sm:p-7">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-semibold text-maroon uppercase">
-                    Inflation Hedge
-                  </span>
-                  <ShieldCheck className="h-5 w-5 text-gold-deep" />
-                </div>
-
-                <h3 className="mt-4 font-serif text-2xl font-medium text-maroon">
-                  Average Rate Option
-                </h3>
-                <p className="mt-1 font-sans text-xs font-semibold text-gold-deep uppercase">
-                  Monthly Gold Price Protection
-                </p>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
-                  Protect against rising gold rates. Have your gold rate recorded each month when
-                  paying your instalment to redeem jewellery at the average recorded price.
-                </p>
-
-                <div className="mt-5 space-y-2 border-t border-gold/20 pt-4 font-sans text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Availability:</span>
-                    <span className="font-semibold text-maroon-ink">12M & 18M Plans</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">Benefit:</span>
-                    <span className="font-bold text-emerald-700">Hedges Gold Inflation</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-maroon-ink/65">How to Opt:</span>
-                    <span className="font-semibold text-gold-deep">Select 'Yes' on Form</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <a
-                  href={GOOGLE_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon bg-maroon py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
-                >
-                  <span>Select on Application Form</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
             PLAN BENEFIT CHART (Official Table from Brochure)
             ========================================================================= */}
-        <div className="mt-14 md:mt-20">
+        <div>
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
             <div>
               <span className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
@@ -533,33 +348,105 @@ function SchemePage() {
         </div>
 
         {/* =========================================================================
-            WHY CHOOSE OUR ADVANCE PURCHASE PLAN (Concise 6-Grid)
+            INSTANT RECEIPT & VERIFICATION VIA WHATSAPP (8884448400)
             ========================================================================= */}
         <div className="mt-14 md:mt-20">
-          <div className="text-center">
-            <span className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-              Key Advantages
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-4xl">
-              Why Choose Our Advance Purchase Plan?
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_POINTS.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-gold/30 bg-white p-5 shadow-sm transition-all hover:border-gold"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-maroon font-serif text-xs font-bold text-gold">
-                  0{idx + 1}
-                </div>
-                <h3 className="mt-3 font-serif text-base font-medium text-maroon">{item.title}</h3>
-                <p className="mt-1.5 font-sans text-xs font-light leading-relaxed text-maroon-ink/75">
-                  {item.desc}
+          <div className="mx-auto max-w-3xl rounded-3xl border border-gold/40 bg-white p-6 shadow-md transition-all hover:border-gold sm:p-8">
+            <div className="flex items-center gap-3.5 border-b border-gold/20 pb-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#25D366] ring-1 ring-emerald-200">
+                <WhatsAppIcon className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-light text-maroon sm:text-3xl">
+                  Instant Receipt & Verification via WhatsApp (8884448400)
+                </h3>
+                <p className="mt-1 font-sans text-xs font-light text-maroon-ink/70 sm:text-sm">
+                  After completing your monthly payment, submit your transaction details below to receive an official stamped passbook receipt.
                 </p>
               </div>
-            ))}
+            </div>
+
+            <form onSubmit={handleWhatsAppVerify} className="mt-6 space-y-4 sm:mt-8">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Your Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Rajesh Kumar"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Amount Paid (₹)
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    placeholder="e.g. 5000"
+                    value={paymentAmount}
+                    onChange={(e) => setPaymentAmount(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Payment Purpose
+                  </label>
+                  <select
+                    value={paymentPurpose}
+                    onChange={(e) => setPaymentPurpose(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:bg-white focus:outline-none"
+                  >
+                    <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
+                      Advance Purchase Plan Monthly Instalment (12 Months)
+                    </option>
+                    <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
+                      Advance Purchase Plan Monthly Instalment (18 Months)
+                    </option>
+                    <option value="Advance Purchase Plan New Enrolment">
+                      Advance Purchase Plan New Enrolment
+                    </option>
+                    <option value="Average Rate Option Monthly Payment">
+                      Average Rate Option Monthly Payment
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Transaction Reference / UTR Number
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="12-digit UTR or UPI Ref ID"
+                    value={transactionRef}
+                    onChange={(e) => setTransactionRef(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3.5 font-sans text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all hover:bg-[#1EBE5D] hover:shadow-lg"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-white" />
+                  <span>Send Confirmation to WhatsApp (8884448400)</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
 

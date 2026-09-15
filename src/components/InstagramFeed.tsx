@@ -57,8 +57,8 @@ export function InstagramFeed() {
             success: false,
             isConfigured: false,
             items: [],
-            handle: "@lalithajewelleryofficial",
-            profileUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+            handle: "@lalithajewellerymart",
+            profileUrl: "https://www.instagram.com/lalithajewellerymart/",
           });
         }
       } finally {
@@ -73,8 +73,8 @@ export function InstagramFeed() {
     };
   }, []);
 
-  const handle = data?.handle || "@lalithajewelleryofficial";
-  const profileUrl = data?.profileUrl || "https://www.instagram.com/lalithajewelleryofficial/";
+  const handle = data?.handle || "@lalithajewellerymart";
+  const profileUrl = data?.profileUrl || "https://www.instagram.com/lalithajewellerymart/";
   const items = data?.items || [];
   const hasPosts = items.length > 0;
 

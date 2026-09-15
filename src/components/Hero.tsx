@@ -78,13 +78,15 @@ export function Hero({ active }: { active: boolean }) {
         <div className="hero-mask absolute inset-0" style={{ clipPath: "circle(0% at 50% 52%)" }}>
           <img
             src={heroImgSrc}
-            alt="Kundan bridal necklace in antique gold resting on royal maroon silk"
-            width={1280}
-            height={1600}
-            className="hero-img h-full w-full object-cover"
+            alt="Royal Mysore Gandaberunda emblem crafted in antique 22K gold, rubies and polki diamonds"
+            width={1920}
+            height={1080}
+            className="hero-img h-full w-full object-cover object-center"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-maroon-ink/80 via-maroon-ink/10 to-maroon-ink/40" />
+          {/* Cinematic lighting overlay to enhance contrast and royal depth */}
+          <div className="absolute inset-0 bg-gradient-to-t from-maroon-ink/95 via-maroon-ink/30 to-black/60" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-maroon-ink via-maroon-ink/70 to-transparent" />
         </div>
       ) : (
         <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep via-maroon-ink to-maroon-deep">
@@ -97,11 +99,11 @@ export function Hero({ active }: { active: boolean }) {
       <div className="hero-dim absolute inset-0 bg-maroon-ink opacity-0" />
 
       {/* Copy */}
-      <div className="hero-copy relative z-10 flex h-full flex-col items-center justify-end pb-[14vh] text-center">
-        <p className="hero-fade mb-6 font-sans text-[10px] font-light tracking-[0.6em] text-gold uppercase opacity-0">
+      <div className="hero-copy relative z-10 flex h-full flex-col items-center justify-end pb-[14vh] text-center px-4">
+        <p className="hero-fade mb-5 font-sans text-[10px] font-semibold tracking-[0.6em] text-gold uppercase opacity-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
           The House of Legacy · Since 1956
         </p>
-        <h1 className="overflow-hidden font-serif text-[13vw] leading-[0.95] font-light text-ivory md:text-[7.5vw]">
+        <h1 className="overflow-hidden font-serif text-[13vw] leading-[0.95] font-light text-ivory md:text-[7.5vw] drop-shadow-[0_4px_35px_rgba(0,0,0,0.95)]">
           <span className="block overflow-hidden">
             <span className="hero-word inline-block">CRAFTED</span>{" "}
             <span className="hero-word inline-block">THROUGH</span>
@@ -110,10 +112,10 @@ export function Hero({ active }: { active: boolean }) {
             <span className="hero-word inline-block italic text-gold-brush">GENERATIONS</span>
           </span>
         </h1>
-        <p className="hero-fade mt-6 max-w-md font-sans text-sm font-light tracking-wide text-ivory/75 opacity-0">
+        <p className="hero-fade mt-5 max-w-md font-sans text-sm font-light tracking-wide text-ivory/90 opacity-0 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
           A legacy of fine jewellery and certified bullion rates.
         </p>
-        <div className="hero-fade mt-10 opacity-0 flex items-center justify-center">
+        <div className="hero-fade mt-8 opacity-0 flex items-center justify-center">
           <Link to="/collections">
             <GoldButton tone="dark">Explore Collections</GoldButton>
           </Link>

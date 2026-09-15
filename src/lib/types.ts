@@ -404,8 +404,8 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
 
 export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
   enabled: true,
-  handle: "@lalithajewelleryofficial",
-  profileUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+  handle: "@lalithajewellerymart",
+  profileUrl: "https://www.instagram.com/lalithajewellerymart/",
   followersCount: "485K+",
   postsCount: "1,420",
   tagline: "Fine Craftsmanship • Heritage Gold, Uncut Polki & Solitaire Diamonds Since 1956",
@@ -415,7 +415,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "reel",
       title: "Royal Vivaha Choker in 22K Gold",
       mediaUrl: "bridalEditorial",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "Grace sculpted in pure 22 Karat gold with hand-cut Burma rubies and uncut diamonds. An heirloom crafted for generations of royal brides. 👑✨ #LalithaJewelleryMart #BridalJewellery #22KGold #IndianWedding",
       viewsOrLikes: "284K views",
@@ -428,7 +428,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "reel",
       title: "Nakas Temple Goddess Repoussé",
       mediaUrl: "catNakas",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "Witness the divine patience behind Nakas repoussé art. Master artisans hand-chasing sacred temple motifs in pure 24K gold foil. 🪔 #TempleJewellery #HeritageGold #MasterCraft",
       viewsOrLikes: "412K views",
@@ -441,7 +441,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "reel",
       title: "Solitaire Brilliance Light Performance",
       mediaUrl: "catDiamond",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "Triple excellent cut, D-flawless brilliance. Watch the light performance and fire dispersion of our signature solitaire diamond rings. 💎 #SolitaireDiamonds #FineJewellery #LalithaDiamonds",
       viewsOrLikes: "196K views",
@@ -454,7 +454,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "post",
       title: "Imperial Polki & Zambian Emerald Necklace",
       mediaUrl: "catBridalKundan",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "The majestic symphony of luminous Zambian drops set amidst uncut polki diamonds. A statement crafted for grand soirées. 🌿👑 #PolkiJewellery #RoyalNecklace #LalithaCouture",
       viewsOrLikes: "28.4K likes",
@@ -466,7 +466,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "post",
       title: "Contemporary Everyday Featherlight Bangles",
       mediaUrl: "catContemporary",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "Understated everyday luxury. Featherlight flexible gold crafted with Italian precision meshes and silky smooth contours. #ContemporaryGold #EverydayLuxury #ModernElegance",
       viewsOrLikes: "16.8K likes",
@@ -478,7 +478,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
       type: "post",
       title: "Sanctified 999.9 Fine Silver Pooja Collection",
       mediaUrl: "catSilverArticles",
-      postUrl: "https://www.instagram.com/lalithajewelleryofficial/",
+      postUrl: "https://www.instagram.com/lalithajewellerymart/",
       caption:
         "Purity sanctified. Hand-engraved 999.9 fine silver pooja articles, kalash, and diyas for festive pujas and auspicious housewarmings. 🕉️ #SilverPooja #SilverArticles #PureSilver",
       viewsOrLikes: "21.3K likes",

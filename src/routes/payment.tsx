@@ -14,15 +14,11 @@ import {
   Building2,
   ShieldCheck,
   ArrowRight,
-  MessageCircle,
-  FileCheck,
   Lock,
-  Sparkles,
   Smartphone,
   ExternalLink,
   CreditCard,
 } from "lucide-react";
-import { fmtCurrency } from "@/components/LiveRatesTicker";
 import paymentHeroImg from "@/assets/payment-hero.jpg";
 
 export const Route = createFileRoute("/payment")({
@@ -46,33 +42,14 @@ export const Route = createFileRoute("/payment")({
 
 function PaymentPage() {
   const { settings } = useStoreSettings();
-  const { payment, rates } = settings;
+  const { payment } = settings;
 
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [customerName, setCustomerName] = useState("");
-  const [transactionRef, setTransactionRef] = useState("");
-  const [paymentAmount, setPaymentAmount] = useState("");
-  const [paymentPurpose, setPaymentPurpose] = useState("Gold Jewellery Purchase");
 
   const copyToClipboard = (text: string, fieldId: string) => {
     navigator.clipboard.writeText(text);
     setCopiedField(fieldId);
     setTimeout(() => setCopiedField(null), 2500);
-  };
-
-  // WhatsApp verification link
-  const handleWhatsAppVerify = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = encodeURIComponent(
-      `✦ *LALITHA JEWELLERY MART — PAYMENT VERIFICATION*\n\n` +
-        `• *Customer Name:* ${customerName || "Valued Customer"}\n` +
-        `• *Purpose:* ${paymentPurpose}\n` +
-        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
-        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
-        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
-        `Kindly verify my payment and issue the official stamped receipt. Thank you.`,
-    );
-    window.open(`https://wa.me/${payment.whatsappNumber || "918884448400"}?text=${text}`, "_blank");
   };
 
   // Generic fallback QR code if admin has not uploaded a custom QR image yet
@@ -400,100 +377,6 @@ function PaymentPage() {
                   {payment.instructions}
                 </div>
               )}
-            </div>
-
-            {/* Payment Receipt Submission Form */}
-            <div className="rounded-3xl border border-gold/30 bg-white p-8 shadow-sm">
-              <div className="flex items-center gap-3 border-b border-gold/20 pb-4">
-                <MessageCircle className="h-6 w-6 text-[#25D366]" />
-                <div>
-                  <h3 className="font-serif text-2xl font-light text-maroon">
-                    Instant Receipt & Verification via WhatsApp (8884448400)
-                  </h3>
-                  <p className="font-sans text-xs text-maroon-ink/70">
-                    After completing payment, submit your transaction ID to receive an official
-                    stamped invoice.
-                  </p>
-                </div>
-              </div>
-
-              <form onSubmit={handleWhatsAppVerify} className="mt-6 space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
-                      Your Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rajesh Kumar"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
-                      Amount Paid (₹)
-                    </label>
-                    <input
-                      type="number"
-                      required
-                      placeholder="e.g. 5000"
-                      value={paymentAmount}
-                      onChange={(e) => setPaymentAmount(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
-                      Payment Purpose
-                    </label>
-                    <select
-                      value={paymentPurpose}
-                      onChange={(e) => setPaymentPurpose(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:outline-none"
-                    >
-                      <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
-                        Advance Purchase Plan Monthly Instalment (12 Months)
-                      </option>
-                      <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
-                        Advance Purchase Plan Monthly Instalment (18 Months)
-                      </option>
-                      <option value="Gold Bullion Order">Gold Bullion Order</option>
-                      <option value="Bridal Jewellery Advance">Bridal Jewellery Advance</option>
-                      <option value="Silver Articles Purchase">Silver Articles Purchase</option>
-                      <option value="Custom Order Deposit">Custom Order Deposit</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase">
-                      Transaction Reference / UTR Number
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="12-digit UTR or UPI Ref ID"
-                      value={transactionRef}
-                      onChange={(e) => setTransactionRef(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/30 focus:border-gold focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3.5 font-sans text-xs font-semibold tracking-widest text-white uppercase shadow-md transition-all hover:bg-[#1EBE5D] hover:shadow-lg"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Send Confirmation to WhatsApp (8884448400)</span>
-                </button>
-              </form>
             </div>
           </div>
         </div>

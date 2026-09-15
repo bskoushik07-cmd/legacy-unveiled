@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Magnetic } from "./Magnetic";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 
@@ -24,7 +24,7 @@ export function WhatsAppButton() {
           {/* Subtle Outer Glow Ring */}
           <span className="absolute -inset-1 rounded-full border border-[#25D366]/40 animate-ping opacity-75" />
 
-          <MessageCircle className="h-7 w-7 fill-white stroke-[#25D366] transition-transform duration-300 group-hover:rotate-12" />
+          <WhatsAppIcon className="h-7 w-7 text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 drop-shadow-sm" />
 
           {/* Hover Tooltip Badge */}
           <span className="absolute right-16 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-gold/30 bg-maroon-ink/90 px-4 py-2 font-sans text-[11px] font-semibold tracking-wider text-ivory shadow-xl opacity-0 transition-all duration-300 group-hover:opacity-100 pointer-events-none">

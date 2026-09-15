@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X, MessageCircle } from "lucide-react";
+import { Menu, Search, X, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 const LINKS = [
@@ -154,7 +155,7 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Search Icon & Mobile Hamburger */}
+            {/* Search Icon, Discreet Admin Lock & Mobile Hamburger */}
             <div className="flex items-center gap-3 md:gap-4">
               <Magnetic strength={0.25}>
                 <Link
@@ -163,6 +164,17 @@ export function Navbar() {
                   className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold"
                 >
                   <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
+                </Link>
+              </Magnetic>
+
+              <Magnetic strength={0.25}>
+                <Link
+                  to="/admin"
+                  title="Staff Portal"
+                  aria-label="Staff Access Portal"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/35 bg-white/5 text-gold/70 transition-all duration-300 hover:scale-110 hover:border-gold hover:bg-gold hover:text-maroon-ink hover:shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+                >
+                  <Lock className="h-3.5 w-3.5" />
                 </Link>
               </Magnetic>
 
@@ -221,7 +233,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-105"
           >
-            <MessageCircle className="h-4 w-4 fill-white" />
+            <WhatsAppIcon className="h-4 w-4 text-white" />
             <span>Chat on WhatsApp · 8884448400</span>
           </a>
           <span className="gold-hairline mt-2 h-px w-24" />

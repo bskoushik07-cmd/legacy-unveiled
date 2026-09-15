@@ -247,7 +247,7 @@ export function GoogleReviews() {
       <div className="relative mt-12 text-center md:mt-16">
         <div className="inline-flex flex-wrap items-center justify-center gap-4">
           <a
-            href="https://maps.google.com"
+            href="https://maps.app.goo.gl/CJoKR429aWZTEHbY9"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ivory px-6 py-2.5 font-sans text-xs font-semibold text-maroon-ink shadow-sm transition-all duration-300 hover:bg-gold/15 hover:border-gold hover:shadow-md sm:text-sm"

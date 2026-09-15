@@ -38,9 +38,9 @@ const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
  */
 export const getInstagramFeedServerFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<InstagramFeedResponse> => {
-    const handle = process.env.INSTAGRAM_ACCOUNT_HANDLE || "@lalithajewelleryofficial";
+    const handle = process.env.INSTAGRAM_ACCOUNT_HANDLE || "@lalithajewellerymart";
     const profileUrl =
-      process.env.INSTAGRAM_PROFILE_URL || "https://www.instagram.com/lalithajewelleryofficial/";
+      process.env.INSTAGRAM_PROFILE_URL || "https://www.instagram.com/lalithajewellerymart/";
     const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
     const userId = process.env.INSTAGRAM_USER_ID?.trim() || "me";
 
