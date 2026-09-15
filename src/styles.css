@@ -208,16 +208,16 @@
 }
 .logo-draw.animate path,
 .logo-draw.animate circle {
-  animation: draw-stroke 2.2s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+  animation: draw-stroke 0.9s cubic-bezier(0.65, 0, 0.2, 1) forwards;
 }
 .logo-draw.animate .draw-delay-1 {
-  animation-delay: 0.25s;
+  animation-delay: 0.1s;
 }
 .logo-draw.animate .draw-delay-2 {
-  animation-delay: 0.5s;
+  animation-delay: 0.2s;
 }
 .logo-draw.animate .draw-delay-3 {
-  animation-delay: 0.75s;
+  animation-delay: 0.3s;
 }
 
 @keyframes draw-stroke {

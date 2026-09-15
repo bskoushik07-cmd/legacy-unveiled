@@ -24,24 +24,24 @@ export function Hero({ active }: { active: boolean }) {
         tl.fromTo(
           ".hero-mask",
           { clipPath: "circle(0% at 50% 52%)" },
-          { clipPath: "circle(120% at 50% 52%)", duration: 2.2, ease: "power2.inOut" },
+          { clipPath: "circle(120% at 50% 52%)", duration: 1.1, ease: "power2.inOut" },
         ).fromTo(
           ".hero-img",
-          { scale: 1.45 },
-          { scale: 1.12, duration: 2.6, ease: "power2.out" },
+          { scale: 1.35 },
+          { scale: 1.12, duration: 1.3, ease: "power2.out" },
           0,
         );
       }
       tl.fromTo(
         ".hero-word",
         { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.12 },
-        showImages ? 0.9 : 0.2,
+        { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.06 },
+        showImages ? 0.35 : 0.1,
       ).fromTo(
         ".hero-fade",
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 1, stagger: 0.15 },
-        showImages ? 1.6 : 0.8,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 },
+        showImages ? 0.65 : 0.3,
       );
     }, ref);
     return () => ctx.revert();

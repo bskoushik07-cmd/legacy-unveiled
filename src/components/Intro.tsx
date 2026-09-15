@@ -25,8 +25,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
       doneRef.current = true;
       gsap.to(ref.current, {
         clipPath: "inset(0% 0% 100% 0%)",
-        duration: 1.2,
-        ease: "power4.inOut",
+        duration: 0.5,
+        ease: "power3.inOut",
         onComplete: () => {
           setGone(true);
           startScroll();
@@ -40,35 +40,35 @@ export function Intro({ onDone }: { onDone: () => void }) {
       tl.fromTo(
         ".intro-frame",
         { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 1.8, ease: "power1.inOut" },
+        { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" },
       )
         .add(
           () =>
             ref.current?.querySelectorAll(".logo-draw").forEach((l) => l.classList.add("animate")),
-          0.5,
+          0.15,
         )
         .fromTo(
           ".intro-logo-dark",
-          { opacity: 0, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 1.4 },
-          0.5,
+          { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.5 },
+          0.15,
         )
         .fromTo(
           ".intro-legacy-dark span",
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power2.out" },
-          2.0,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.3, stagger: 0.025, ease: "power2.out" },
+          0.4,
         )
-        /* ivory surrenders to maroon — the same mark re-emerges in ivory ink */
-        .to(".intro-maroon", { opacity: 1, duration: 1.3, ease: "power2.in" }, 2.9)
+        /* ivory surrenders to maroon */
+        .to(".intro-maroon", { opacity: 1, duration: 0.45, ease: "power2.in" }, 0.8)
         .fromTo(
           ".intro-logo-light",
           { opacity: 0 },
-          { opacity: 1, duration: 1.3, ease: "power2.in" },
-          2.9,
+          { opacity: 1, duration: 0.45, ease: "power2.in" },
+          0.8,
         )
-        .to(".intro-ivory-layer", { opacity: 0, duration: 0.9, ease: "power1.in" }, 3.1)
-        .add(finish, 4.5);
+        .to(".intro-ivory-layer", { opacity: 0, duration: 0.35, ease: "power1.in" }, 0.9)
+        .add(finish, 1.35);
     }, ref);
 
     const skip = () => finish();
