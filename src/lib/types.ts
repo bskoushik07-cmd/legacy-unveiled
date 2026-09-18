@@ -114,9 +114,9 @@ export const SECTION_DEFINITIONS: SectionImageConfig[] = [
   },
   {
     id: "bridalEditorial",
-    title: "Bridal Editorial Portrait",
-    page: "Bridal Page & Act",
-    description: "Royal bride wearing complete heirloom Kundan set in burgundy background.",
+    title: "Haute Heirlooms Editorial Portrait",
+    page: "Home Page (Legacy Act)",
+    description: "Royal heirloom fine jewellery portrait against rich burgundy backdrop.",
     defaultAssetKey: "bridal-editorial.jpg",
   },
   {
@@ -408,7 +408,7 @@ export const DEFAULT_INSTAGRAM_FEED: InstagramFeedConfig = {
   profileUrl: "https://www.instagram.com/lalithajewellerymart/",
   followersCount: "485K+",
   postsCount: "1,420",
-  tagline: "Fine Craftsmanship • Heritage Gold, Uncut Polki & Solitaire Diamonds Since 1956",
+  tagline: "Daily new arrivals and gold and silver rate updates, to the artistry behind our gold, and the stories of our heritage and customers — follow along on Instagram.",
   items: [
     {
       id: "insta-1",

@@ -99,7 +99,11 @@ export function Bridal() {
         {/* Left Copy Block */}
         <div className={`relative ${showImages ? "order-2 md:order-1" : "w-full"}`}>
           <div className="relative z-10">
-            <h2 className="font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
+            <span className="inline-block font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.35em] text-gold uppercase">
+              ✦ Haute Heirlooms · Since 1956
+            </span>
+
+            <h2 className="mt-4 font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
               <span className="block overflow-hidden">
                 <span className="bridal-word inline-block">FOR&nbsp;THE</span>
               </span>
@@ -114,7 +118,9 @@ export function Bridal() {
               </span>
             </h2>
 
-
+            <p className="mt-5 max-w-lg font-sans text-xs sm:text-sm md:text-base font-light leading-relaxed text-ivory/85">
+              A legacy of craftsmanship, rooted in Mysore. For generations, we have brought together timeless craftsmanship and the beauty of fine jewellery, creating pieces that mark celebrations, honour traditions, and live on as family heirlooms.
+            </p>
 
             {/* Specs Row */}
             <div
@@ -122,16 +128,16 @@ export function Bridal() {
                 !showImages ? "justify-center" : ""
               }`}
             >
-              <span>22K PURE GOLD</span>
+              <span>22K & 18K CERTIFIED GOLD</span>
               <span className="text-gold/40">•</span>
-              <span>UNCUT NATURAL POLKI</span>
+              <span>NATURAL DIAMONDS & POLKI</span>
               <span className="text-gold/40">•</span>
-              <span>240+ HOURS CRAFT</span>
+              <span>70 YEARS OF TRUST</span>
             </div>
 
             <div className={`mt-8 ${!showImages ? "flex justify-center" : ""}`}>
               <Link to="/collections">
-                <GoldButton tone="dark">Discover Bridal Collections</GoldButton>
+                <GoldButton tone="dark">Explore All Collections</GoldButton>
               </Link>
             </div>
           </div>

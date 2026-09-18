@@ -1,4 +1,4 @@
-import { Star, CheckCircle, ExternalLink, MessageSquareQuote } from "lucide-react";
+import { Star, CheckCircle, ExternalLink, MessageSquareQuote, ShieldCheck } from "lucide-react";
 
 interface GoogleReviewItem {
   id: string;
@@ -7,6 +7,7 @@ interface GoogleReviewItem {
   rating: number;
   timeAgo: string;
   badge?: string;
+  category?: string;
   review: string;
 }
 
@@ -145,7 +146,9 @@ function ReviewCard({ item }: { item: GoogleReviewItem }) {
               <h4 className="font-serif text-sm font-semibold text-maroon-ink sm:text-base">
                 {item.author}
               </h4>
-              <CheckCircle className="h-3.5 w-3.5 text-emerald-600" title="Verified Customer" />
+              <span title="Verified Customer">
+                <CheckCircle className="h-3.5 w-3.5 text-emerald-600" aria-label="Verified Customer" />
+              </span>
             </div>
             <p className="font-sans text-[11px] text-maroon-ink/60">
               {item.city} · {item.timeAgo}
@@ -243,8 +246,8 @@ export function GoogleReviews() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-sandstone/80 to-transparent z-10" />
       </div>
 
-      {/* Bottom Action Footer */}
-      <div className="relative mt-12 text-center md:mt-16">
+      {/* Bottom Action Footer & Trust Hallmark */}
+      <div className="relative mt-12 flex flex-col items-center justify-center gap-5 text-center md:mt-16">
         <div className="inline-flex flex-wrap items-center justify-center gap-4">
           <a
             href="https://maps.app.goo.gl/CJoKR429aWZTEHbY9"
@@ -256,6 +259,12 @@ export function GoogleReviews() {
             <span>Read All 2,850+ Google Reviews</span>
             <ExternalLink className="h-3.5 w-3.5 text-gold-deep" />
           </a>
+        </div>
+
+        {/* 100% BIS HUID Hallmarked */}
+        <div className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-medium tracking-wide text-maroon-ink/80 bg-ivory/80 border border-gold/30 rounded-full px-5 py-2 shadow-xs">
+          <ShieldCheck className="h-4 w-4 text-gold-deep shrink-0" />
+          <span>100% BIS HUID Hallmarked · Government Certified Purity</span>
         </div>
       </div>
     </section>

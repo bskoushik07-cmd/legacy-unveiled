@@ -103,7 +103,9 @@ export function InstagramFeed() {
             <span className="text-gold-deep">TELLS A STORY.</span>
           </h2>
 
-
+          <p className="mx-auto mt-4 max-w-2xl font-sans text-xs sm:text-sm md:text-base font-light leading-relaxed text-maroon-ink/75">
+            Daily new arrivals and gold and silver rate updates, to the artistry behind our gold, and the stories of our heritage and customers — follow along on Instagram.
+          </p>
         </div>
 
         {/* Carousel Container with Desktop Arrow Navigation */}
