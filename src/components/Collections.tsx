@@ -38,11 +38,14 @@ const REVEALS = [
   { from: "inset(0% 0% 100% 0%)", to: "inset(0% 0% 0% 0%)" },
 ];
 
+export type ScrollAnimationType = "alternating" | "curtain" | "iris";
+
 /** Fullscreen pinned scroll-story component for homepage and collections */
 export function Collections() {
   const ref = useRef<HTMLElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [animMode, setAnimMode] = useState<ScrollAnimationType>("alternating");
   const touchStartY = useRef<number | null>(null);
 
   const { settings } = useStoreSettings();
@@ -93,8 +96,8 @@ export function Collections() {
           id: "collections-st",
           trigger: ref.current,
           start: "top top",
-          end: `+=${n * 90}%`,
-          scrub: 0.7,
+          end: `+=${n * 95}%`,
+          scrub: 0.75,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -111,48 +114,95 @@ export function Collections() {
           if (showImages) {
             const img = panel.querySelector(".cat-img");
             if (img) {
-              tl.fromTo(img, { scale: 1.2 }, { scale: 1.05, duration: 0.8, ease: "none" }, 0);
+              tl.fromTo(img, { scale: 1.25 }, { scale: 1.05, duration: 0.8, ease: "none" }, 0);
             }
           }
           return;
         }
-        const reveal = REVEALS[i % REVEALS.length]!;
+
+        // Determine animation type for this collection:
+        // Animation 1 = Royal Velvet Curtain (Vertical 3D Zoom)
+        // Animation 2 = Royal Iris Lens (Circular Aperture & Rotational Drift)
+        const isIris =
+          animMode === "iris" ? true : animMode === "curtain" ? false : i % 2 === 0;
+
         const at = (i - 1) * 1 + 0.35;
         const prev = panels[i - 1]!;
+        const currImg = panel.querySelector(".cat-img");
+        const prevImg = prev.querySelector(".cat-img");
+        const reveals = panel.querySelectorAll(".cat-reveal");
 
-        if (showImages) {
-          const prevImg = prev.querySelector(".cat-img");
-          if (prevImg) {
-            tl.to(prevImg, { scale: 1.18, duration: 1, ease: "none" }, at);
+        if (isIris) {
+          // =========================================================
+          // ANIMATION 2: ROYAL IRIS LENS APERTURE & ROTATIONAL DRIFT
+          // =========================================================
+          if (showImages && prevImg) {
+            tl.to(
+              prevImg,
+              { scale: 1.16, filter: "blur(4px)", duration: 1, ease: "power1.out" },
+              at,
+            );
           }
-        }
+          tl.to(prev, { filter: "brightness(0.42)", scale: 0.94, duration: 1, ease: "none" }, at)
+            .fromTo(
+              panel,
+              { clipPath: "circle(0% at 50% 50%)" },
+              { clipPath: "circle(135% at 50% 50%)", duration: 1.05, ease: "power2.inOut" },
+              at,
+            );
 
-        tl.to(prev, { filter: "brightness(0.55)", duration: 1, ease: "none" }, at).fromTo(
-          panel,
-          { clipPath: reveal.from },
-          { clipPath: reveal.to, duration: 1, ease: "power1.inOut" },
-          at,
-        );
-
-        if (showImages) {
-          const currImg = panel.querySelector(".cat-img");
-          if (currImg) {
-            tl.fromTo(currImg, { scale: 1.25 }, { scale: 1.05, duration: 1, ease: "none" }, at);
+          if (showImages && currImg) {
+            tl.fromTo(
+              currImg,
+              { scale: 1.35, rotate: -2 },
+              { scale: 1.04, rotate: 0, duration: 1.05, ease: "power1.out" },
+              at,
+            );
           }
-        }
 
-        tl.fromTo(
-          panel.querySelectorAll(".cat-reveal"),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power2.out" },
-          at + 0.4,
-        );
+          tl.fromTo(
+            reveals,
+            { x: -38, y: 0, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 0.6, stagger: 0.07, ease: "power2.out" },
+            at + 0.38,
+          );
+        } else {
+          // =========================================================
+          // ANIMATION 1: ROYAL VELVET CURTAIN & 3D PARALLAX ZOOM
+          // =========================================================
+          if (showImages && prevImg) {
+            tl.to(prevImg, { scale: 1.2, duration: 1, ease: "none" }, at);
+          }
+          tl.to(prev, { filter: "brightness(0.5)", scale: 0.96, duration: 1, ease: "none" }, at)
+            .fromTo(
+              panel,
+              { clipPath: "inset(100% 0% 0% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" },
+              at,
+            );
+
+          if (showImages && currImg) {
+            tl.fromTo(
+              currImg,
+              { scale: 1.38, yPercent: 8 },
+              { scale: 1.04, yPercent: 0, duration: 1, ease: "power2.out" },
+              at,
+            );
+          }
+
+          tl.fromTo(
+            reveals,
+            { y: 48, x: 0, opacity: 0 },
+            { y: 0, x: 0, opacity: 1, duration: 0.55, stagger: 0.07, ease: "power2.out" },
+            at + 0.38,
+          );
+        }
       });
 
       tl.to({}, { duration: 0.5 });
     }, ref);
     return () => ctx.revert();
-  }, [showImages, collections]);
+  }, [showImages, collections, animMode]);
 
   return (
     <section
@@ -305,8 +355,51 @@ export function Collections() {
         );
       })}
 
+      {/* Animation Style Selector Badge on Bottom Left */}
+      <div className="absolute bottom-8 left-6 sm:left-8 z-30 flex items-center gap-2 rounded-full border border-gold/40 bg-maroon-ink/85 px-3.5 py-1.5 backdrop-blur-md shadow-2xl">
+        <Sparkles className="h-3.5 w-3.5 text-gold animate-pulse" />
+        <span className="hidden sm:inline font-sans text-[10px] font-semibold uppercase tracking-widest text-gold/90">
+          Scroll FX:
+        </span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setAnimMode("alternating")}
+            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
+              animMode === "alternating"
+                ? "bg-gold text-maroon-ink shadow-sm scale-105"
+                : "text-ivory/70 hover:text-gold"
+            }`}
+          >
+            2 Styles (Alternating)
+          </button>
+          <button
+            type="button"
+            onClick={() => setAnimMode("curtain")}
+            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
+              animMode === "curtain"
+                ? "bg-gold text-maroon-ink shadow-sm scale-105"
+                : "text-ivory/70 hover:text-gold"
+            }`}
+          >
+            1. Royal Curtain
+          </button>
+          <button
+            type="button"
+            onClick={() => setAnimMode("iris")}
+            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
+              animMode === "iris"
+                ? "bg-gold text-maroon-ink shadow-sm scale-105"
+                : "text-ivory/70 hover:text-gold"
+            }`}
+          >
+            2. Royal Iris
+          </button>
+        </div>
+      </div>
+
       {/* Floating Swipe Navigation Controls & Counter */}
-      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-3 rounded-full border border-gold/40 bg-maroon-ink/80 px-4 py-2 text-ivory shadow-2xl backdrop-blur-md">
+      <div className="absolute bottom-8 right-6 sm:right-8 z-30 flex items-center gap-3 rounded-full border border-gold/40 bg-maroon-ink/80 px-4 py-2 text-ivory shadow-2xl backdrop-blur-md">
         <button
           type="button"
           onClick={() => goToIndex(activeIndex - 1)}
