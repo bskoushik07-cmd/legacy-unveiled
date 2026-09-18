@@ -112,9 +112,6 @@ export function Hero({ active }: { active: boolean }) {
             <span className="hero-word inline-block italic text-gold-brush">GENERATIONS</span>
           </span>
         </h1>
-        <p className="hero-fade mt-5 max-w-md font-sans text-sm font-light tracking-wide text-ivory/90 opacity-0 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-          A legacy of fine jewellery and certified bullion rates.
-        </p>
         <div className="hero-fade mt-8 opacity-0 flex items-center justify-center">
           <Link to="/collections">
             <GoldButton tone="dark">Explore Collections</GoldButton>
