@@ -103,9 +103,7 @@ export function InstagramFeed() {
             <span className="text-gold-deep">TELLS A STORY.</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl font-sans text-sm font-normal text-maroon-ink/75 sm:text-base">
-            Daily bridal unveilings, pure gold craftsmanship, and heritage stories from our atelier.
-          </p>
+
         </div>
 
         {/* Carousel Container with Desktop Arrow Navigation */}

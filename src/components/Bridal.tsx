@@ -114,14 +114,7 @@ export function Bridal() {
               </span>
             </h2>
 
-            <p
-              className={`mt-6 font-sans text-sm font-light leading-relaxed tracking-wide text-ivory/80 ${
-                showImages ? "max-w-md" : "max-w-xl mx-auto"
-              }`}
-            >
-              The Bridal Kundan atelier — where a wedding set is begun months before the ceremony,
-              and finished only when it is worthy of being inherited for generations.
-            </p>
+
 
             {/* Specs Row */}
             <div

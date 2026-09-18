@@ -1,4 +1,4 @@
-import { Star, CheckCircle, ExternalLink, MessageSquareQuote, ShieldCheck } from "lucide-react";
+import { Star, CheckCircle, ExternalLink, MessageSquareQuote } from "lucide-react";
 
 interface GoogleReviewItem {
   id: string;
@@ -256,11 +256,6 @@ export function GoogleReviews() {
             <span>Read All 2,850+ Google Reviews</span>
             <ExternalLink className="h-3.5 w-3.5 text-gold-deep" />
           </a>
-
-          <div className="flex items-center gap-2 font-sans text-xs text-maroon-ink/70">
-            <ShieldCheck className="h-4 w-4 text-gold-deep" />
-            <span>100% BIS Hallmarked · Government Certified Purity</span>
-          </div>
         </div>
       </div>
     </section>
