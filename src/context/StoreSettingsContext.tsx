@@ -4,6 +4,7 @@ import {
   fetchStoreSettingsFromSupabase,
   saveStoreSettingsToSupabase,
   seedInitialSupabaseDataIfEmpty,
+  mergeCollectionsWithDefaults,
   supabase,
 } from "@/lib/supabase";
 
@@ -15,7 +16,7 @@ interface StoreSettingsContextType {
   toggleCompactMode: () => Promise<void>;
 }
 
-const LOCAL_STORAGE_KEY = "lalitha_store_settings_v5";
+const LOCAL_STORAGE_KEY = "lalitha_store_settings_v7";
 
 const StoreSettingsContext = createContext<StoreSettingsContextType>({
   settings: DEFAULT_STORE_SETTINGS,
@@ -39,6 +40,7 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
           if (cached) {
             try {
               const parsed = JSON.parse(cached);
+              parsed.collections = mergeCollectionsWithDefaults(parsed.collections);
               setSettings(parsed);
             } catch (e) {
               console.error("Failed to parse cached settings", e);
@@ -49,6 +51,7 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
         // 2. Fetch ground truth from Supabase
         const supabaseData = await fetchStoreSettingsFromSupabase();
         if (supabaseData) {
+          supabaseData.collections = mergeCollectionsWithDefaults(supabaseData.collections);
           setSettings(supabaseData);
           if (typeof window !== "undefined") {
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(supabaseData));
@@ -78,8 +81,9 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
             const displayData = row.display || {};
             const paymentData =
               displayData.payment || row.payment_settings || DEFAULT_STORE_SETTINGS.payment;
-            const collectionsData =
+            const rawCollections =
               displayData.collections || row.collections || DEFAULT_STORE_SETTINGS.collections;
+            const collectionsData = mergeCollectionsWithDefaults(rawCollections);
 
             const updated: StoreSettings = {
               rates: row.rates || DEFAULT_STORE_SETTINGS.rates,

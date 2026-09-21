@@ -38,14 +38,11 @@ const REVEALS = [
   { from: "inset(0% 0% 100% 0%)", to: "inset(0% 0% 0% 0%)" },
 ];
 
-export type ScrollAnimationType = "alternating" | "curtain" | "iris";
-
 /** Fullscreen pinned scroll-story component for homepage and collections */
 export function Collections() {
   const ref = useRef<HTMLElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [animMode, setAnimMode] = useState<ScrollAnimationType>("alternating");
   const touchStartY = useRef<number | null>(null);
 
   const { settings } = useStoreSettings();
@@ -120,11 +117,10 @@ export function Collections() {
           return;
         }
 
-        // Determine animation type for this collection:
+        // Alternating animations across all 10 collections:
         // Animation 1 = Royal Velvet Curtain (Vertical 3D Zoom)
         // Animation 2 = Royal Iris Lens (Circular Aperture & Rotational Drift)
-        const isIris =
-          animMode === "iris" ? true : animMode === "curtain" ? false : i % 2 === 0;
+        const isIris = i % 2 === 0;
 
         const at = (i - 1) * 1 + 0.35;
         const prev = panels[i - 1]!;
@@ -202,7 +198,7 @@ export function Collections() {
       tl.to({}, { duration: 0.5 });
     }, ref);
     return () => ctx.revert();
-  }, [showImages, collections, animMode]);
+  }, [showImages, collections]);
 
   return (
     <section
@@ -301,9 +297,12 @@ export function Collections() {
                       {c.badge}
                     </span>
                   )}
-                  <p className="cat-reveal font-sans text-[10px] font-medium tracking-[0.45em] text-gold uppercase">
-                    {c.subtitle}
-                  </p>
+
+                  {c.subtitle && (
+                    <p className="cat-reveal font-sans text-[10px] font-medium tracking-[0.45em] text-gold uppercase">
+                      {c.subtitle}
+                    </p>
+                  )}
 
                   <h3 className="cat-reveal mt-3 font-serif text-4xl font-light leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
                     {c.title}
@@ -326,8 +325,6 @@ export function Collections() {
                     <span className="text-gold font-medium">{c.purity}</span>
                     <span className="opacity-40">•</span>
                     <span>{c.craft}</span>
-                    <span className="opacity-40">•</span>
-                    <span className="opacity-70">{c.pieceCount}</span>
                   </div>
 
                   {/* Clean CTA Link */}
@@ -354,49 +351,6 @@ export function Collections() {
           </article>
         );
       })}
-
-      {/* Animation Style Selector Badge on Bottom Left */}
-      <div className="absolute bottom-8 left-6 sm:left-8 z-30 flex items-center gap-2 rounded-full border border-gold/40 bg-maroon-ink/85 px-3.5 py-1.5 backdrop-blur-md shadow-2xl">
-        <Sparkles className="h-3.5 w-3.5 text-gold animate-pulse" />
-        <span className="hidden sm:inline font-sans text-[10px] font-semibold uppercase tracking-widest text-gold/90">
-          Scroll FX:
-        </span>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setAnimMode("alternating")}
-            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
-              animMode === "alternating"
-                ? "bg-gold text-maroon-ink shadow-sm scale-105"
-                : "text-ivory/70 hover:text-gold"
-            }`}
-          >
-            2 Styles (Alternating)
-          </button>
-          <button
-            type="button"
-            onClick={() => setAnimMode("curtain")}
-            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
-              animMode === "curtain"
-                ? "bg-gold text-maroon-ink shadow-sm scale-105"
-                : "text-ivory/70 hover:text-gold"
-            }`}
-          >
-            1. Royal Curtain
-          </button>
-          <button
-            type="button"
-            onClick={() => setAnimMode("iris")}
-            className={`rounded-full px-2.5 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-wider transition-all duration-300 ${
-              animMode === "iris"
-                ? "bg-gold text-maroon-ink shadow-sm scale-105"
-                : "text-ivory/70 hover:text-gold"
-            }`}
-          >
-            2. Royal Iris
-          </button>
-        </div>
-      </div>
 
       {/* Floating Swipe Navigation Controls & Counter */}
       <div className="absolute bottom-8 right-6 sm:right-8 z-30 flex items-center gap-3 rounded-full border border-gold/40 bg-maroon-ink/80 px-4 py-2 text-ivory shadow-2xl backdrop-blur-md">

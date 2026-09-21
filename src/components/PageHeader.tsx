@@ -24,7 +24,7 @@ export function PageHeader({
   className = "",
   children,
 }: PageHeaderProps) {
-  const displayBadge = badge || tag || "Since 1956 · House of Lalitha Jewellery Mart";
+  const displayBadge = badge || tag;
 
   return (
     <section
@@ -57,11 +57,13 @@ export function PageHeader({
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center md:px-12">
         {/* Ethereal Brand Badge (No Box / No Pill Button) */}
-        <div>
-          <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.4em] text-gold uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            ✦ {displayBadge} ✦
-          </span>
-        </div>
+        {displayBadge && (
+          <div>
+            <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.4em] text-gold uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              ✦ {displayBadge} ✦
+            </span>
+          </div>
+        )}
 
         {/* Majestic Hero Title */}
         <h1 className="mt-4 font-serif text-4xl font-light tracking-tight text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-6xl md:text-7xl lg:text-8xl">

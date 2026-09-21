@@ -47,7 +47,6 @@ function CollectionsPage() {
 
       <main>
         <PageHeader
-          badge="Curated Catalog · Haute Heirlooms"
           title="OUR JEWELLERY"
           highlightedTitle="COLLECTIONS"
           subtitle="Explore our 10 signature fine jewellery collections: from Royal Bridal Kundan & Temple Nakas to Contemporary Lightweight Gold, Solitaire Diamonds, and Sacred Silver."

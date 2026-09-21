@@ -51,6 +51,25 @@ export async function uploadImageToSupabase(file: File, sectionId: string): Prom
   }
 }
 
+export function mergeCollectionsWithDefaults(savedCollections: any): any[] {
+  if (!savedCollections || !Array.isArray(savedCollections)) {
+    return DEFAULT_STORE_SETTINGS.collections;
+  }
+  return DEFAULT_STORE_SETTINGS.collections.map((def) => {
+    const found = savedCollections.find((c: any) => c.id === def.id);
+    if (!found) return def;
+    return {
+      ...def,
+      // preserve user uploaded image if any
+      imageUrl: found.imageUrl !== undefined ? found.imageUrl : def.imageUrl,
+      route: found.route || def.route,
+      order: found.order || def.order,
+      layoutType: found.layoutType || def.layoutType,
+      theme: found.theme || def.theme,
+    };
+  });
+}
+
 /**
  * Fetch settings from Supabase database table `store_settings`
  */
@@ -71,8 +90,9 @@ export async function fetchStoreSettingsFromSupabase(): Promise<StoreSettings | 
       const displayData = data.display || {};
       const paymentData =
         displayData.payment || data.payment_settings || DEFAULT_STORE_SETTINGS.payment;
-      const collectionsData =
+      const rawCollections =
         displayData.collections || data.collections || DEFAULT_STORE_SETTINGS.collections;
+      const collectionsData = mergeCollectionsWithDefaults(rawCollections);
 
       return {
         rates: data.rates || DEFAULT_STORE_SETTINGS.rates,

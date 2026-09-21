@@ -99,11 +99,7 @@ export function Bridal() {
         {/* Left Copy Block */}
         <div className={`relative ${showImages ? "order-2 md:order-1" : "w-full"}`}>
           <div className="relative z-10">
-            <span className="inline-block font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.35em] text-gold uppercase">
-              ✦ Haute Heirlooms · Since 1956
-            </span>
-
-            <h2 className="mt-4 font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
+            <h2 className="font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
               <span className="block overflow-hidden">
                 <span className="bridal-word inline-block">FOR&nbsp;THE</span>
               </span>
@@ -129,8 +125,6 @@ export function Bridal() {
               }`}
             >
               <span>22K & 18K CERTIFIED GOLD</span>
-              <span className="text-gold/40">•</span>
-              <span>NATURAL DIAMONDS & POLKI</span>
               <span className="text-gold/40">•</span>
               <span>70 YEARS OF TRUST</span>
             </div>

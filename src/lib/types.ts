@@ -231,9 +231,9 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     id: "catBridalKundan",
     name: "Bridal Kundan Jewellery",
     title: "Bridal Kundan Jewellery",
-    subtitle: "Royal Uncut Polki & Emeralds",
+    subtitle: "ROYAL UNCUT DIAMOND, RUBY & EMERALDS",
     detail:
-      "Uncut polki foiled in pure gold — bridal jewellery crafted for the day that becomes eternal history.",
+      "Where gemstones meet pure gold, each Kundan piece is crafted not just for the wedding day, but for every story that follows it. Perfect for Weddings, Muhurats, and every ceremony in between.",
     purity: "22K Pure Gold",
     craft: "Hand-Foiled Polki",
     pieceCount: "24 Masterpieces",
@@ -247,11 +247,11 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
   },
   {
     id: "catNakas",
-    name: "Nakas Jewellery",
-    title: "Nakas Jewellery",
+    name: "Nakas Temple Jewellery",
+    title: "Nakas Temple Jewellery",
     subtitle: "Sacred Hand-Carved Temple Sculptures",
     detail:
-      "Goddesses, peacocks and paisleys — carved by master hands that learned from ancient temple walls.",
+      "Goddesses, peacocks and paisleys that are carved by master hands that learned from ancient temple walls. A women’s favourite, perfect for small functions, weddings, house-warming, baby showers and even your children’s wedding day.",
     purity: "22K Antique Gold",
     craft: "Nakashi Engraving",
     pieceCount: "18 Heirlooms",
@@ -269,7 +269,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     title: "Italian Jewellery",
     subtitle: "Milanese Woven Luxury",
     detail:
-      "Fluid chains and woven links — Milanese lightness, finished with a master artisan's touch.",
+      "Italian artistry, Fine Jewellery in CZ and colour stone and rare High Jewellery that is crafted for every kind of elegance, from the everyday to the extraordinary. Perfect for receptions & Sangeets",
     purity: "18K Yellow & White Gold",
     craft: "Woven Mesh Links",
     pieceCount: "32 Creations",
@@ -286,7 +286,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     title: "Contemporary Light weight jewellery",
     subtitle: "Minimalist Everyday Elegance",
     detail:
-      "Gold for every day — slim hoops, fine chains, and modern forms that move seamlessly with you.",
+      "Gold for everyday- modern forms that move seamlessly with you. Perfect for the modern woman’s 9 to 5, from desk to dinner and everything after.",
     purity: "18K Featherweight Gold",
     craft: "Precision Casting",
     pieceCount: "40 Daily Essentials",
@@ -303,10 +303,10 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     title: "Fusion Jewellery",
     subtitle: "Modern Geometry & Heritage",
     detail:
-      "Geometry meets heritage — sculptural gold where traditional art and contemporary design agree.",
-    purity: "18K & 22K Gold",
+      "Where tradition meets modern - sculptural gold shaped in geometry, fluid lines and curves. Perfect for your Anniversaries, birthdays and every milestone worth marking",
+    purity: "22K Gold",
     craft: "Architectural Form",
-    pieceCount: "15 Sculptural Works",
+    pieceCount: "",
     alt: "Sculptural fusion gold cuff and asymmetric earrings on linen",
     theme: "ivory",
     layoutType: "split-reversed",
