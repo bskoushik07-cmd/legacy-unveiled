@@ -292,12 +292,6 @@ export function Collections() {
 
                 {/* Minimal Editorial Content */}
                 <div className="relative z-10 my-auto py-6">
-                  {c.badge && (
-                    <span className="cat-reveal mb-2 inline-block rounded-full bg-gold/20 px-3 py-0.5 font-sans text-[9px] font-bold tracking-widest text-gold uppercase">
-                      {c.badge}
-                    </span>
-                  )}
-
                   {c.subtitle && (
                     <p className="cat-reveal font-sans text-[10px] font-medium tracking-[0.45em] text-gold uppercase">
                       {c.subtitle}

@@ -241,7 +241,6 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     theme: "maroon",
     layoutType: "featured-wide",
     defaultAssetKey: "bridal-editorial.jpg",
-    badge: "Heirloom Edition",
     route: "/collections",
     order: 1,
   },
@@ -267,7 +266,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     id: "catItalian",
     name: "Italian Jewellery",
     title: "Italian Jewellery",
-    subtitle: "Milanese Woven Luxury",
+    subtitle: "Modern luxury",
     detail:
       "Italian artistry, Fine Jewellery in CZ and colour stone and rare High Jewellery that is crafted for every kind of elegance, from the everyday to the extraordinary. Perfect for receptions & Sangeets",
     purity: "18K Yellow & White Gold",
@@ -287,7 +286,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     subtitle: "Minimalist Everyday Elegance",
     detail:
       "Gold for everyday- modern forms that move seamlessly with you. Perfect for the modern woman’s 9 to 5, from desk to dinner and everything after.",
-    purity: "18K Featherweight Gold",
+    purity: "Featherweight",
     craft: "Precision Casting",
     pieceCount: "40 Daily Essentials",
     alt: "Lightweight gold hoops and pendant on a ceramic dish",
@@ -320,9 +319,9 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     title: "Men’s Jewellery",
     subtitle: "Solid Signets & Heavy Links",
     detail:
-      "Onyx signet rings, weighty links and quiet gold chains — masculine inheritance, worn daily.",
-    purity: "22K Solid Gold",
-    craft: "Heavy Bar Carving",
+      "From minimalist to bold, jewellery that makes you stand out. Each piece is matched to your personality. Perfect for every occasion and celebration.",
+    purity: "Watches Spectacles Chains Rings Bracelets Cufflinks",
+
     pieceCount: "20 Signets & Cufflinks",
     alt: "Men's gold link bracelet and onyx signet ring on slate",
     theme: "maroon",
@@ -352,11 +351,11 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     id: "catDiamond",
     name: "Diamond Jewellery",
     title: "Diamond Jewellery",
-    subtitle: "Solitaires Cut For Pure Light",
+    subtitle: "Forever Diamonds",
     detail:
-      "Cut for maximum radiance, set for eternity — rare solitaires that hold an entire room still.",
+      "Elegant diamonds of brilliant lustre, made for your reception and just as radiant every day. Specialists in GIA-certified solitaires. Perfect for receptions, engagements and everyday wear.",
     purity: "VVS1-EF Diamonds",
-    craft: "Micro-Pave Setting",
+    craft: "GIA-Solitaires Close&Open setting",
     pieceCount: "12 Solitaire Sets",
     alt: "Diamond solitaire ring catching a beam of light on maroon",
     theme: "maroon",
