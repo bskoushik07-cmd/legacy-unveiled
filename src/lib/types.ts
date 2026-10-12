@@ -235,7 +235,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     detail:
       "Where gemstones meet pure gold, each Kundan piece is crafted not just for the wedding day, but for every story that follows it. Perfect for Weddings, Muhurats, and every ceremony in between.",
     purity: "22K Pure Gold",
-    craft: "Hand-Foiled Polki",
+    craft: "Heirloom",
     pieceCount: "24 Masterpieces",
     alt: "Complete bridal Kundan polki set on a burgundy velvet bust",
     theme: "maroon",
