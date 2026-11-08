@@ -1,9 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageHeader } from "@/components/PageHeader";
@@ -12,12 +13,9 @@ import {
   Copy,
   Check,
   Building2,
-  ShieldCheck,
-  ArrowRight,
   Lock,
   Smartphone,
   ExternalLink,
-  CreditCard,
 } from "lucide-react";
 import paymentHeroImg from "@/assets/payment-hero.jpg";
 
@@ -45,6 +43,28 @@ function PaymentPage() {
   const { payment } = settings;
 
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [customerName, setCustomerName] = useState("");
+  const [transactionRef, setTransactionRef] = useState("");
+  const [paymentAmount, setPaymentAmount] = useState("");
+  const [paymentPurpose, setPaymentPurpose] = useState(
+    "Advance Purchase Plan Monthly Instalment (12 Months)",
+  );
+
+  const whatsappNum = payment.whatsappNumber || "918884448400";
+
+  const handleWhatsAppVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = encodeURIComponent(
+      `✦ *LALITHA JEWELLERY MART — PAYMENT / ADVANCE PURCHASE PLAN VERIFICATION*\n\n` +
+        `• *Member / Customer Name:* ${customerName || "Valued Customer"}\n` +
+        `• *Plan / Purpose:* ${paymentPurpose}\n` +
+        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
+        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
+        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
+        `Kindly verify my payment and issue the official stamped receipt. Thank you.`,
+    );
+    window.open(`https://wa.me/${whatsappNum}?text=${text}`, "_blank");
+  };
 
   const copyToClipboard = (text: string, fieldId: string) => {
     navigator.clipboard.writeText(text);
@@ -66,7 +86,6 @@ function PaymentPage() {
       <Navbar />
 
       <PageHeader
-        badge="Official Verified Remittance · 100% Secure"
         title="SECURE PAYMENT"
         highlightedTitle="PORTAL"
         subtitle="Instant UPI QR Code, Net Banking & RTGS/NEFT Transfers for Bullion, Bridal Jewellery, and Advance Purchase Plan Installments"
@@ -75,39 +94,6 @@ function PaymentPage() {
       />
 
       <main className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-20">
-        {/* Security Assurance Banner */}
-        <div className="mb-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-gold/40 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-6 text-ivory shadow-xl sm:flex-row">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold ring-1 ring-gold/40">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-lg font-medium text-ivory">
-                  Official Atelier Account Verification
-                </span>
-                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-sans text-[10px] font-semibold text-emerald-300">
-                  ● 100% Encrypted
-                </span>
-              </div>
-              <p className="mt-1 font-sans text-xs font-light text-ivory/75">
-                All transfers directly credited to Lalitha Jewellery Mart. Verified for Bullion,
-                Bespoke Bridal orders, and Advance Purchase Plan schemes.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-3">
-            <Link
-              to="/scheme"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-4 py-2 font-sans text-[11px] font-semibold tracking-wider text-gold uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
-            >
-              <span>Explore Schemes</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
-
         {/* Recommended Online Gateway: Qfix Portal */}
         <div className="mb-12 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-br from-maroon-deep via-maroon to-maroon-deep p-8 text-ivory shadow-2xl sm:p-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
@@ -121,20 +107,38 @@ function PaymentPage() {
                 </span>
               </div>
               <h2 className="mt-3 font-serif text-3xl font-light text-ivory sm:text-4xl">
-                Pay Online via Official <span className="italic text-gold-brush">Qfix Portal</span>
+                Pay Online via <span className="italic text-gold-brush">Qfix Portal</span>
               </h2>
-              <p className="mt-3 font-sans text-sm font-light leading-relaxed text-ivory/80">
-                Instantly settle payments for gold jewellery, bespoke creations, and Advance Purchase Plan
-                monthly instalments using Credit Cards, Debit Cards, Net Banking, or UPI with
-                automated receipt generation.
+              <p className="mt-3 font-sans text-sm font-light leading-relaxed text-ivory/90">
+                Use this Payments to pay to Lalitha Jewellery Mart.
               </p>
+              <p className="mt-2 font-sans text-xs font-light leading-relaxed text-ivory/80">
+                After payments pls send a Screenshot to{" "}
+                <a
+                  href="https://wa.me/918884144441"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-gold underline decoration-gold/50 hover:text-white"
+                >
+                  8884144441
+                </a>{" "}
+                on WhatsApp for confirmation.
+              </p>
+              <div className="mt-3 space-y-1">
+                <p className="font-sans text-xs font-semibold text-amber-300">
+                  Note: Pay only through NetBanking
+                </p>
+                <p className="font-sans text-xs font-bold tracking-wider text-amber-300">
+                  This link is NOT VALID FOR SCHEME PAYMENTS
+                </p>
+              </div>
               <div className="mt-5 flex flex-wrap items-center gap-4 font-sans text-xs text-gold">
                 <span className="flex items-center gap-1.5">
                   <Lock className="h-3.5 w-3.5" /> 256-Bit SSL Encrypted
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5">
-                  <CreditCard className="h-3.5 w-3.5" /> All Cards & Net Banking Supported
+                  <Building2 className="h-3.5 w-3.5" /> Net Banking
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5">
@@ -163,11 +167,11 @@ function PaymentPage() {
           <div className="lg:col-span-5">
             <div className="sticky top-28 rounded-3xl border border-gold/30 bg-white p-8 shadow-xl">
               <div className="text-center">
-                <span className="font-sans text-[10px] font-semibold tracking-[0.4em] text-gold-deep uppercase">
-                  ✦ Instant Mobile Remittance
+                <span className="font-sans text-xs font-semibold tracking-wide text-gold-deep">
+                  For Scheme Payments, Order Advances or for Purchases
                 </span>
                 <h2 className="mt-2 font-serif text-2xl font-light text-maroon sm:text-3xl">
-                  Scan & Pay via UPI
+                  Scan &amp; Pay via UPI
                 </h2>
                 <p className="mt-2 font-sans text-xs font-light text-maroon-ink/75">
                   Scan with Google Pay, PhonePe, Paytm, BHIM, or any banking app.
@@ -225,16 +229,28 @@ function PaymentPage() {
                 </a>
               </div>
 
-              {/* Qfix Portal Direct Link Button */}
-              <div className="mt-3 text-center">
+              {/* WhatsApp Notification Note & Direct Link */}
+              <div className="mt-4 rounded-2xl border border-emerald-600/30 bg-emerald-50/60 p-4 text-center">
+                <p className="font-sans text-xs leading-relaxed text-maroon-ink/90">
+                  Please share details of transfer on WhatsApp{" "}
+                  <a
+                    href="https://wa.me/918884144441"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-emerald-700 underline decoration-emerald-500/50 hover:text-emerald-800"
+                  >
+                    8884144441
+                  </a>
+                  . Also share the payment UPI receipt in the chat.
+                </p>
                 <a
-                  href={payment.onlinePortalUrl || "https://form.qfixonline.com/laithamart"}
+                  href="https://wa.me/918884144441?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20have%20completed%20a%20UPI%20transfer.%20Sharing%20my%20payment%20details%20and%20receipt%20here."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/40 bg-sandstone/60 py-3 font-sans text-xs font-semibold tracking-wider text-maroon uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-2.5 font-sans text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-gold-deep" />
-                  <span>Open Qfix Online Portal</span>
+                  <WhatsAppIcon className="h-4 w-4 text-white" />
+                  <span>Share Receipt on WhatsApp (8884144441)</span>
                 </a>
               </div>
 
@@ -378,6 +394,118 @@ function PaymentPage() {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            INSTANT RECEIPT & VERIFICATION VIA WHATSAPP
+            ========================================================================= */}
+        <div className="mt-14 md:mt-20">
+          <div className="mx-auto max-w-3xl rounded-3xl border border-gold/40 bg-white p-6 shadow-md transition-all hover:border-gold sm:p-8">
+            <div className="flex items-center gap-3.5 border-b border-gold/20 pb-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#25D366] ring-1 ring-emerald-200">
+                <WhatsAppIcon className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-light text-maroon sm:text-3xl">
+                  Instant Receipt & Verification via WhatsApp ({payment.whatsappNumber || "8884448400"})
+                </h3>
+                <p className="mt-1 font-sans text-xs font-light text-maroon-ink/70 sm:text-sm">
+                  After completing your payment, submit your transaction details below to receive an official stamped passbook receipt.
+                </p>
+              </div>
+            </div>
+
+            <form onSubmit={handleWhatsAppVerify} className="mt-6 space-y-4 sm:mt-8">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Your Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Rajesh Kumar"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Amount Paid (₹)
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    placeholder="e.g. 5000"
+                    value={paymentAmount}
+                    onChange={(e) => setPaymentAmount(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Payment Purpose
+                  </label>
+                  <select
+                    value={paymentPurpose}
+                    onChange={(e) => setPaymentPurpose(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:bg-white focus:outline-none"
+                  >
+                    <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
+                      Advance Purchase Plan Monthly Instalment (12 Months)
+                    </option>
+                    <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
+                      Advance Purchase Plan Monthly Instalment (18 Months)
+                    </option>
+                    <option value="Advance Purchase Plan New Enrolment">
+                      Advance Purchase Plan New Enrolment
+                    </option>
+                    <option value="Average Rate Option Monthly Payment">
+                      Average Rate Option Monthly Payment
+                    </option>
+                    <option value="Gold Bullion / Coins Purchase">
+                      Gold Bullion / Coins Purchase
+                    </option>
+                    <option value="Silver Articles / Utensils Purchase">
+                      Silver Articles / Utensils Purchase
+                    </option>
+                    <option value="Bridal / Custom Jewellery Advance">
+                      Bridal / Custom Jewellery Advance
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
+                    Transaction Reference / UTR Number
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="12-digit UTR or UPI Ref ID"
+                    value={transactionRef}
+                    onChange={(e) => setTransactionRef(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3.5 font-sans text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all hover:bg-[#1EBE5D] hover:shadow-lg"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-white" />
+                  <span>Send Confirmation to WhatsApp ({payment.whatsappNumber || "8884448400"})</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </main>

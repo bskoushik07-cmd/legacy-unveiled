@@ -3,8 +3,6 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { useStoreSettings } from "@/context/StoreSettingsContext";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageHeader } from "@/components/PageHeader";
@@ -105,7 +103,7 @@ const TERMS_AND_CONDITIONS = [
   },
   {
     title: "Redemption Value",
-    desc: "Jewellery provided at prevailing market rate (or Average Gold Price if opted). Taxes, wastage, making and stone charges applicable.",
+    desc: "Jewellery/Articles will be provided according to the accumulated metal weight (or Accumulated amount if rate option is not selected). Completion discount will be given further on. Taxes, wastage, making & stone charges applicable.",
   },
   {
     title: "Plan Discontinuation",
@@ -126,29 +124,7 @@ const TERMS_AND_CONDITIONS = [
 ];
 
 function SchemePage() {
-  const { settings } = useStoreSettings();
-  const whatsappNum = settings.payment?.whatsappNumber || "918884448400";
   const [tableFilter, setTableFilter] = useState<"all" | "12" | "18">("all");
-  const [customerName, setCustomerName] = useState("");
-  const [transactionRef, setTransactionRef] = useState("");
-  const [paymentAmount, setPaymentAmount] = useState("");
-  const [paymentPurpose, setPaymentPurpose] = useState(
-    "Advance Purchase Plan Monthly Instalment (12 Months)",
-  );
-
-  const handleWhatsAppVerify = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = encodeURIComponent(
-      `✦ *LALITHA JEWELLERY MART — ADVANCE PURCHASE PLAN VERIFICATION*\n\n` +
-        `• *Member Name:* ${customerName || "Valued Member"}\n` +
-        `• *Plan / Purpose:* ${paymentPurpose}\n` +
-        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
-        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
-        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
-        `Kindly verify my monthly instalment payment and issue the official stamped receipt. Thank you.`,
-    );
-    window.open(`https://wa.me/${whatsappNum}?text=${text}`, "_blank");
-  };
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-maroon-ink grain">
@@ -160,7 +136,6 @@ function SchemePage() {
           HERO SECTION (High-contrast Photography & Direct Action Buttons)
           ========================================================================= */}
       <PageHeader
-        badge="Lalitha Jewellery Mart · Mysore (Since 1956)"
         title="ADVANCE PURCHASE"
         highlightedTitle="PLAN"
         subtitle="A Smart & Flexible Way to Buy Gold, Diamond and Silver Jewellery with Attractive Completion Discounts & Average Rate Protection"
@@ -173,14 +148,19 @@ function SchemePage() {
             PLAN BENEFIT CHART (Official Table from Brochure)
             ========================================================================= */}
         <div>
-          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-            <div>
-              <span className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-                Official Plan Table
-              </span>
-              <h2 className="mt-1 font-serif text-3xl font-light text-maroon sm:text-4xl">
+          <div className="flex flex-col items-start justify-between gap-4 text-left sm:flex-row sm:items-center">
+            <div className="max-w-2xl">
+              <h2 className="font-serif text-3xl font-light text-maroon sm:text-4xl">
                 Plan Benefit Chart
               </h2>
+              <div className="mt-2 space-y-1">
+                <p className="font-sans text-xs italic text-maroon-ink/70">
+                  (Average rate benefit is not shown in the chart as it varies according to the stock market)
+                </p>
+                <p className="font-sans text-xs text-maroon-ink/85">
+                  If average rate is selected the instalment amount will be accumulated in terms of Gold/Silver grams.
+                </p>
+              </div>
             </div>
 
             {/* Filter Tabs & PDF Button */}
@@ -232,221 +212,212 @@ function SchemePage() {
           {/* Benefit Table */}
           <div className="mt-6 overflow-hidden rounded-2xl border border-gold/30 bg-white shadow-md">
             <div className="overflow-x-auto">
-              <table className="w-full text-left font-sans text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-gold/30 bg-maroon text-ivory">
-                    <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Instalment Amount
-                    </th>
-                    <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Tenure
-                    </th>
-                    <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Total Paid
-                    </th>
-                    <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Discount
-                    </th>
-                    <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Redemption Value
-                    </th>
-                    <th className="px-4 py-3 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gold/15">
-                  {PLAN_BENEFIT_CHART.map((row) => {
-                    const show12 = tableFilter === "all" || tableFilter === "12";
-                    const show18 = tableFilter === "all" || tableFilter === "18";
+              {tableFilter === "all" ? (
+                <table className="w-full min-w-[760px] text-left font-sans text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-gold/30 bg-maroon text-ivory">
+                      <th
+                        rowSpan={2}
+                        className="border-r border-gold/20 px-4 py-3.5 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6 align-middle"
+                      >
+                        Instalment Amount
+                      </th>
+                      <th
+                        colSpan={3}
+                        className="border-r border-gold/25 bg-black/20 px-4 py-2.5 text-center font-serif text-xs font-semibold uppercase tracking-wider"
+                      >
+                        <div className="inline-flex items-center gap-2">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
+                          <span>12 Months Plan</span>
+                          <span className="rounded-full bg-gold/20 px-2 py-0.5 font-sans text-[10px] font-medium normal-case tracking-normal text-gold-light">
+                            1 Mo Bonus
+                          </span>
+                        </div>
+                      </th>
+                      <th
+                        colSpan={3}
+                        className="border-r border-gold/25 bg-emerald-950/40 px-4 py-2.5 text-center font-serif text-xs font-semibold uppercase tracking-wider"
+                      >
+                        <div className="inline-flex items-center gap-2">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          <span>18 Months Plan</span>
+                          <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 font-sans text-[10px] font-medium normal-case tracking-normal text-emerald-300">
+                            2 Mos Bonus
+                          </span>
+                        </div>
+                      </th>
+                      <th
+                        rowSpan={2}
+                        className="px-4 py-3.5 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6 align-middle"
+                      >
+                        Action
+                      </th>
+                    </tr>
+                    <tr className="border-b border-gold/30 bg-maroon text-[11px] text-ivory/90">
+                      {/* 12 Months Subheaders */}
+                      <th className="border-r border-gold/15 bg-black/10 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Total Paid
+                      </th>
+                      <th className="border-r border-gold/15 bg-black/10 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Discount
+                      </th>
+                      <th className="border-r border-gold/25 bg-black/10 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Redemption
+                      </th>
 
-                    return (
-                      <>
-                        {show12 && (
-                          <tr
-                            key={`${row.monthly}-12`}
-                            className="transition-colors hover:bg-sandstone/30"
+                      {/* 18 Months Subheaders */}
+                      <th className="border-r border-gold/15 bg-emerald-950/25 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Total Paid
+                      </th>
+                      <th className="border-r border-gold/15 bg-emerald-950/25 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Discount
+                      </th>
+                      <th className="border-r border-gold/25 bg-emerald-950/25 px-3.5 py-2 text-center font-serif uppercase tracking-wider">
+                        Redemption
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gold/15">
+                    {PLAN_BENEFIT_CHART.map((row) => (
+                      <tr
+                        key={row.monthly}
+                        className="transition-colors hover:bg-sandstone/30"
+                      >
+                        <td className="whitespace-nowrap border-r border-gold/15 px-4 py-3.5 font-serif text-sm font-bold text-maroon sm:px-6">
+                          {fmtCurrency(row.monthly)}
+                          <span className="ml-1 font-sans text-[11px] font-normal text-maroon-ink/60">
+                            /mo
+                          </span>
+                        </td>
+
+                        {/* 12 Months */}
+                        <td className="whitespace-nowrap border-r border-gold/10 px-3.5 py-3.5 text-center font-medium text-maroon-ink">
+                          {fmtCurrency(row.months12.totalPaid)}
+                        </td>
+                        <td className="whitespace-nowrap border-r border-gold/10 px-3.5 py-3.5 text-center font-bold text-emerald-700">
+                          +{fmtCurrency(row.months12.discount)}
+                        </td>
+                        <td className="whitespace-nowrap border-r border-gold/20 bg-sandstone/15 px-3.5 py-3.5 text-center font-serif text-sm font-bold text-maroon">
+                          {fmtCurrency(row.months12.redemption)}
+                        </td>
+
+                        {/* 18 Months */}
+                        <td className="whitespace-nowrap border-r border-gold/10 bg-emerald-50/25 px-3.5 py-3.5 text-center font-medium text-maroon-ink">
+                          {fmtCurrency(row.months18.totalPaid)}
+                        </td>
+                        <td className="whitespace-nowrap border-r border-gold/10 bg-emerald-50/25 px-3.5 py-3.5 text-center font-bold text-emerald-700">
+                          +{fmtCurrency(row.months18.discount)}
+                        </td>
+                        <td className="whitespace-nowrap border-r border-gold/20 bg-emerald-50/40 px-3.5 py-3.5 text-center font-serif text-sm font-bold text-maroon">
+                          {fmtCurrency(row.months18.redemption)}
+                        </td>
+
+                        {/* Action */}
+                        <td className="whitespace-nowrap px-4 py-3.5 text-right sm:px-6">
+                          <a
+                            href={GOOGLE_FORM_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full border border-gold bg-gold px-3.5 py-1.5 font-sans text-[11px] font-semibold text-maroon-ink shadow-sm transition-colors hover:bg-maroon hover:text-ivory"
                           >
-                            <td className="px-4 py-3 font-serif text-sm font-bold text-maroon sm:px-6">
-                              {fmtCurrency(row.monthly)}
-                            </td>
-                            <td className="px-4 py-3 text-maroon-ink/80 sm:px-6">
-                              <span className="inline-flex rounded-full bg-sandstone px-2.5 py-0.5 font-semibold text-maroon text-[11px]">
+                            <span>Apply</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <table className="w-full text-left font-sans text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-gold/30 bg-maroon text-ivory">
+                      <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Instalment Amount
+                      </th>
+                      <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Tenure
+                      </th>
+                      <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Total Paid
+                      </th>
+                      <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Discount
+                      </th>
+                      <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Redemption Value
+                      </th>
+                      <th className="px-4 py-3 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gold/15">
+                    {PLAN_BENEFIT_CHART.map((row) => {
+                      const is12 = tableFilter === "12";
+                      const plan = is12 ? row.months12 : row.months18;
+
+                      return (
+                        <tr
+                          key={`${row.monthly}-${tableFilter}`}
+                          className="transition-colors hover:bg-sandstone/30"
+                        >
+                          <td className="px-4 py-3 font-serif text-sm font-bold text-maroon sm:px-6">
+                            {fmtCurrency(row.monthly)}
+                          </td>
+                          <td className="px-4 py-3 text-maroon-ink/80 sm:px-6">
+                            {is12 ? (
+                              <span className="inline-flex rounded-full bg-sandstone px-2.5 py-0.5 text-[11px] font-semibold text-maroon">
                                 12 Months
                               </span>
-                            </td>
-                            <td className="px-4 py-3 font-medium text-maroon-ink sm:px-6">
-                              {fmtCurrency(row.months12.totalPaid)}
-                            </td>
-                            <td className="px-4 py-3 font-bold text-emerald-700 sm:px-6">
-                              +{fmtCurrency(row.months12.discount)}
-                            </td>
-                            <td className="px-4 py-3 font-serif text-base font-bold text-maroon sm:px-6">
-                              {fmtCurrency(row.months12.redemption)}
-                            </td>
-                            <td className="px-4 py-3 text-right sm:px-6">
-                              <a
-                                href={GOOGLE_FORM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-sandstone px-3 py-1 font-sans text-[11px] font-semibold text-maroon transition-colors hover:bg-gold hover:text-maroon-ink"
-                              >
-                                <span>Apply</span>
-                                <ExternalLink className="h-3 w-3" />
-                              </a>
-                            </td>
-                          </tr>
-                        )}
-                        {show18 && (
-                          <tr
-                            key={`${row.monthly}-18`}
-                            className="bg-sandstone/15 transition-colors hover:bg-sandstone/40"
-                          >
-                            <td className="px-4 py-3 font-serif text-sm font-bold text-maroon sm:px-6">
-                              {fmtCurrency(row.monthly)}
-                            </td>
-                            <td className="px-4 py-3 text-maroon-ink/80 sm:px-6">
-                              <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-800 text-[11px]">
+                            ) : (
+                              <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                                 18 Months
                               </span>
-                            </td>
-                            <td className="px-4 py-3 font-medium text-maroon-ink sm:px-6">
-                              {fmtCurrency(row.months18.totalPaid)}
-                            </td>
-                            <td className="px-4 py-3 font-bold text-emerald-700 sm:px-6">
-                              +{fmtCurrency(row.months18.discount)}
-                            </td>
-                            <td className="px-4 py-3 font-serif text-base font-bold text-maroon sm:px-6">
-                              {fmtCurrency(row.months18.redemption)}
-                            </td>
-                            <td className="px-4 py-3 text-right sm:px-6">
-                              <a
-                                href={GOOGLE_FORM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-full border border-gold bg-gold px-3 py-1 font-sans text-[11px] font-semibold text-maroon-ink transition-colors hover:bg-maroon hover:text-ivory"
-                              >
-                                <span>Apply</span>
-                                <ExternalLink className="h-3 w-3" />
-                              </a>
-                            </td>
-                          </tr>
-                        )}
-                      </>
-                    );
-                  })}
-                </tbody>
-              </table>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 font-medium text-maroon-ink sm:px-6">
+                            {fmtCurrency(plan.totalPaid)}
+                          </td>
+                          <td className="px-4 py-3 font-bold text-emerald-700 sm:px-6">
+                            +{fmtCurrency(plan.discount)}
+                          </td>
+                          <td className="px-4 py-3 font-serif text-base font-bold text-maroon sm:px-6">
+                            {fmtCurrency(plan.redemption)}
+                          </td>
+                          <td className="px-4 py-3 text-right sm:px-6">
+                            <a
+                              href={GOOGLE_FORM_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-colors ${
+                                is12
+                                  ? "border-gold/50 bg-sandstone text-maroon hover:bg-gold hover:text-maroon-ink"
+                                  : "border-gold bg-gold text-maroon-ink hover:bg-maroon hover:text-ivory"
+                              }`}
+                            >
+                              <span>Apply</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
             </div>
-            <div className="border-t border-gold/20 bg-sandstone/20 px-6 py-2.5 text-center sm:text-left">
+            <div className="flex flex-col items-center justify-between gap-2 border-t border-gold/20 bg-sandstone/20 px-6 py-2.5 sm:flex-row text-center sm:text-left">
               <p className="font-sans text-[11px] text-maroon-ink/70">
                 ✦ Higher monthly amounts also available in multiples of ₹1,000 (12M = 1 month
                 discount; 18M = 2 months discount).
               </p>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            INSTANT RECEIPT & VERIFICATION VIA WHATSAPP (8884448400)
-            ========================================================================= */}
-        <div className="mt-14 md:mt-20">
-          <div className="mx-auto max-w-3xl rounded-3xl border border-gold/40 bg-white p-6 shadow-md transition-all hover:border-gold sm:p-8">
-            <div className="flex items-center gap-3.5 border-b border-gold/20 pb-5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#25D366] ring-1 ring-emerald-200">
-                <WhatsAppIcon className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="font-serif text-2xl font-light text-maroon sm:text-3xl">
-                  Instant Receipt & Verification via WhatsApp (8884448400)
-                </h3>
-                <p className="mt-1 font-sans text-xs font-light text-maroon-ink/70 sm:text-sm">
-                  After completing your monthly payment, submit your transaction details below to receive an official stamped passbook receipt.
+              {tableFilter === "all" && (
+                <p className="font-sans text-[11px] text-maroon-ink/50 sm:hidden">
+                  ← Swipe to compare 12M &amp; 18M plans →
                 </p>
-              </div>
+              )}
             </div>
-
-            <form onSubmit={handleWhatsAppVerify} className="mt-6 space-y-4 sm:mt-8">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
-                    Your Full Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Rajesh Kumar"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
-                    Amount Paid (₹)
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    placeholder="e.g. 5000"
-                    value={paymentAmount}
-                    onChange={(e) => setPaymentAmount(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
-                    Payment Purpose
-                  </label>
-                  <select
-                    value={paymentPurpose}
-                    onChange={(e) => setPaymentPurpose(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:bg-white focus:outline-none"
-                  >
-                    <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
-                      Advance Purchase Plan Monthly Instalment (12 Months)
-                    </option>
-                    <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
-                      Advance Purchase Plan Monthly Instalment (18 Months)
-                    </option>
-                    <option value="Advance Purchase Plan New Enrolment">
-                      Advance Purchase Plan New Enrolment
-                    </option>
-                    <option value="Average Rate Option Monthly Payment">
-                      Average Rate Option Monthly Payment
-                    </option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
-                    Transaction Reference / UTR Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="12-digit UTR or UPI Ref ID"
-                    value={transactionRef}
-                    onChange={(e) => setTransactionRef(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink placeholder:text-maroon-ink/40 focus:border-gold focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3.5 font-sans text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all hover:bg-[#1EBE5D] hover:shadow-lg"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-white" />
-                  <span>Send Confirmation to WhatsApp (8884448400)</span>
-                </button>
-              </div>
-            </form>
           </div>
         </div>
 
@@ -455,10 +426,7 @@ function SchemePage() {
             ========================================================================= */}
         <div className="mt-14 md:mt-20">
           <div className="text-center">
-            <span className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
-              Official Transparency
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-4xl">
+            <h2 className="font-serif text-3xl font-light text-maroon sm:text-4xl">
               Terms & Conditions
             </h2>
           </div>
