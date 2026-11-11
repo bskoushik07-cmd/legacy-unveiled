@@ -4,7 +4,7 @@ import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 export function WhatsAppButton() {
   const { settings } = useStoreSettings();
-  const rawNumber = settings.payment?.whatsappNumber || "918884448400";
+  const rawNumber = "918884448400";
   const sanitizedNumber = rawNumber.replace(/\D/g, "");
 
   const whatsappUrl = `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(

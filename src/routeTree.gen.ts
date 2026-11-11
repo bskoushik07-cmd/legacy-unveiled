@@ -18,7 +18,9 @@ import { Route as DiamondsRouteImport } from './routes/diamonds'
 import { Route as HeritageRouteImport } from './routes/heritage'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as SchemeRouteImport } from './routes/scheme'
+import { Route as SchemeFlyerRouteImport } from './routes/scheme-flyer'
 import { Route as SilverRouteImport } from './routes/silver'
+import { Route as TempleCorporateRouteImport } from './routes/temple-corporate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,9 +67,19 @@ const SchemeRoute = SchemeRouteImport.update({
   path: '/scheme',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchemeFlyerRoute = SchemeFlyerRouteImport.update({
+  id: '/scheme-flyer',
+  path: '/scheme-flyer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SilverRoute = SilverRouteImport.update({
   id: '/silver',
   path: '/silver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TempleCorporateRoute = TempleCorporateRouteImport.update({
+  id: '/temple-corporate',
+  path: '/temple-corporate',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -81,7 +93,9 @@ export interface FileRoutesByFullPath {
   '/heritage': typeof HeritageRoute
   '/payment': typeof PaymentRoute
   '/scheme': typeof SchemeRoute
+  '/scheme-flyer': typeof SchemeFlyerRoute
   '/silver': typeof SilverRoute
+  '/temple-corporate': typeof TempleCorporateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -93,7 +107,9 @@ export interface FileRoutesByTo {
   '/heritage': typeof HeritageRoute
   '/payment': typeof PaymentRoute
   '/scheme': typeof SchemeRoute
+  '/scheme-flyer': typeof SchemeFlyerRoute
   '/silver': typeof SilverRoute
+  '/temple-corporate': typeof TempleCorporateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,7 +122,9 @@ export interface FileRoutesById {
   '/heritage': typeof HeritageRoute
   '/payment': typeof PaymentRoute
   '/scheme': typeof SchemeRoute
+  '/scheme-flyer': typeof SchemeFlyerRoute
   '/silver': typeof SilverRoute
+  '/temple-corporate': typeof TempleCorporateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,7 +138,9 @@ export interface FileRouteTypes {
     | '/heritage'
     | '/payment'
     | '/scheme'
+    | '/scheme-flyer'
     | '/silver'
+    | '/temple-corporate'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -132,7 +152,9 @@ export interface FileRouteTypes {
     | '/heritage'
     | '/payment'
     | '/scheme'
+    | '/scheme-flyer'
     | '/silver'
+    | '/temple-corporate'
   id:
     | '__root__'
     | '/'
@@ -144,7 +166,9 @@ export interface FileRouteTypes {
     | '/heritage'
     | '/payment'
     | '/scheme'
+    | '/scheme-flyer'
     | '/silver'
+    | '/temple-corporate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -157,7 +181,9 @@ export interface RootRouteChildren {
   HeritageRoute: typeof HeritageRoute
   PaymentRoute: typeof PaymentRoute
   SchemeRoute: typeof SchemeRoute
+  SchemeFlyerRoute: typeof SchemeFlyerRoute
   SilverRoute: typeof SilverRoute
+  TempleCorporateRoute: typeof TempleCorporateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,11 +251,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SchemeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scheme-flyer': {
+      id: '/scheme-flyer'
+      path: '/scheme-flyer'
+      fullPath: '/scheme-flyer'
+      preLoaderRoute: typeof SchemeFlyerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/silver': {
       id: '/silver'
       path: '/silver'
       fullPath: '/silver'
       preLoaderRoute: typeof SilverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/temple-corporate': {
+      id: '/temple-corporate'
+      path: '/temple-corporate'
+      fullPath: '/temple-corporate'
+      preLoaderRoute: typeof TempleCorporateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -245,7 +285,9 @@ const rootRouteChildren: RootRouteChildren = {
   HeritageRoute: HeritageRoute,
   PaymentRoute: PaymentRoute,
   SchemeRoute: SchemeRoute,
+  SchemeFlyerRoute: SchemeFlyerRoute,
   SilverRoute: SilverRoute,
+  TempleCorporateRoute: TempleCorporateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

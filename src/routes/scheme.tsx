@@ -198,14 +198,13 @@ function SchemePage() {
                 </button>
               </div>
 
-              <a
-                href={SCHEME_PDF_URL}
-                download="Lalitha_Jewellery_Advance_Purchase_Plan.pdf"
+              <Link
+                to="/scheme-flyer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-sandstone px-4 py-1.5 font-sans text-xs font-semibold text-maroon transition-colors hover:bg-gold hover:text-maroon-ink"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>PDF</span>
-              </a>
+                <span>Gold Scheme</span>
+              </Link>
             </div>
           </div>
 
@@ -224,12 +223,12 @@ function SchemePage() {
                       </th>
                       <th
                         colSpan={3}
-                        className="border-r border-gold/25 bg-black/20 px-4 py-2.5 text-center font-serif text-xs font-semibold uppercase tracking-wider"
+                        className="border-r border-gold/25 bg-emerald-950/40 px-4 py-2.5 text-center font-serif text-xs font-semibold uppercase tracking-wider"
                       >
                         <div className="inline-flex items-center gap-2">
-                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
                           <span>12 Months Plan</span>
-                          <span className="rounded-full bg-gold/20 px-2 py-0.5 font-sans text-[10px] font-medium normal-case tracking-normal text-gold-light">
+                          <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 font-sans text-[10px] font-medium normal-case tracking-normal text-emerald-300">
                             1 Mo Bonus
                           </span>
                         </div>
@@ -250,7 +249,7 @@ function SchemePage() {
                         rowSpan={2}
                         className="px-4 py-3.5 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6 align-middle"
                       >
-                        Action
+                        Start Your Savings Today
                       </th>
                     </tr>
                     <tr className="border-b border-gold/30 bg-maroon text-[11px] text-ivory/90">
@@ -348,7 +347,7 @@ function SchemePage() {
                         Redemption Value
                       </th>
                       <th className="px-4 py-3 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
-                        Action
+                        Start Your Savings Today
                       </th>
                     </tr>
                   </thead>
@@ -366,15 +365,9 @@ function SchemePage() {
                             {fmtCurrency(row.monthly)}
                           </td>
                           <td className="px-4 py-3 text-maroon-ink/80 sm:px-6">
-                            {is12 ? (
-                              <span className="inline-flex rounded-full bg-sandstone px-2.5 py-0.5 text-[11px] font-semibold text-maroon">
-                                12 Months
-                              </span>
-                            ) : (
-                              <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                                18 Months
-                              </span>
-                            )}
+                            <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                              {is12 ? "12 Months" : "18 Months"}
+                            </span>
                           </td>
                           <td className="px-4 py-3 font-medium text-maroon-ink sm:px-6">
                             {fmtCurrency(plan.totalPaid)}
@@ -475,14 +468,13 @@ function SchemePage() {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
 
-            <a
-              href={SCHEME_PDF_URL}
-              download="Lalitha_Jewellery_Advance_Purchase_Plan.pdf"
+            <Link
+              to="/scheme-flyer"
               className="inline-flex items-center gap-2 rounded-full border border-ivory/30 bg-white/10 px-6 py-3 font-sans text-xs font-semibold tracking-wider text-ivory uppercase backdrop-blur-md transition-colors hover:bg-white/20"
             >
-              <Download className="h-4 w-4 text-gold" />
-              <span>Download Scheme PDF</span>
-            </a>
+              <FileText className="h-4 w-4 text-gold" />
+              <span>View Gold Scheme Flyer</span>
+            </Link>
           </div>
         </div>
       </main>

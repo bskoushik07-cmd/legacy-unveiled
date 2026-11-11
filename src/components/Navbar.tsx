@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { SearchModal } from "./SearchModal";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 const LINKS = [
@@ -12,12 +13,14 @@ const LINKS = [
   { label: "Collections", to: "/collections" },
   { label: "Gold Schemes", to: "/scheme" },
   { label: "Payment", to: "/payment" },
+  { label: "Temple / Corporate", to: "/temple-corporate" },
 ];
 
 export function Navbar() {
   const barRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   const { settings } = useStoreSettings();
@@ -40,6 +43,18 @@ export function Navbar() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K shortcut to open search
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
   // Close mobile drawer on route change
@@ -70,8 +85,8 @@ export function Navbar() {
                 <span className="font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl text-ivory">
                   Lalitha
                 </span>
-                <span className="font-sans text-[8px] tracking-[0.45em] uppercase transition-colors duration-500 md:text-[9px] text-gold">
-                  Jewellery Mart · Since 1956
+                <span className="font-display text-[9.5px] tracking-[0.28em] uppercase transition-colors duration-500 md:text-[11px] text-ivory">
+                  Jewellery Mart
                 </span>
               </div>
             </Link>
@@ -158,13 +173,14 @@ export function Navbar() {
             {/* Search Icon, Discreet Admin Lock & Mobile Hamburger */}
             <div className="flex items-center gap-3 md:gap-4">
               <Magnetic strength={0.25}>
-                <Link
-                  to="/collections"
-                  aria-label="Search Collections"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold"
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="Search Collections & Schemes (Ctrl+K)"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold focus:outline-none cursor-pointer"
                 >
                   <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
-                </Link>
+                </button>
               </Magnetic>
 
               <Magnetic strength={0.25}>
@@ -226,6 +242,17 @@ export function Navbar() {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen(true);
+            }}
+            className="flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+          >
+            <Search className="h-4 w-4 text-gold" />
+            <span>Search Jewellery &amp; Schemes</span>
+          </button>
           <a
             href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20would%20like%20to%20inquire%20about%20fine%20jewellery."
             target="_blank"
@@ -238,10 +265,12 @@ export function Navbar() {
           </a>
           <span className="gold-hairline mt-2 h-px w-24" />
           <span className="font-sans text-[10px] tracking-[0.5em] text-ivory/60 uppercase">
-            Since 1956 · House of Lalitha Jewellery Mart
+            House of Lalitha Jewellery Mart
           </span>
         </nav>
       </div>
+
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

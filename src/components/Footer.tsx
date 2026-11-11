@@ -21,8 +21,8 @@ export function Footer() {
                 <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">
                   Lalitha
                 </p>
-                <p className="mt-0.5 font-sans text-[10px] tracking-[0.45em] text-gold-deep uppercase">
-                  Jewellery Mart · Since 1956
+                <p className="mt-0.5 font-display text-xs tracking-[0.28em] text-maroon uppercase">
+                  Jewellery Mart
                 </p>
               </div>
             </Link>
@@ -43,6 +43,7 @@ export function Footer() {
                 { label: "Collections", to: "/collections" },
                 { label: "Gold Schemes", to: "/scheme" },
                 { label: "Payment Portal", to: "/payment" },
+                { label: "Temple / Corporate", to: "/temple-corporate" },
               ].map((l) => (
                 <Link
                   key={l.label}

@@ -121,7 +121,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
         </svg>
         <div className="intro-logo-dark relative z-10 flex flex-col items-center opacity-0">
           <Logo tone="dark" className="h-44 w-44 md:h-56 md:w-56" showLegacy={false} />
-          <p className="intro-legacy-dark mt-6 flex font-sans text-xs font-light tracking-[0.6em] text-maroon-ink">
+          <p className="intro-legacy-dark mt-6 flex font-serif text-base font-bold tracking-[0.4em] text-maroon uppercase sm:text-lg md:text-xl">
             {letters}
           </p>
         </div>
@@ -147,7 +147,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
         </svg>
         <div className="intro-logo-light relative z-10 flex flex-col items-center opacity-0">
           <Logo tone="light" className="h-44 w-44 md:h-56 md:w-56" showLegacy={false} />
-          <p className="mt-6 flex font-sans text-xs font-light tracking-[0.6em] text-ivory/90">
+          <p className="mt-6 flex font-serif text-base font-bold tracking-[0.4em] text-gold uppercase sm:text-lg md:text-xl">
             {"SINCE 1956".split("").map((c, i) => (
               <span key={i} className="inline-block">
                 {c === " " ? "\u00A0" : c}

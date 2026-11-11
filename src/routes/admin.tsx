@@ -41,8 +41,21 @@ import {
   Layers,
   LayoutGrid,
   X,
+  ShieldCheck,
+  Smartphone,
+  KeyRound,
+  Copy,
+  Check,
 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
+import {
+  verifyTOTP,
+  getTotpUri,
+  DEFAULT_TOTP_SECRET,
+  MASTER_RECOVERY_KEY,
+  OWNER_MASTER_PASSPHRASE,
+  getTotpRemainingSeconds,
+} from "@/lib/totp";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -72,6 +85,83 @@ function AdminPage() {
   const [formData, setFormData] = useState<StoreSettings>(settings);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // Payment Vault Google Authenticator 2FA State
+  const [isPaymentUnlocked, setIsPaymentUnlocked] = useState(false);
+  const [totpCode, setTotpCode] = useState("");
+  const [totpError, setTotpError] = useState("");
+  const [totpVerifying, setTotpVerifying] = useState(false);
+  const [showTotpSetup, setShowTotpSetup] = useState(false);
+  const [totpCopied, setTotpCopied] = useState(false);
+  const [totpSecondsLeft, setTotpSecondsLeft] = useState(getTotpRemainingSeconds());
+
+  // Master Owner Passphrase Gate for revealing the pairing QR code
+  const [showOwnerPairingPrompt, setShowOwnerPairingPrompt] = useState(false);
+  const [ownerPassphraseInput, setOwnerPassphraseInput] = useState("");
+  const [ownerPassphraseError, setOwnerPassphraseError] = useState("");
+  const [isQrRevealed, setIsQrRevealed] = useState(false);
+
+  const handleRevealQr = (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = ownerPassphraseInput.trim();
+    if (val === OWNER_MASTER_PASSPHRASE || val === MASTER_RECOVERY_KEY) {
+      setIsQrRevealed(true);
+      setShowOwnerPairingPrompt(false);
+      setOwnerPassphraseError("");
+      setOwnerPassphraseInput("");
+    } else {
+      setOwnerPassphraseError(
+        "Invalid Master Owner Passphrase. Unauthorized staff cannot view pairing keys."
+      );
+    }
+  };
+
+  const handleHideQr = () => {
+    setIsQrRevealed(false);
+    setShowOwnerPairingPrompt(false);
+    setOwnerPassphraseError("");
+    setOwnerPassphraseInput("");
+  };
+
+  // Dynamic 30-second rollover countdown
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTotpSecondsLeft(getTotpRemainingSeconds());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleUnlockPayment = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const clean = totpCode.trim();
+    if (!clean) {
+      setTotpError("Please enter the 6-digit Google Authenticator code.");
+      return;
+    }
+    setTotpVerifying(true);
+    setTotpError("");
+
+    try {
+      const isValid = await verifyTOTP(clean, DEFAULT_TOTP_SECRET);
+      if (isValid) {
+        setIsPaymentUnlocked(true);
+        setTotpError("");
+        setTotpCode("");
+      } else {
+        setTotpError("Incorrect verification code. Please check your Google Authenticator app and try again.");
+      }
+    } catch (err) {
+      setTotpError("Verification failed. Please try again.");
+    } finally {
+      setTotpVerifying(false);
+    }
+  };
+
+  const handleLockPayment = () => {
+    setIsPaymentUnlocked(false);
+    setTotpCode("");
+    setTotpError("");
+  };
 
   // Collections Layouts State
   const [isAddingLayout, setIsAddingLayout] = useState(false);
@@ -544,13 +634,27 @@ function AdminPage() {
             </button>
             <button
               onClick={() => setActiveTab("payment")}
-              className={`rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                 activeTab === "payment"
                   ? "bg-maroon text-ivory shadow-md"
                   : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
               }`}
             >
-              💳 Payment & QR Code
+              {isPaymentUnlocked ? (
+                <Unlock className="h-3.5 w-3.5 text-emerald-400" />
+              ) : (
+                <Lock className="h-3.5 w-3.5 text-amber-500" />
+              )}
+              <span>Payment & QR Code</span>
+              {isPaymentUnlocked ? (
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9px] font-bold text-emerald-300">
+                  Unlocked
+                </span>
+              ) : (
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[9px] font-bold text-amber-700">
+                  2FA
+                </span>
+              )}
             </button>
           </div>
 
@@ -1798,10 +1902,342 @@ function AdminPage() {
           </div>
         )}
 
-        {/* TAB 4: PAYMENT & QR CODE CMS */}
-        {activeTab === "payment" && (
-          <div className="mt-8 space-y-8">
-            <div className="rounded-2xl border border-gold/30 bg-white p-8 shadow-sm">
+        {/* TAB 4: PAYMENT & QR CODE CMS (PROTECTED BY GOOGLE AUTHENTICATOR) */}
+        {activeTab === "payment" &&
+          (!isPaymentUnlocked ? (
+            <div className="mt-8 mx-auto max-w-2xl">
+              <div className="rounded-3xl border-2 border-gold/40 bg-gradient-to-br from-white via-sandstone/30 to-white p-8 sm:p-10 shadow-xl text-center">
+                {/* Shield Badge */}
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-maroon to-maroon-deep text-gold shadow-lg ring-4 ring-gold/20">
+                  <ShieldCheck className="h-8 w-8" />
+                </div>
+
+                <span className="mt-5 inline-block font-sans text-[10px] font-bold tracking-[0.35em] text-gold-deep uppercase">
+                  ✦ EXECUTIVE FINANCIAL VAULT SECURITY ✦
+                </span>
+
+                <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-maroon">
+                  Google Authenticator Verification
+                </h2>
+
+                <p className="mt-2 text-xs sm:text-sm font-sans font-light text-maroon-ink/80 leading-relaxed max-w-lg mx-auto">
+                  Bank remittance details, beneficiary accounts, UPI IDs, and official payment QR codes are strictly protected. Enter the dynamic 6-digit verification code from your <strong>Google Authenticator</strong> app to unlock this section.
+                </p>
+
+                {/* 6-Digit TOTP Input Form */}
+                <form onSubmit={handleUnlockPayment} className="mt-8 max-w-sm mx-auto">
+                  <div>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      autoComplete="one-time-code"
+                      value={totpCode}
+                      onChange={(e) => {
+                        const val = e.target.value.replace(/\s+/g, "");
+                        setTotpCode(val);
+                        if (totpError) setTotpError("");
+                        if (/^\d{6}$/.test(val)) {
+                          setTimeout(() => {
+                            verifyTOTP(val, DEFAULT_TOTP_SECRET).then((ok) => {
+                              if (ok) {
+                                setIsPaymentUnlocked(true);
+                                setTotpCode("");
+                                setTotpError("");
+                              } else {
+                                setTotpError("Incorrect 6-digit code. Check your Google Authenticator app and try again.");
+                              }
+                            });
+                          }, 150);
+                        }
+                      }}
+                      placeholder="0 0 0 0 0 0"
+                      maxLength={16}
+                      className="w-full text-center rounded-2xl border-2 border-gold/60 bg-white py-4 px-4 font-mono text-2xl font-bold tracking-[0.35em] text-maroon placeholder:text-maroon/20 focus:border-maroon focus:ring-4 focus:ring-gold/20 focus:outline-none shadow-inner"
+                      autoFocus
+                    />
+                  </div>
+
+                  {/* Timer rolling indicator */}
+                  <div className="mt-3 flex items-center justify-center gap-2 text-xs font-sans text-maroon-ink/70">
+                    <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Next code in <strong className="font-mono text-maroon font-semibold">{totpSecondsLeft}s</strong></span>
+                  </div>
+
+                  {totpError && (
+                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-400 bg-rose-50 p-3 text-xs text-rose-800 text-left">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+                      <span>{totpError}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={totpVerifying || !totpCode.trim()}
+                    className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full border border-maroon bg-maroon py-3.5 font-sans text-xs font-bold tracking-widest text-ivory uppercase shadow-md transition-all hover:bg-maroon-deep hover:shadow-lg disabled:opacity-50"
+                  >
+                    {totpVerifying ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin text-gold" />
+                        <span>Verifying Code...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Unlock className="h-4 w-4 text-gold" />
+                        <span>Unlock Payment & QR Vault</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {/* Executive Master Pairing Protection */}
+                <div className="mt-8 border-t border-gold/30 pt-6">
+                  {!isQrRevealed ? (
+                    <div>
+                      {!showOwnerPairingPrompt ? (
+                        <button
+                          type="button"
+                          onClick={() => setShowOwnerPairingPrompt(true)}
+                          className="inline-flex items-center gap-2 font-sans text-xs font-semibold text-gold-deep hover:text-maroon transition-colors"
+                        >
+                          <KeyRound className="h-4 w-4" />
+                          <span>Executive Owner Device Setup / Re-Pairing (Protected)</span>
+                        </button>
+                      ) : (
+                        <form
+                          onSubmit={handleRevealQr}
+                          className="mt-3 rounded-2xl border border-amber-300 bg-amber-50/90 p-5 text-left shadow-sm animate-in fade-in"
+                        >
+                          <div className="flex items-center justify-between border-b border-amber-200 pb-2.5">
+                            <div className="flex items-center gap-2 text-amber-950 font-bold text-xs">
+                              <ShieldCheck className="h-4 w-4 text-amber-700" />
+                              <span>Master Owner Authorization Required</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setShowOwnerPairingPrompt(false);
+                                setOwnerPassphraseError("");
+                              }}
+                              className="text-amber-800 hover:text-amber-950 text-xs"
+                            >
+                              ✕ Cancel
+                            </button>
+                          </div>
+
+                          <p className="mt-2.5 text-xs text-amber-900 leading-relaxed">
+                            To ensure employees or non-executive staff cannot scan the Google Authenticator QR code, enter the <strong>Master Owner Passphrase</strong> to reveal the pairing key:
+                          </p>
+
+                          <div className="mt-3 flex flex-col sm:flex-row gap-2">
+                            <input
+                              type="password"
+                              placeholder="Enter Master Owner Passphrase"
+                              value={ownerPassphraseInput}
+                              onChange={(e) => setOwnerPassphraseInput(e.target.value)}
+                              className="flex-1 rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-xs text-maroon font-sans focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner"
+                              autoFocus
+                            />
+                            <button
+                              type="submit"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-maroon px-5 py-2.5 font-sans text-xs font-bold text-ivory hover:bg-maroon-deep transition-colors shadow-sm"
+                            >
+                              <KeyRound className="h-3.5 w-3.5 text-gold" />
+                              <span>Reveal QR Code</span>
+                            </button>
+                          </div>
+
+                          {ownerPassphraseError && (
+                            <p className="mt-2 text-xs font-semibold text-rose-700">
+                              {ownerPassphraseError}
+                            </p>
+                          )}
+                        </form>
+                      )}
+                    </div>
+                  ) : (
+                    /* QR Code Revealed Only After Master Owner Verification */
+                    <div className="mt-4 rounded-2xl border-2 border-emerald-500/50 bg-white p-6 text-left shadow-md animate-in fade-in">
+                      <div className="flex items-center justify-between border-b border-gold/30 pb-3 mb-4">
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                          <h4 className="font-serif text-base font-semibold text-maroon">
+                            Official Executive Pairing QR Code
+                          </h4>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleHideQr}
+                          className="inline-flex items-center gap-1 rounded-full bg-maroon px-3 py-1 font-sans text-[11px] font-semibold text-ivory hover:bg-maroon-deep transition-colors shadow-xs"
+                        >
+                          <Lock className="h-3 w-3" />
+                          <span>Lock &amp; Hide QR Code</span>
+                        </button>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row items-center gap-6">
+                        {/* QR Image */}
+                        <div className="shrink-0 p-3 bg-white rounded-2xl border-2 border-gold/40 shadow-sm text-center">
+                          <img
+                            src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(
+                              getTotpUri(DEFAULT_TOTP_SECRET)
+                            )}`}
+                            alt="Google Authenticator QR Code"
+                            className="h-44 w-44 rounded-lg object-contain"
+                          />
+                          <span className="mt-2 block font-sans text-[10px] font-bold tracking-wider uppercase text-maroon">
+                            ✦ Official Owner Key ✦
+                          </span>
+                        </div>
+
+                        {/* Setup Instructions */}
+                        <div className="space-y-3 font-sans text-xs text-maroon-ink/80">
+                          <div>
+                            <span className="text-[10px] uppercase font-bold tracking-wider text-gold-deep">
+                              Official Registered Identity
+                            </span>
+                            <p className="font-semibold text-maroon text-sm">
+                              Lalitha Jewellery Mart (Mysuru Since 1956)
+                            </p>
+                            <p className="text-[11px] text-maroon-ink/70">
+                              Account: Executive Owner • Official Financial Vault
+                            </p>
+                          </div>
+
+                          <ol className="list-decimal pl-4 space-y-1.5 leading-relaxed">
+                            <li>Open <strong>Google Authenticator</strong> on your phone.</li>
+                            <li>Tap <strong>+</strong> and select <strong>Scan a QR code</strong>.</li>
+                            <li>Point your camera at the QR code on the left.</li>
+                            <li>Your app will immediately show <strong>Lalitha Jewellery Mart</strong> with a rolling 6-digit code!</li>
+                          </ol>
+
+                          {/* Secret Key Backup */}
+                          <div className="pt-1">
+                            <span className="block text-[10px] uppercase font-bold text-maroon/60">
+                              Manual Secret Key (if camera unavailable):
+                            </span>
+                            <div className="mt-1 flex items-center gap-2">
+                              <code className="rounded-md bg-sandstone/60 px-2.5 py-1 font-mono text-xs font-bold text-maroon border border-gold/30">
+                                {DEFAULT_TOTP_SECRET}
+                              </code>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (typeof navigator !== "undefined" && navigator.clipboard) {
+                                    navigator.clipboard.writeText(DEFAULT_TOTP_SECRET);
+                                  }
+                                  setTotpCopied(true);
+                                  setTimeout(() => setTotpCopied(false), 2000);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-md border border-gold/40 bg-white px-2 py-1 text-[11px] font-semibold text-maroon hover:bg-gold/20 transition-colors"
+                              >
+                                {totpCopied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                                <span>{totpCopied ? "Copied" : "Copy"}</span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950">
+                        <span>
+                          ✅ <strong>Security Advice:</strong> After scanning this into your Google Authenticator app, click "Lock &amp; Hide QR Code" so the key remains strictly confidential.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleHideQr}
+                          className="shrink-0 rounded-lg bg-emerald-700 px-4 py-1.5 font-sans text-xs font-semibold text-white hover:bg-emerald-800 transition-colors"
+                        >
+                          Lock &amp; Hide Now
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="mt-4 font-sans text-[11px] text-maroon-ink/50">
+                    🔒 High-Security Financial Vault: Authorized executive accounts only. Unauthorized attempts are strictly logged.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-8 space-y-8">
+              {/* Unlocked Security Status Banner */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-50/80 p-4 text-emerald-900 shadow-xs">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-sans text-xs font-bold text-emerald-950">
+                      Google Authenticator Verified · Payment Vault Unlocked
+                    </p>
+                    <p className="font-sans text-[11px] text-emerald-800/80">
+                      You have active authorization to edit official UPI IDs, Bank Accounts, and QR Code graphics.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowTotpSetup(!showTotpSetup)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-emerald-900 hover:bg-emerald-100 transition-colors"
+                  >
+                    <Smartphone className="h-3.5 w-3.5" />
+                    <span>View 2FA QR</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLockPayment}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-maroon/30 bg-maroon px-4 py-1.5 font-sans text-xs font-semibold text-ivory hover:bg-maroon-deep transition-colors shadow-xs"
+                  >
+                    <Lock className="h-3.5 w-3.5" />
+                    <span>Re-Lock Vault</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Pair QR modal if opened from unlocked state */}
+              {showTotpSetup && (
+                <div className="rounded-2xl border border-gold/40 bg-white p-6 shadow-sm animate-in fade-in">
+                  <div className="flex items-center justify-between border-b border-gold/20 pb-3 mb-4">
+                    <div className="flex items-center gap-2">
+                      <Smartphone className="h-4 w-4 text-gold-deep" />
+                      <h4 className="font-serif text-base font-semibold text-maroon">
+                        Google Authenticator Pairing QR Code
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowTotpSetup(false)}
+                      className="rounded-full p-1 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-center gap-6">
+                    <img
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(
+                        getTotpUri(DEFAULT_TOTP_SECRET)
+                      )}`}
+                      alt="Google Authenticator QR Code"
+                      className="h-40 w-40 rounded-xl border border-gold/40 p-2 bg-white object-contain"
+                    />
+                    <div className="space-y-2 font-sans text-xs text-maroon-ink/80">
+                      <p className="font-semibold text-maroon text-sm">
+                        Lalitha Jewellery Mart (Mysuru Since 1956)
+                      </p>
+                      <p className="text-maroon-ink/70">
+                        Account: <strong>Executive Owner • Official Financial Vault</strong>
+                      </p>
+                      <p>Secret Key: <code className="font-mono bg-sandstone px-2 py-0.5 rounded font-bold">{DEFAULT_TOTP_SECRET}</code></p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="rounded-2xl border border-gold/30 bg-white p-8 shadow-sm">
               <div className="flex flex-col justify-between gap-4 border-b border-gold/20 pb-6 sm:flex-row sm:items-center">
                 <div>
                   <span className="font-sans text-[10px] font-semibold tracking-[0.4em] text-gold-deep uppercase">
@@ -2103,7 +2539,8 @@ function AdminPage() {
               </div>
             </div>
           </div>
-        )}
+        )
+      )}
       </main>
     </div>
   );

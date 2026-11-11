@@ -544,7 +544,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
     ifscCode: "HDFC0001234",
     branch: "Heritage Flagship Quarter, Mysore",
     instructions: "Please mention your Name / Scheme Account Number in the payment remarks.",
-    whatsappNumber: "918884448400",
+    whatsappNumber: "8197799994",
     onlinePortalUrl: "https://form.qfixonline.com/laithamart",
   },
   collections: DEFAULT_COLLECTIONS,
