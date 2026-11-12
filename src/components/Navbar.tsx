@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X, Lock } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
@@ -170,7 +170,7 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Search Icon, Discreet Admin Lock & Mobile Hamburger */}
+            {/* Search Icon & Mobile Hamburger */}
             <div className="flex items-center gap-3 md:gap-4">
               <Magnetic strength={0.25}>
                 <button
@@ -181,17 +181,6 @@ export function Navbar() {
                 >
                   <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
                 </button>
-              </Magnetic>
-
-              <Magnetic strength={0.25}>
-                <Link
-                  to="/admin"
-                  title="Staff Portal"
-                  aria-label="Staff Access Portal"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/35 bg-white/5 text-gold/70 transition-all duration-300 hover:scale-110 hover:border-gold hover:bg-gold hover:text-maroon-ink hover:shadow-[0_0_12px_rgba(212,175,55,0.4)]"
-                >
-                  <Lock className="h-3.5 w-3.5" />
-                </Link>
               </Magnetic>
 
               <button

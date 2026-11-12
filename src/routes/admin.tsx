@@ -67,7 +67,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const DEFAULT_ADMIN_PIN = "1956";
+const DEFAULT_ADMIN_PIN = "LJM@26";
 
 function AdminPage() {
   const { settings, updateSettings } = useStoreSettings();
@@ -186,12 +186,12 @@ function AdminPage() {
   // Sync settings when loaded
   const handleAuth = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pin === DEFAULT_ADMIN_PIN || pin === "admin123" || pin === "lalitha") {
+    if (pin.trim() === DEFAULT_ADMIN_PIN) {
       setIsAuthenticated(true);
       setFormData(settings);
       setAuthError("");
     } else {
-      setAuthError("Invalid admin passcode. Hint: Founded year (1956)");
+      setAuthError("Invalid admin password. Please try again.");
     }
   };
 
@@ -512,14 +512,14 @@ function AdminPage() {
           <form onSubmit={handleAuth} className="mt-8 space-y-4">
             <div>
               <label className="block font-sans text-[11px] font-medium tracking-wider text-gold uppercase">
-                Admin Security PIN
+                Admin Security Password
               </label>
               <div className="relative mt-1.5">
                 <input
                   type="password"
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
-                  placeholder="Enter PIN (e.g. 1956)"
+                  placeholder="Enter Password"
                   className="w-full rounded-xl border border-gold/40 bg-maroon-ink/80 px-4 py-3.5 pl-11 font-sans text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none"
                   autoFocus
                 />
