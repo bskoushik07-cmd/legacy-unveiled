@@ -162,12 +162,12 @@ export function SearchModal({
         icon: CheckCircle2,
       },
       {
-        id: "pay-why-choose",
-        category: "Payment",
+        id: "scheme-why-choose",
+        category: "Gold Scheme",
         title: "Why Choose Our Advance Purchase Plan",
         subtitle: "Custom-made jewellery, flexible tenure, affordable instalments, and multiple payment methods.",
         badge: "Benefits",
-        path: "/payment",
+        path: "/scheme#benefits",
         icon: Sparkles,
       },
     );

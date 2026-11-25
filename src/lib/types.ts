@@ -321,7 +321,7 @@ export const DEFAULT_COLLECTIONS: CollectionItem[] = [
     detail:
       "From minimalist to bold, jewellery that makes you stand out. Each piece is matched to your personality. Perfect for every occasion and celebration.",
     purity: "Watches Spectacles Chains Rings Bracelets Cufflinks",
-
+    craft: "Solid Precision",
     pieceCount: "20 Signets & Cufflinks",
     alt: "Men's gold link bracelet and onyx signet ring on slate",
     theme: "maroon",

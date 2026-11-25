@@ -82,11 +82,14 @@ export function Navbar() {
             >
               <LogoMark tone="light" className="h-10 w-10 md:h-12 md:w-12" />
               <div className="flex flex-col">
-                <span className="font-display text-lg tracking-[0.3em] uppercase transition-colors duration-500 md:text-xl text-ivory">
+                <span className="font-display text-lg tracking-[0.3em] uppercase leading-tight transition-colors duration-500 md:text-xl text-ivory">
                   Lalitha
                 </span>
-                <span className="font-display text-[9.5px] tracking-[0.28em] uppercase transition-colors duration-500 md:text-[11px] text-ivory">
+                <span className="font-display text-[9.5px] tracking-[0.28em] uppercase leading-tight transition-colors duration-500 md:text-[11px] text-ivory">
                   Jewellery Mart
+                </span>
+                <span className="font-display text-[7.5px] tracking-[0.35em] uppercase text-gold/90 transition-colors duration-500 md:text-[8.5px] mt-0.5">
+                  Since 1956
                 </span>
               </div>
             </Link>

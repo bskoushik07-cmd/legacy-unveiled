@@ -11,6 +11,13 @@ import {
   ExternalLink,
   FileText,
   ShieldCheck,
+  Sparkles,
+  Clock,
+  Coins,
+  TrendingUp,
+  Gift,
+  CheckCircle2,
+  CreditCard,
 } from "lucide-react";
 import { fmtCurrency } from "@/components/LiveRatesTicker";
 import schemeHeroImg from "@/assets/scheme-hero.jpg";
@@ -96,6 +103,57 @@ const PLAN_BENEFIT_CHART: SchemePlanTier[] = [
 
 
 
+const SCHEME_BENEFITS = [
+  {
+    icon: Sparkles,
+    badge: "Thousands of Designs",
+    title: "Wide Ready Collection & Custom Orders",
+    desc: "Choose from thousands of ready-to-wear pieces across Kundan, Nakashi temple jewellery, antique gold, solitaires, or custom-design bespoke jewellery to match your exact taste and preferences.",
+  },
+  {
+    icon: Clock,
+    badge: "12 or 18 Months",
+    title: "Flexible Plan Tenure",
+    desc: "Opt for a convenient 12-month or 18-month plan horizon aligned with upcoming weddings, auspicious festivals, or personal family milestones.",
+  },
+  {
+    icon: Coins,
+    badge: "Starts at ₹1,000 / mo",
+    title: "Affordable Monthly Installments",
+    desc: "Start with as little as ₹1,000 per month and save in convenient multiples of ₹1,000 (₹2,000, ₹5,000, ₹10,000+) with zero financial strain.",
+  },
+  {
+    icon: TrendingUp,
+    badge: "Gold Price Protection",
+    title: "Average Rate Purchase Option",
+    desc: "The gold rate is recorded each month when your installment is paid, protecting your hard-earned savings against market fluctuations and rising bullion prices.",
+  },
+  {
+    icon: Gift,
+    badge: "Up to 2 Months Free",
+    title: "Exclusive Completion Discounts",
+    desc: "On completing full installments, receive 1 full month equivalent discount (12M) or 2 months discount (18M) to redeem on Gold, Diamond Jewellery, or Silver articles.",
+  },
+  {
+    icon: CheckCircle2,
+    badge: "1st to End of Month",
+    title: "Flexible Monthly Payments",
+    desc: "Installment amounts can be deposited anytime between the 1st and the last day of each calendar month, giving you complete payment peace of mind.",
+  },
+  {
+    icon: CreditCard,
+    badge: "UPI · NEFT · Cheque · Cash",
+    title: "Multiple Payment Modes",
+    desc: "Pay easily via instant UPI QR code, direct NEFT/RTGS bank transfer, Post-Dated Cheques (in favour of Lalitha Jewellery Mart), or cash at our showroom with instant valid receipts.",
+  },
+  {
+    icon: ShieldCheck,
+    badge: "Since 1956 Heritage",
+    title: "Official Record Card & Trust",
+    desc: "Every enrolled member receives an official physical Passbook / Payment Record Card to track deposits transparently, backed by 70 years of unbroken trust in Mysore.",
+  },
+];
+
 const TERMS_AND_CONDITIONS = [
   {
     title: "Payment Record Card",
@@ -145,9 +203,74 @@ function SchemePage() {
 
       <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         {/* =========================================================================
+            WHY CHOOSE OUR ADVANCE PURCHASE PLAN? (Key Customer Benefits)
+            ========================================================================= */}
+        <section id="benefits" className="mb-14 md:mb-20">
+          <div className="flex flex-col gap-4 border-b border-gold/25 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="font-sans text-[11px] font-bold tracking-widest text-gold-deep uppercase">
+                ✦ Advance Purchase Plan Features &amp; Benefits ✦
+              </span>
+              <h2 className="mt-1 font-serif text-3xl font-light text-maroon sm:text-4xl">
+                Why Choose Our Advance Purchase Plan?
+              </h2>
+              <p className="mt-2 max-w-2xl font-sans text-xs sm:text-sm text-maroon-ink/75 leading-relaxed">
+                Smart, secure, and disciplined gold savings designed to maximize your purchasing power with generous completion discounts and price volatility protection.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="#plan-chart"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-sandstone/80 px-4 py-2 font-sans text-xs font-semibold text-maroon transition-all hover:bg-gold hover:text-maroon-ink shadow-sm"
+              >
+                <span>View Plan Chart</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+              <Link
+                to="/scheme-flyer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold bg-maroon px-4 py-2 font-sans text-xs font-semibold text-ivory transition-all hover:bg-gold hover:text-maroon-ink shadow-sm"
+              >
+                <FileText className="h-3.5 w-3.5 text-gold" />
+                <span>Scheme Brochure</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SCHEME_BENEFITS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="group relative flex flex-col justify-between rounded-2xl border border-gold/30 bg-gradient-to-b from-white via-[#FAF7F2]/60 to-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 text-maroon transition-colors group-hover:border-gold group-hover:bg-maroon group-hover:text-gold">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 font-sans text-[10px] font-bold tracking-wide text-gold-deep uppercase">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-serif text-base font-semibold text-maroon group-hover:text-maroon-deep">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* =========================================================================
             PLAN BENEFIT CHART (Official Table from Brochure)
             ========================================================================= */}
-        <div>
+        <div id="plan-chart">
           <div className="flex flex-col items-start justify-between gap-4 text-left sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <h2 className="font-serif text-3xl font-light text-maroon sm:text-4xl">

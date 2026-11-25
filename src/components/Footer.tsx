@@ -24,6 +24,9 @@ export function Footer() {
                 <p className="mt-0.5 font-display text-xs tracking-[0.28em] text-maroon uppercase">
                   Jewellery Mart
                 </p>
+                <p className="mt-1 font-display text-[8.5px] tracking-[0.35em] text-gold-deep uppercase">
+                  Since 1956
+                </p>
               </div>
             </Link>
             <p className="mt-4 max-w-sm font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
