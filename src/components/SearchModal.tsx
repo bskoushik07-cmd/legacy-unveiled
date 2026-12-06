@@ -172,32 +172,32 @@ export function SearchModal({
       },
     );
 
-    // 4. Temple & Corporate Commissions
+    // 4. Corporate & Temple Commissions
     items.push(
-      {
-        id: "temple-deity",
-        category: "Collection",
-        title: "Devasthana Seva — Deity Adornments",
-        subtitle: "Sacred Kavacha, Kireeta, Prabhavali, Silver Doors & Vahana ornaments for temples & mathas.",
-        badge: "Temple Seva",
-        path: "/temple-corporate#temple-seva",
-        icon: Sparkles,
-      },
       {
         id: "corp-gifting",
         category: "Collection",
-        title: "Corporate Gifting & Minted Coins",
+        title: "Corporate & Institutions Gifting",
         subtitle: "Custom struck 24K gold/999 silver logo coins, GST invoices, and long-service awards.",
         badge: "Corporate",
         path: "/temple-corporate#corporate-gifting",
         icon: Building2,
       },
       {
+        id: "temple-deity",
+        category: "Collection",
+        title: "Temple Commissions — Deity Adornments",
+        subtitle: "Sacred Kavacha, Kireeta, Prabhavali, Silver Doors & Vahana ornaments for temples & mathas.",
+        badge: "Temple",
+        path: "/temple-corporate#temple-seva",
+        icon: Sparkles,
+      },
+      {
         id: "temple-enquiry",
         category: "Store & Rates",
-        title: "Temple & Corporate Order Enquiry",
+        title: "Corporate / Temple Order Enquiry",
         subtitle: "Begin your sankalpa with custom drawings, live rate locking, and committee weighing.",
-        badge: "Custom Seva",
+        badge: "Custom Order",
         path: "/temple-corporate#enquiry-section",
         icon: Store,
       },

@@ -35,22 +35,22 @@ export const Route = createFileRoute("/temple-corporate")({
     meta: [
       {
         title:
-          "Temple & Corporate Orders — Devasthana Seva & Institutional Gifting | Lalitha Jewellery Mart",
+          "Corporate / Temple Orders — Institutional Gifting & Temple Commissions | Lalitha Jewellery Mart",
       },
       {
         name: "description",
         content:
-          "Bespoke gold and silver sacred deity adornments (Kavacha, Kireeta, Prabhavali, Silver Doors) for temples & mathas, plus custom minted coins, corporate awards, and GST-compliant gifting from Mysuru's heritage atelier since 1956.",
+          "Custom minted coins, corporate awards, and GST-compliant institutional gifting, plus bespoke gold and silver sacred deity adornments (Kavacha, Kireeta, Prabhavali, Silver Doors) for temples & mathas since 1956.",
       },
       {
         property: "og:title",
         content:
-          "Temple & Corporate Orders — Sacred Seva & Gifting | Lalitha Jewellery Mart",
+          "Corporate / Temple Orders — Institutional Gifting & Temple Commissions | Lalitha Jewellery Mart",
       },
       {
         property: "og:description",
         content:
-          "Specialized heritage atelier services for Devasthana committees, Mathas, Peethas, corporate houses, and institutional awards.",
+          "Corporate & institutional gifting alongside specialized heritage temple commissions for Devasthana committees, Mathas, and Peethas.",
       },
     ],
   }),
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/temple-corporate")({
 });
 
 function TempleCorporatePage() {
-  const [enquiryType, setEnquiryType] = useState<"temple" | "corporate">("temple");
+  const [enquiryType, setEnquiryType] = useState<"corporate" | "temple">("corporate");
   const [name, setName] = useState("");
   const [orgName, setOrgName] = useState("");
   const [phone, setPhone] = useState("");
@@ -105,9 +105,9 @@ function TempleCorporatePage() {
       <Navbar />
 
       <PageHeader
-        title="TEMPLE & CORPORATE"
+        title="CORPORATE / TEMPLE"
         highlightedTitle="ORDERS"
-        subtitle="Sacred Deity Adornments for Temples & Mathas · Custom Minted Coins, Mementos & Institutional Gifting from Mysuru's Heritage Atelier"
+        subtitle="Custom Minted Coins, Mementos & Institutional Gifting · Sacred Deity Adornments for Temples & Mathas"
         backgroundImage={heritageImg}
         imageOpacity="opacity-95"
       />
@@ -116,16 +116,16 @@ function TempleCorporatePage() {
         {/* Quick Section Anchor Pills */}
         <div className="mb-14 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="#temple-seva"
-            className="rounded-full border border-gold/40 bg-white/80 px-5 py-2 font-sans text-xs font-semibold tracking-wider text-maroon uppercase shadow-sm transition-all hover:bg-gold hover:text-maroon-ink"
-          >
-            ✦ Devasthana Seva (Temple)
-          </a>
-          <a
             href="#corporate-gifting"
             className="rounded-full border border-gold/40 bg-white/80 px-5 py-2 font-sans text-xs font-semibold tracking-wider text-maroon uppercase shadow-sm transition-all hover:bg-gold hover:text-maroon-ink"
           >
-            ✦ Corporate &amp; Institutions
+            ✦ Corporate &amp; Institutions Gifting
+          </a>
+          <a
+            href="#temple-seva"
+            className="rounded-full border border-gold/40 bg-white/80 px-5 py-2 font-sans text-xs font-semibold tracking-wider text-maroon uppercase shadow-sm transition-all hover:bg-gold hover:text-maroon-ink"
+          >
+            ✦ Temple Commissions
           </a>
           <a
             href="#commission-process"
@@ -142,215 +142,12 @@ function TempleCorporatePage() {
         </div>
 
         {/* =========================================================================
-            SECTION 1: DEVASTHANA SEVA — ADORNMENTS FOR THE DEITY
-            ========================================================================= */}
-        <section id="temple-seva" className="mb-20 scroll-mt-28">
-          <div className="text-center">
-            <span className="font-sans text-xs font-bold tracking-[0.35em] text-gold-deep uppercase">
-              ✦ Devasthana Seva · Sacred Commissions ✦
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-5xl">
-              Adornments for the <span className="italic text-gold-brush">Deity</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl font-sans text-sm font-light leading-relaxed text-maroon-ink/80 sm:text-base">
-              Every sacred piece is drawn, measured at the sanctum, and approved with your archakas
-              before a single gram of gold or silver is worked.
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Card 1: Kavacha */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    Silver · Gold · Gold-Plated
-                  </span>
-                  <Sparkles className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Kavacha (Divine Armour)
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  Full-body or face armour for moola or utsava murti, sculpted from exact measurements
-                  taken at the sanctum sanctorum in accordance with temple Agama traditions.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Moola Vigraha &amp; Utsava Murti Sizing
-                </span>
-              </div>
-            </div>
-
-            {/* Card 2: Kireeta & Mukuta */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    22K Gold · 925/999 Silver
-                  </span>
-                  <Gem className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Kireeta &amp; Mukuta (Sacred Crowns)
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  Majestic crowns with authentic Nakashi temple repoussé detailing, set with Burma rubies,
-                  emeralds, or Navaratna stones as prescribed by your sampradaya.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Hand-Chased Nakashi Detailing
-                </span>
-              </div>
-            </div>
-
-            {/* Card 3: Prabhavali */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    Pure Silver · Gold-Gilded
-                  </span>
-                  <Sparkles className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Prabhavali &amp; Tiruvachi (Radiant Arch)
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  The celestial radiant arch positioned behind the deity, hand-chased with sacred Kirtimukha,
-                  Gandaberunda, sacred peacocks, and entwined Kalpavriksha vines.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Gandaberunda &amp; Kirtimukha Motifs
-                </span>
-              </div>
-            </div>
-
-            {/* Card 4: Silver Doors & Mantapa */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    999 / 925 Heavy Silver Sheet
-                  </span>
-                  <Building2 className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Silver Doors &amp; Mantapa Cladding
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  Heavy-gauge repoussé sheet silverwork for Garbhagriha entrance doors, Dwajasthambha,
-                  simhasana thrones, and ceremonial mantapa pillars.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Heavy-Gauge Architectural Repoussé
-                </span>
-              </div>
-            </div>
-
-            {/* Card 5: Vahana & Ayudha */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    Gold · Silver · Antique Finish
-                  </span>
-                  <Award className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Hastha, Paduka, Ayudha &amp; Vahana
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  Abhaya and Varada Hasthas, sacred silver Padukas, Trishula, Shankha-Chakra, Gada,
-                  and ceremonial ornaments for Garuda, Nandi, and Hamsa Vahanas.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Sacred Ayudhas &amp; Divine Utensils
-                </span>
-              </div>
-            </div>
-
-            {/* Card 6: Pooja Aarti & Deepastambha */}
-            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
-                    999 Pure Silver Utensils
-                  </span>
-                  <Coins className="h-4 w-4 text-gold-deep" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
-                  Pooja Vessels &amp; Deepastambha
-                </h3>
-                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
-                  Generational silver Deepas, Kalashas, Aarti plates, Teertha Patras, and ceremonial
-                  Ghantas (bells with Nandi/Garuda crests) built for eternal temple worship.
-                </p>
-              </div>
-              <div className="mt-6 border-t border-gold/20 pt-4">
-                <span className="font-sans text-[11px] font-semibold text-gold-deep">
-                  ✦ Traditional Temple Vessels &amp; Lamps
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================================
-            REGAL TRUST RIBBON
-            ========================================================================= */}
-        <section className="mb-20 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-8 text-ivory shadow-2xl sm:p-12">
-          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">70+</span>
-              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
-                Years of Trust
-              </p>
-              <span className="font-sans text-[11px] text-ivory/70">Heritage Atelier Since 1956</span>
-            </div>
-
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">BIS</span>
-              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
-                HUID Hallmarked
-              </p>
-              <span className="font-sans text-[11px] text-ivory/70">100% Certified Gold &amp; Silver</span>
-            </div>
-
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">4.9 ★</span>
-              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
-                Google Verified
-              </p>
-              <span className="font-sans text-[11px] text-ivory/70">From 2,850+ Loyal Patrons</span>
-            </div>
-
-            <div>
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">LIVE</span>
-              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
-                Transparent Weighing
-              </p>
-              <span className="font-sans text-[11px] text-ivory/70">Done Before Your Committee</span>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================================
-            SECTION 2: SAMMANA GIFTING — CORPORATE & INSTITUTIONAL
+            SECTION 1: CORPORATE & INSTITUTIONS GIFTING
             ========================================================================= */}
         <section id="corporate-gifting" className="mb-20 scroll-mt-28">
           <div className="text-center">
             <span className="font-sans text-xs font-bold tracking-[0.35em] text-gold-deep uppercase">
-              ✦ Sammana Gifting · Corporate &amp; Institutions ✦
+              ✦ Corporate &amp; Institutions Gifting ✦
             </span>
             <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-5xl">
               Gifts That Carry a <span className="italic text-gold-brush">Blessing</span>
@@ -434,7 +231,7 @@ function TempleCorporatePage() {
                 </h3>
                 <p className="mt-2 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
                   Deepa lamp pairs, kumkum bharanis, silver glasses, or Lakshmi idols nestled in velvet
-                  presentation boxes with personalized holiday greetings.
+                  presentation boxes with personalized greetings.
                 </p>
               </div>
               <div className="mt-4 border-t border-gold/20 pt-3 font-sans text-[11px] font-semibold text-gold-deep">
@@ -481,6 +278,210 @@ function TempleCorporatePage() {
         </section>
 
         {/* =========================================================================
+            REGAL TRUST RIBBON
+            ========================================================================= */}
+        <section className="mb-20 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-8 text-ivory shadow-2xl sm:p-12">
+          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
+              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">70+</span>
+              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
+                Years of Trust
+              </p>
+              <span className="font-sans text-[11px] text-ivory/70">Since 1956</span>
+            </div>
+
+            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
+              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">BIS</span>
+              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
+                HUID Hallmarked
+              </p>
+              <span className="font-sans text-[11px] text-ivory/70">100% Certified Gold &amp; Silver</span>
+            </div>
+
+            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
+              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">4.9 ★</span>
+              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
+                Google Verified
+              </p>
+              <span className="font-sans text-[11px] text-ivory/70">From 2,850+ Loyal Patrons</span>
+            </div>
+
+            <div>
+              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">LIVE</span>
+              <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
+                Transparent Weighing
+              </p>
+              <span className="font-sans text-[11px] text-ivory/70">Done Before Your Committee</span>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 2: TEMPLE COMMISSIONS — ADORNMENTS FOR THE DEITY
+            ========================================================================= */}
+        <section id="temple-seva" className="mb-20 scroll-mt-28">
+          <div className="text-center">
+            <span className="font-sans text-xs font-bold tracking-[0.35em] text-gold-deep uppercase">
+              ✦ Temple Commissions ✦
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-light text-maroon sm:text-5xl">
+              Adornments for the <span className="italic text-gold-brush">Deity</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl font-sans text-sm font-light leading-relaxed text-maroon-ink/80 sm:text-base">
+              Every sacred piece is drawn, measured at the sanctum, and approved with your archakas
+              before a single gram of gold or silver is worked.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Card 1: Kavacha */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    Silver · Gold · Gold-Plated
+                  </span>
+                  <Sparkles className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Kavacha (Divine Armour)
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  Full-body or face armour for moola or utsava murti, sculpted from exact measurements
+                  taken at the sanctum sanctorum in accordance with temple Agama traditions.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Moola Vigraha &amp; Utsava Murti Sizing
+                </span>
+              </div>
+            </div>
+
+            {/* Card 2: Kireeta & Mukuta */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    22K Gold · 925/999 Silver
+                  </span>
+                  <Gem className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Kireeta &amp; Mukuta (Sacred Crowns)
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  Authentic Nakashi temple detailing, set with Burma rubies, emeralds, Diamonds or
+                  Navaratna stones as prescribed by your sampradaya.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Hand-Chased Nakashi Detailing
+                </span>
+              </div>
+            </div>
+
+            {/* Card 3: Prabhavali */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    Pure Silver
+                  </span>
+                  <Sparkles className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Prabhavali
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  The celestial radiant arch positioned behind the deity, hand-chased with sacred Kirtimukha,
+                  Gandaberunda, sacred peacocks, and entwined Kalpavriksha vines.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Gandaberunda &amp; Kirtimukha Motifs
+                </span>
+              </div>
+            </div>
+
+            {/* Card 4: Silver Doors & Mantapa */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    999 / 925 Silver Sheet
+                  </span>
+                  <Building2 className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Silver Doors &amp; Mantapa Cladding
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  Silverwork for Garbhagriha entrance doors, Dwajasthambha, Simhasana thrones and
+                  Mantapa pillars. We work in heavy-gauge solid sheet, or in lighter silver sheet
+                  cladding over a teakwood core.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Wood &amp; Sheet Work
+                </span>
+              </div>
+            </div>
+
+            {/* Card 5: Vahana & Ayudha */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    Gold · Silver
+                  </span>
+                  <Award className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Hastha, Paduka, Ayudha &amp; Vahana
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  Abhaya and Varada Hasthas, Padukas, Trishula, Shankha-Chakra, Gada, and ceremonial
+                  ornaments for Garuda, Nandi, and Hamsa Vahanas.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Deity Adornments &amp; Ayudhas
+                </span>
+              </div>
+            </div>
+
+            {/* Card 6: Pooja Aarti & Deepastambha */}
+            <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gold/30 bg-white p-7 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-bold tracking-widest text-maroon uppercase">
+                    999 Pure Silver Utensils
+                  </span>
+                  <Coins className="h-4 w-4 text-gold-deep" />
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-light text-maroon">
+                  Pooja Items, Vessels &amp; Lamps
+                </h3>
+                <p className="mt-3 font-sans text-xs font-light leading-relaxed text-maroon-ink/80 sm:text-sm">
+                  Generational silver Deepas, Kalashas, Aarti plates, Teertha Patras, and ceremonial
+                  Bells (with Nandi/Garuda crests) built for eternal temple worship.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-gold/20 pt-4">
+                <span className="font-sans text-[11px] font-semibold text-gold-deep">
+                  ✦ Traditional Temple Vessels &amp; Lamps
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
             SECTION 3: HOW A COMMISSION COMES TO LIFE (5 STEPS)
             ========================================================================= */}
         <section id="commission-process" className="mb-20 scroll-mt-28">
@@ -501,7 +502,7 @@ function TempleCorporatePage() {
             <div className="flex flex-col rounded-3xl border border-gold/30 bg-white p-6 shadow-sm">
               <span className="font-display text-4xl font-normal text-gold-deep">01</span>
               <h4 className="mt-3 font-serif text-lg font-semibold text-maroon">
-                Darshana &amp; Consultation
+                Consultation
               </h4>
               <p className="mt-2 font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
                 We meet your committee or management, understand the deity, tradition, dimensions, and
@@ -626,20 +627,6 @@ function TempleCorporatePage() {
                   <div className="mt-2 grid grid-cols-2 gap-3">
                     <button
                       type="button"
-                      onClick={() => setEnquiryType("temple")}
-                      className={cn(
-                        "flex items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
-                        enquiryType === "temple"
-                          ? "border-maroon bg-maroon text-ivory shadow-sm"
-                          : "border-gold/40 bg-sandstone/30 text-maroon hover:bg-sandstone",
-                      )}
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>A Temple / Matha / Trust</span>
-                    </button>
-
-                    <button
-                      type="button"
                       onClick={() => setEnquiryType("corporate")}
                       className={cn(
                         "flex items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
@@ -650,6 +637,20 @@ function TempleCorporatePage() {
                     >
                       <Building2 className="h-3.5 w-3.5" />
                       <span>A Company / Institution</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setEnquiryType("temple")}
+                      className={cn(
+                        "flex items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
+                        enquiryType === "temple"
+                          ? "border-maroon bg-maroon text-ivory shadow-sm"
+                          : "border-gold/40 bg-sandstone/30 text-maroon hover:bg-sandstone",
+                      )}
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>A Temple / Matha / Trust</span>
                     </button>
                   </div>
                 </div>

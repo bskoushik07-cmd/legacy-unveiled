@@ -17,16 +17,18 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-4">
               <LogoMark tone="dark" className="h-16 w-16" />
-              <div>
-                <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">
-                  Lalitha
-                </p>
-                <p className="mt-0.5 font-display text-xs tracking-[0.28em] text-maroon uppercase">
-                  Jewellery Mart
-                </p>
-                <p className="mt-1 font-display text-[8.5px] tracking-[0.35em] text-gold-deep uppercase">
+              <div className="flex items-center gap-3">
+                <div>
+                  <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">
+                    Lalitha
+                  </p>
+                  <p className="mt-0.5 font-display text-xs tracking-[0.28em] text-maroon uppercase">
+                    Jewellery Mart
+                  </p>
+                </div>
+                <span className="border-l border-gold/40 pl-3 font-display text-[9px] tracking-[0.32em] text-gold-deep uppercase whitespace-nowrap">
                   Since 1956
-                </p>
+                </span>
               </div>
             </Link>
             <p className="mt-4 max-w-sm font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
@@ -46,7 +48,7 @@ export function Footer() {
                 { label: "Collections", to: "/collections" },
                 { label: "Gold Schemes", to: "/scheme" },
                 { label: "Payment Portal", to: "/payment" },
-                { label: "Temple / Corporate", to: "/temple-corporate" },
+                { label: "Corporate / Temple Orders", to: "/temple-corporate" },
               ].map((l) => (
                 <Link
                   key={l.label}

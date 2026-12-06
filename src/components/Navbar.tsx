@@ -12,8 +12,8 @@ const LINKS = [
   { label: "Home", to: "/" },
   { label: "Collections", to: "/collections" },
   { label: "Gold Schemes", to: "/scheme" },
-  { label: "Payment", to: "/payment" },
-  { label: "Temple / Corporate", to: "/temple-corporate" },
+  { label: "Payments", to: "/payment" },
+  { label: "Corporate / Temple", to: "/temple-corporate" },
 ];
 
 export function Navbar() {
@@ -72,33 +72,36 @@ export function Navbar() {
           "bg-maroon-deep/95 backdrop-blur-md border-b border-gold/30 shadow-md py-3",
         )}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-12">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
           {/* Left Group: Logo + Aesthetic Live Gold & Silver Price Badge */}
-          <div className="flex items-center gap-3 sm:gap-5 lg:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4 lg:gap-4 xl:gap-6">
             <Link
               to="/"
               aria-label="Lalitha Jewellery Mart — Return to Homepage"
-              className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
+              className="group flex items-center gap-2.5 sm:gap-3 transition-opacity duration-300 hover:opacity-85 shrink-0"
             >
-              <LogoMark tone="light" className="h-10 w-10 md:h-12 md:w-12" />
-              <div className="flex flex-col">
-                <span className="font-display text-lg tracking-[0.3em] uppercase leading-tight transition-colors duration-500 md:text-xl text-ivory">
-                  Lalitha
-                </span>
-                <span className="font-display text-[9.5px] tracking-[0.28em] uppercase leading-tight transition-colors duration-500 md:text-[11px] text-ivory">
-                  Jewellery Mart
-                </span>
-                <span className="font-display text-[7.5px] tracking-[0.35em] uppercase text-gold/90 transition-colors duration-500 md:text-[8.5px] mt-0.5">
-                  Since 1956
+              <LogoMark tone="light" className="h-10 w-10 md:h-11 md:w-11 shrink-0" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <div className="flex flex-col">
+                  <span className="font-display text-lg tracking-[0.3em] uppercase leading-tight transition-colors duration-500 md:text-xl text-ivory whitespace-nowrap">
+                    Lalitha
+                  </span>
+                  <span className="font-display text-[9.5px] tracking-[0.28em] uppercase leading-tight transition-colors duration-500 md:text-[11px] text-ivory whitespace-nowrap">
+                    Jewellery Mart
+                  </span>
+                </div>
+                <span className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center sm:gap-1 lg:gap-0 xl:gap-1 border-l border-gold/30 pl-2 sm:pl-2.5 font-display text-[7px] leading-tight tracking-[0.28em] uppercase text-gold/90 md:text-[8px] xl:text-[8.5px] xl:tracking-[0.32em] whitespace-nowrap">
+                  <span>Since</span>
+                  <span>1956</span>
                 </span>
               </div>
             </Link>
 
             {/* Subtle Divider */}
-            <span className="hidden md:block h-7 w-px bg-gold/25" />
+            <span className="hidden md:block h-7 w-px bg-gold/25 shrink-0" />
 
             {/* Aesthetic Minimalist Gold & Silver Price Display */}
-            <div className="hidden md:flex items-center gap-4 text-xs tracking-wider select-none">
+            <div className="hidden md:flex items-center gap-3 xl:gap-4 text-xs tracking-wider select-none shrink-0">
               <div className="flex items-baseline gap-1.5 font-sans">
                 <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
                   Gold 22K
@@ -124,11 +127,11 @@ export function Navbar() {
           </div>
 
           {/* Right Group: Nav Buttons + Search & Admin Icons */}
-          <div className="flex items-center gap-6 lg:gap-8">
+          <div className="flex items-center gap-4 lg:gap-5 xl:gap-8">
             {/* Desktop Navigation Links */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden items-center gap-7 lg:flex"
+              className="hidden items-center gap-5 xl:gap-7 lg:flex whitespace-nowrap"
               onMouseLeave={() => setHoveredLink(null)}
             >
               {LINKS.map((l) => {

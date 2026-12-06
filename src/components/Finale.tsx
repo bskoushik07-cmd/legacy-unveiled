@@ -93,8 +93,8 @@ export function Finale() {
         </h2>
 
         <p className="mt-4 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed tracking-wide text-ivory/80">
-          Experience timeless goldsmithing in person. Book a private viewing at our heritage atelier
-          or explore our digital catalogue.
+          Experience timeless goldsmithing in person. Visit our showroom in Mysuru, or explore our
+          digital catalogue.
         </p>
 
         <div className="finale-cta mt-8 flex flex-wrap items-center justify-center gap-4 opacity-0">

@@ -48,7 +48,7 @@ function PaymentPage() {
   const [transactionRef, setTransactionRef] = useState("");
   const [paymentAmount, setPaymentAmount] = useState("");
   const [paymentPurpose, setPaymentPurpose] = useState(
-    "Advance Purchase Plan Monthly Instalment (12 Months)",
+    "Advance Purchase Plan Monthly Instalment",
   );
 
   const verificationNumber =
@@ -533,26 +533,17 @@ function PaymentPage() {
                   onChange={(e) => setPaymentPurpose(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-gold/40 bg-sandstone/20 px-4 py-3 font-sans text-sm text-maroon-ink focus:border-gold focus:bg-white focus:outline-none"
                 >
-                  <option value="Advance Purchase Plan Monthly Instalment (12 Months)">
-                    Advance Purchase Plan Monthly Instalment (12 Months)
-                  </option>
-                  <option value="Advance Purchase Plan Monthly Instalment (18 Months)">
-                    Advance Purchase Plan Monthly Instalment (18 Months)
+                  <option value="Advance Purchase Plan Monthly Instalment">
+                    Advance Purchase Plan Monthly Instalment
                   </option>
                   <option value="Advance Purchase Plan New Enrolment">
                     Advance Purchase Plan New Enrolment
                   </option>
-                  <option value="Average Rate Option Monthly Payment">
-                    Average Rate Option Monthly Payment
+                  <option value="Order Additional Advance">
+                    Order Additional Advance
                   </option>
-                  <option value="Gold Bullion / Coins Purchase">
-                    Gold Bullion / Coins Purchase
-                  </option>
-                  <option value="Silver Articles / Utensils Purchase">
-                    Silver Articles / Utensils Purchase
-                  </option>
-                  <option value="Bridal / Custom Jewellery Advance">
-                    Bridal / Custom Jewellery Advance
+                  <option value="Gold/Silver Purchase">
+                    Gold/Silver Purchase
                   </option>
                 </select>
               </div>
