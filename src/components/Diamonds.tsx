@@ -92,7 +92,7 @@ export function Diamonds() {
     <section
       ref={ref}
       id="diamonds"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-maroon-ink py-24 grain"
+      className="relative flex min-h-[80svh] md:min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-maroon-ink px-5 sm:px-8 py-16 sm:py-24 grain"
     >
       {/* travelling light */}
       <div
@@ -108,7 +108,7 @@ export function Diamonds() {
 
       <div
         ref={imgWrapRef}
-        className="relative w-[78vw] max-w-md md:w-[34vw]"
+        className="relative w-[76vw] max-w-sm md:w-[34vw]"
         data-cursor="explore"
       >
         <img
@@ -121,7 +121,7 @@ export function Diamonds() {
         />
       </div>
 
-      <h2 className="relative z-20 mt-14 text-center font-serif text-4xl font-light tracking-wide text-ivory md:text-6xl">
+      <h2 className="relative z-20 mt-10 md:mt-14 text-center font-serif text-[2rem] sm:text-4xl font-light tracking-wide text-ivory md:text-6xl">
         <span className="block overflow-hidden">
           {line.split("").map((c, i) => (
             <span key={i} className="diamond-char inline-block">

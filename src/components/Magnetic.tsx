@@ -66,7 +66,7 @@ export function GoldButton({
         data-cursor="cta"
         onClick={onClick}
         className={cn(
-          "group relative overflow-hidden px-10 py-4 font-sans text-[11px] font-medium tracking-[0.35em] uppercase transition-colors duration-500",
+          "group relative overflow-hidden px-6 py-3.5 sm:px-10 sm:py-4 font-sans text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.35em] uppercase transition-all duration-500 active:scale-[0.98]",
           tone === "dark" ? "text-ivory" : "text-maroon",
           className,
         )}

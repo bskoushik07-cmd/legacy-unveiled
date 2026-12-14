@@ -11,7 +11,9 @@ export function Era() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
       gsap
         .timeline({
           scrollTrigger: {
@@ -46,30 +48,70 @@ export function Era() {
           2.9,
         )
         .to({}, { duration: 0.6 });
-    }, ref);
-    return () => ctx.revert();
+    });
+
+    // Unpinned, blur-free entrance on phone screens for smooth native scroll
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        ".era-1956",
+        { opacity: 0.25, y: 16 },
+        {
+          opacity: 0.08,
+          y: -16,
+          scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
+        },
+      );
+      gsap.fromTo(
+        ".era-today",
+        { opacity: 0.1, scale: 0.96 },
+        {
+          opacity: 0.22,
+          scale: 1,
+          scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 20%", scrub: true },
+        },
+      );
+      gsap.fromTo(
+        ".era-line-h",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.65, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 75%" } },
+      );
+      gsap.fromTo(
+        ".era-word",
+        { yPercent: 60, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ref.current, start: "top 75%" },
+        },
+      );
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
     <section
       ref={ref}
-      id="heritage"
-      className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-maroon grain"
+      id="era"
+      className="relative flex h-[62svh] md:h-[100svh] items-center justify-center overflow-hidden bg-maroon grain"
     >
-      <span className="era-1956 absolute font-display text-[34vw] leading-none text-hollow opacity-0 select-none md:text-[26vw]">
+      <span className="era-1956 absolute font-display text-[32vw] leading-none text-hollow opacity-0 select-none md:text-[26vw]">
         1956
       </span>
-      <span className="era-today absolute font-display text-[30vw] leading-none text-hollow opacity-0 select-none md:text-[22vw]">
+      <span className="era-today absolute font-display text-[28vw] leading-none text-hollow opacity-0 select-none md:text-[22vw]">
         TODAY
       </span>
-      <div className="relative z-10 text-center">
-        <span className="era-line-h gold-hairline mx-auto mb-8 block h-px w-40 origin-center" />
-        <h2 className="overflow-hidden font-serif text-4xl font-light tracking-wide text-ivory md:text-6xl">
+      <div className="relative z-10 px-4 sm:px-8 text-center">
+        <span className="era-line-h gold-hairline mx-auto mb-6 md:mb-8 block h-px w-28 sm:w-40 origin-center" />
+        <h2 className="overflow-hidden font-serif text-[1.9rem] sm:text-4xl font-light tracking-wide text-ivory md:text-6xl">
           <span className="era-word inline-block">GENERATIONS</span>{" "}
           <span className="era-word inline-block">OF</span>{" "}
           <span className="era-word inline-block italic text-gold-brush">CRAFTSMANSHIP</span>
         </h2>
-        <span className="era-line-h gold-hairline mx-auto mt-8 block h-px w-40 origin-center" />
+        <span className="era-line-h gold-hairline mx-auto mt-6 md:mt-8 block h-px w-28 sm:w-40 origin-center" />
       </div>
     </section>
   );

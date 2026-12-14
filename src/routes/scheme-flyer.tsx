@@ -172,12 +172,12 @@ function SchemeFlyerPage() {
       <Navbar />
 
       {/* Top Controls Toolbar */}
-      <div className="sticky top-[69px] z-30 border-b border-gold/30 bg-[#FAF7F0]/95 px-4 py-3 backdrop-blur-md shadow-sm sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <div className="relative md:sticky md:top-[69px] z-30 border-b border-gold/30 bg-[#FAF7F0]/95 px-4 py-3 backdrop-blur-md shadow-sm sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <Link
               to="/scheme"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-maroon transition-all hover:bg-gold hover:text-maroon-ink"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-maroon transition-all hover:bg-gold hover:text-maroon-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Schemes</span>
@@ -185,12 +185,12 @@ function SchemeFlyerPage() {
 
             <span className="hidden h-5 w-px bg-gold/30 sm:block" />
 
-            <div className="flex items-center rounded-full border border-gold/40 bg-sandstone/40 p-1">
+            <div className="flex flex-wrap items-center rounded-2xl sm:rounded-full border border-gold/40 bg-sandstone/40 p-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("interactive")}
                 className={cn(
-                  "rounded-full px-3.5 py-1 font-sans text-xs font-semibold transition-all",
+                  "min-h-[36px] rounded-full px-3 sm:px-3.5 py-1 font-sans text-xs font-semibold transition-all",
                   activeTab === "interactive"
                     ? "bg-maroon text-ivory shadow-sm"
                     : "text-maroon hover:text-maroon-deep",
@@ -202,13 +202,13 @@ function SchemeFlyerPage() {
                 type="button"
                 onClick={() => setActiveTab("original")}
                 className={cn(
-                  "rounded-full px-3.5 py-1 font-sans text-xs font-semibold transition-all",
+                  "min-h-[36px] rounded-full px-3 sm:px-3.5 py-1 font-sans text-xs font-semibold transition-all",
                   activeTab === "original"
                     ? "bg-maroon text-ivory shadow-sm"
                     : "text-maroon hover:text-maroon-deep",
                 )}
               >
-                Original Printed Flyer View
+                Original Flyer View
               </button>
             </div>
           </div>
@@ -217,7 +217,7 @@ function SchemeFlyerPage() {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-maroon shadow-sm transition-all hover:bg-gold hover:text-maroon-ink"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/40 bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-maroon shadow-sm transition-all hover:bg-gold hover:text-maroon-ink"
             >
               <Printer className="h-3.5 w-3.5 text-gold-deep" />
               <span>Print / Save PDF</span>
@@ -586,7 +586,7 @@ function SchemeFlyerPage() {
                       value={monthlyAmount}
                       onChange={(e) => setMonthlyAmount(e.target.value)}
                       placeholder="e.g. 5000"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 min-h-[42px] w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -599,7 +599,7 @@ function SchemeFlyerPage() {
                       value={amountWords}
                       onChange={(e) => setAmountWords(e.target.value)}
                       placeholder="e.g. Five Thousand Rupees"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 min-h-[42px] w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -613,7 +613,7 @@ function SchemeFlyerPage() {
                       value={applicantName}
                       onChange={(e) => setApplicantName(e.target.value)}
                       placeholder="Full Name"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 min-h-[42px] w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -626,7 +626,7 @@ function SchemeFlyerPage() {
                       value={guardianName}
                       onChange={(e) => setGuardianName(e.target.value)}
                       placeholder="Father / Spouse Name"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 min-h-[42px] w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -639,7 +639,7 @@ function SchemeFlyerPage() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Residential address"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -653,7 +653,7 @@ function SchemeFlyerPage() {
                       value={contactNo}
                       onChange={(e) => setContactNo(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="mt-1 w-full rounded-lg border border-gold/40 bg-white px-3 py-1.5 font-sans text-xs text-maroon-ink focus:border-gold focus:outline-none"
+                      className="mt-1 min-h-[42px] w-full rounded-lg border border-gold/40 bg-white px-3 py-2 font-sans text-base sm:text-xs text-maroon-ink focus:border-gold focus:outline-none"
                     />
                   </div>
 
@@ -662,8 +662,8 @@ function SchemeFlyerPage() {
                     <label className="block font-sans text-[10px] font-semibold text-maroon-ink uppercase">
                       Scheme Tenure
                     </label>
-                    <div className="mt-1 flex gap-4 font-sans text-xs">
-                      <label className="flex items-center gap-1.5 cursor-pointer">
+                    <div className="mt-1 flex flex-wrap gap-3 sm:gap-4 font-sans text-xs">
+                      <label className="flex min-h-[36px] items-center gap-1.5 cursor-pointer">
                         <input
                           type="radio"
                           name="tenure"
@@ -674,7 +674,7 @@ function SchemeFlyerPage() {
                         />
                         <span>12 Months (1 Mo Bonus)</span>
                       </label>
-                      <label className="flex items-center gap-1.5 cursor-pointer">
+                      <label className="flex min-h-[36px] items-center gap-1.5 cursor-pointer">
                         <input
                           type="radio"
                           name="tenure"
@@ -693,8 +693,8 @@ function SchemeFlyerPage() {
                     <label className="block font-sans text-[10px] font-semibold text-maroon-ink uppercase">
                       Opt for Average Rate Option?
                     </label>
-                    <div className="mt-1 flex gap-4 font-sans text-xs">
-                      <label className="flex items-center gap-1.5 cursor-pointer">
+                    <div className="mt-1 flex flex-wrap gap-3 sm:gap-4 font-sans text-xs">
+                      <label className="flex min-h-[36px] items-center gap-1.5 cursor-pointer">
                         <input
                           type="radio"
                           name="avgRate"

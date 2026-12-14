@@ -23,7 +23,7 @@ import { fmtCurrency } from "@/components/LiveRatesTicker";
 import schemeHeroImg from "@/assets/scheme-hero.jpg";
 
 const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSd6K2pwhGzDtp8mi1LKf62fdhPM24oKl5JdOxaINvmh22DEmg/viewform";
+  "https://script.google.com/macros/s/AKfycbx8VeoEnf2ejVgoHGte0IeCdvaL-XitUIAQJiu2_m9XLO-WQmlVXZzHDBzq4Tph-laMMQ/exec";
 const SCHEME_PDF_URL = "/Lalitha_Jewellery_Advance_Purchase_Plan.pdf";
 
 export const Route = createFileRoute("/scheme")({
@@ -288,20 +288,20 @@ function SchemePage() {
 
             {/* Filter Tabs & PDF Button */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-full border border-gold/30 bg-white p-1 shadow-sm">
+              <div className="inline-flex flex-wrap rounded-2xl sm:rounded-full border border-gold/30 bg-white p-1 shadow-sm">
                 <button
                   onClick={() => setTableFilter("all")}
-                  className={`rounded-full px-3.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-3 sm:px-3.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
                     tableFilter === "all"
                       ? "bg-maroon text-ivory"
                       : "text-maroon-ink/70 hover:text-maroon"
                   }`}
                 >
-                  All (12 & 18M)
+                  All (12 &amp; 18M)
                 </button>
                 <button
                   onClick={() => setTableFilter("12")}
-                  className={`rounded-full px-3.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-3 sm:px-3.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
                     tableFilter === "12"
                       ? "bg-maroon text-ivory"
                       : "text-maroon-ink/70 hover:text-maroon"
@@ -311,7 +311,7 @@ function SchemePage() {
                 </button>
                 <button
                   onClick={() => setTableFilter("18")}
-                  className={`rounded-full px-3.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-3 sm:px-3.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
                     tableFilter === "18"
                       ? "bg-maroon text-ivory"
                       : "text-maroon-ink/70 hover:text-maroon"
@@ -323,7 +323,7 @@ function SchemePage() {
 
               <Link
                 to="/scheme-flyer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-sandstone px-4 py-1.5 font-sans text-xs font-semibold text-maroon transition-colors hover:bg-gold hover:text-maroon-ink"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/40 bg-sandstone px-4 py-1.5 font-sans text-xs font-semibold text-maroon transition-colors hover:bg-gold hover:text-maroon-ink"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Gold Scheme</span>
@@ -331,8 +331,95 @@ function SchemePage() {
             </div>
           </div>
 
-          {/* Benefit Table */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-gold/30 bg-white shadow-md">
+          {/* Mobile Plan Cards (< md) */}
+          <div className="mt-5 space-y-3 md:hidden">
+            {PLAN_BENEFIT_CHART.map((row) => (
+              <div
+                key={`mobile-${row.monthly}`}
+                className="rounded-2xl border border-gold/30 bg-white p-4 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-gold/15 pb-3">
+                  <div>
+                    <span className="font-sans text-[10px] font-semibold tracking-wider text-gold-deep uppercase">
+                      Monthly Instalment
+                    </span>
+                    <p className="font-serif text-xl font-bold text-maroon">
+                      {fmtCurrency(row.monthly)}
+                      <span className="ml-1 font-sans text-xs font-normal text-maroon-ink/60">/mo</span>
+                    </p>
+                  </div>
+                  <a
+                    href={GOOGLE_FORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold px-4 py-2 font-sans text-xs font-semibold text-maroon-ink shadow-sm active:scale-95"
+                  >
+                    <span>Apply</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+
+                <div
+                  className={`mt-3 grid gap-2.5 ${
+                    tableFilter === "all" ? "grid-cols-2" : "grid-cols-1"
+                  }`}
+                >
+                  {(tableFilter === "all" || tableFilter === "12") && (
+                    <div className="rounded-xl border border-gold/20 bg-sandstone/25 p-3">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-serif text-xs font-bold text-maroon">12 Months</span>
+                        <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 font-sans text-[9px] font-bold text-emerald-800">
+                          1 Mo Bonus
+                        </span>
+                      </div>
+                      <dl className="mt-2 space-y-1 font-sans text-xs">
+                        <div className="flex justify-between gap-1">
+                          <dt className="text-maroon-ink/65">Paid</dt>
+                          <dd className="font-medium text-maroon-ink">{fmtCurrency(row.months12.totalPaid)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-1">
+                          <dt className="text-maroon-ink/65">Bonus</dt>
+                          <dd className="font-bold text-emerald-700">+{fmtCurrency(row.months12.discount)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-1 border-t border-gold/15 pt-1">
+                          <dt className="font-semibold text-maroon">Value</dt>
+                          <dd className="font-serif font-bold text-maroon">{fmtCurrency(row.months12.redemption)}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  )}
+
+                  {(tableFilter === "all" || tableFilter === "18") && (
+                    <div className="rounded-xl border border-emerald-600/20 bg-emerald-50/40 p-3">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-serif text-xs font-bold text-maroon">18 Months</span>
+                        <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 font-sans text-[9px] font-bold text-emerald-800">
+                          2 Mos Bonus
+                        </span>
+                      </div>
+                      <dl className="mt-2 space-y-1 font-sans text-xs">
+                        <div className="flex justify-between gap-1">
+                          <dt className="text-maroon-ink/65">Paid</dt>
+                          <dd className="font-medium text-maroon-ink">{fmtCurrency(row.months18.totalPaid)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-1">
+                          <dt className="text-maroon-ink/65">Bonus</dt>
+                          <dd className="font-bold text-emerald-700">+{fmtCurrency(row.months18.discount)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-1 border-t border-emerald-600/15 pt-1">
+                          <dt className="font-semibold text-maroon">Value</dt>
+                          <dd className="font-serif font-bold text-maroon">{fmtCurrency(row.months18.redemption)}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Benefit Table */}
+          <div className="mt-6 hidden md:block overflow-hidden rounded-2xl border border-gold/30 bg-white shadow-md">
             <div className="overflow-x-auto">
               {tableFilter === "all" ? (
                 <table className="w-full min-w-[760px] text-left font-sans text-xs sm:text-sm">
@@ -370,7 +457,7 @@ function SchemePage() {
                       </th>
                       <th
                         rowSpan={2}
-                        className="px-4 py-3.5 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6 align-middle"
+                        className="px-4 py-3.5 text-center font-serif text-xs font-semibold uppercase tracking-wider sm:px-6 align-middle"
                       >
                         Start Your Savings Today
                       </th>
@@ -435,7 +522,7 @@ function SchemePage() {
                         </td>
 
                         {/* Action */}
-                        <td className="whitespace-nowrap px-4 py-3.5 text-right sm:px-6">
+                        <td className="whitespace-nowrap px-4 py-3.5 text-center sm:px-6">
                           <a
                             href={GOOGLE_FORM_URL}
                             target="_blank"
@@ -469,7 +556,7 @@ function SchemePage() {
                       <th className="px-4 py-3 font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
                         Redemption Value
                       </th>
-                      <th className="px-4 py-3 text-right font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
+                      <th className="px-4 py-3 text-center font-serif text-xs font-semibold uppercase tracking-wider sm:px-6">
                         Start Your Savings Today
                       </th>
                     </tr>
@@ -501,7 +588,7 @@ function SchemePage() {
                           <td className="px-4 py-3 font-serif text-base font-bold text-maroon sm:px-6">
                             {fmtCurrency(plan.redemption)}
                           </td>
-                          <td className="px-4 py-3 text-right sm:px-6">
+                          <td className="px-4 py-3 text-center sm:px-6">
                             <a
                               href={GOOGLE_FORM_URL}
                               target="_blank"

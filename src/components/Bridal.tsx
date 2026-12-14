@@ -90,7 +90,7 @@ export function Bridal() {
       </div>
 
       <div
-        className={`relative z-20 grid min-h-[100svh] items-center gap-10 px-8 py-24 ${
+        className={`relative z-20 grid min-h-[82svh] md:min-h-[100svh] items-center gap-8 sm:gap-10 px-5 sm:px-8 py-16 sm:py-24 ${
           showImages
             ? "grid-cols-1 md:grid-cols-2 md:px-16 lg:px-24"
             : "max-w-4xl mx-auto text-center"
@@ -99,7 +99,7 @@ export function Bridal() {
         {/* Left Copy Block */}
         <div className={`relative ${showImages ? "order-2 md:order-1" : "w-full"}`}>
           <div className="relative z-10">
-            <h2 className="font-serif text-[11vw] font-light leading-[1.02] text-ivory md:text-[4.6vw]">
+            <h2 className="font-serif text-[10vw] sm:text-[11vw] font-light leading-[1.04] text-ivory md:text-[4.6vw]">
               <span className="block overflow-hidden">
                 <span className="bridal-word inline-block">FOR&nbsp;THE</span>
               </span>
@@ -114,7 +114,7 @@ export function Bridal() {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-lg font-sans text-xs sm:text-sm md:text-base font-light leading-relaxed text-ivory/85">
+            <p className="mt-4 sm:mt-5 max-w-lg font-sans text-sm md:text-base font-light leading-relaxed text-ivory/85">
               A legacy of craftsmanship, rooted in Mysore. For generations, we have brought together timeless craftsmanship and the beauty of fine jewellery, creating pieces that mark celebrations, honour traditions, and live on as family heirlooms.
             </p>
 
@@ -129,7 +129,7 @@ export function Bridal() {
               <span>70 YEARS OF TRUST</span>
             </div>
 
-            <div className={`mt-8 ${!showImages ? "flex justify-center" : ""}`}>
+            <div className={`mt-7 sm:mt-8 ${!showImages ? "flex justify-center" : ""}`}>
               <Link to="/collections">
                 <GoldButton tone="dark">Explore All Collections</GoldButton>
               </Link>
@@ -149,7 +149,7 @@ export function Bridal() {
                 height={1600}
                 className="bridal-img aspect-[4/5] w-full object-cover"
               />
-              <span className="absolute inset-4 border border-gold/40" aria-hidden />
+              <span className="absolute inset-3 sm:inset-4 border border-gold/40" aria-hidden />
             </div>
           </div>
         )}

@@ -129,14 +129,15 @@ export function LiveRatesTicker({ className }: { className?: string }) {
             ref={scrollContainerRef}
             tabIndex={0}
             aria-label="Live precious metal prices"
-            className="no-scrollbar flex flex-1 items-center gap-6 overflow-x-auto scroll-smooth py-0.5 focus:outline-none"
+            className="no-scrollbar flex min-w-0 flex-1 items-center gap-4 sm:gap-6 overflow-x-auto scroll-smooth py-0.5 focus:outline-none"
           >
             {rateItems.map((item) => (
-              <div
+              <button
+                type="button"
                 key={item.label}
                 onClick={() => setShowModal(true)}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2 shrink-0 rounded-full px-3 py-1 transition-all duration-300 hover:bg-gold/15",
+                  "flex cursor-pointer items-center gap-2 shrink-0 rounded-full px-3 py-1.5 transition-all duration-300 hover:bg-gold/15",
                   item.highlight && "bg-gold/10 ring-1 ring-gold/30",
                 )}
               >
@@ -144,7 +145,7 @@ export function LiveRatesTicker({ className }: { className?: string }) {
                 <span className="font-serif font-semibold text-gold tracking-wide text-xs whitespace-nowrap">
                   {item.perGram}
                 </span>
-              </div>
+              </button>
             ))}
           </div>
 
@@ -181,25 +182,32 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
   const { rates } = settings;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-maroon-ink/85 p-4 backdrop-blur-md animate-in fade-in">
-      <div className="relative w-full max-w-2xl rounded-2xl border border-gold/40 bg-maroon-deep p-6 text-ivory shadow-2xl sm:p-8">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-maroon-ink/85 p-3 sm:p-4 backdrop-blur-md animate-in fade-in"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gold/40 bg-maroon-deep p-5 text-ivory shadow-2xl sm:p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 rounded-full p-2 text-ivory/60 transition-colors hover:bg-white/10 hover:text-ivory"
+          className="absolute right-3 top-3 sm:right-5 sm:top-5 flex h-10 w-10 items-center justify-center rounded-full text-ivory/70 transition-colors hover:bg-white/10 hover:text-ivory"
           aria-label="Close rate card"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold">
+        <div className="flex items-center gap-3 pr-10">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <span className="font-sans text-[10px] tracking-[0.3em] text-gold uppercase">
+            <span className="font-sans text-[10px] tracking-[0.25em] sm:tracking-[0.3em] text-gold uppercase">
               Official Price Matrix
             </span>
-            <h3 className="font-serif text-2xl font-light text-ivory">Daily Bullion Benchmark</h3>
+            <h3 className="font-serif text-xl sm:text-2xl font-light text-ivory">Daily Bullion Benchmark</h3>
           </div>
         </div>
 
@@ -209,8 +217,8 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
         </p>
 
         {/* Detailed Table */}
-        <div className="mt-6 overflow-hidden rounded-xl border border-gold/30 bg-maroon-ink/60">
-          <table className="w-full text-left font-sans text-xs">
+        <div className="mt-5 overflow-x-auto rounded-xl border border-gold/30 bg-maroon-ink/60">
+          <table className="w-full min-w-[440px] text-left font-sans text-xs">
             <thead>
               <tr className="border-b border-gold/20 bg-gold/10 text-gold font-semibold uppercase tracking-wider text-[10px]">
                 <th className="p-3">Precious Metal</th>
@@ -275,12 +283,12 @@ export function RateCardModal({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Hallmarking note */}
-        <div className="mt-5 flex items-center justify-between border-t border-gold/20 pt-4 text-[11px] text-ivory/70">
+        <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-gold/20 pt-4 text-[11px] text-ivory/70 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-gold" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />
             <span>All gold jewellery carries 6-digit HUID laser hallmarking</span>
           </div>
-          <span className="text-[10px] text-ivory/50">
+          <span className="text-[10px] text-ivory/50 shrink-0">
             Updated {formatLastUpdated(rates.lastUpdated)}
           </span>
         </div>

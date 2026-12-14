@@ -496,7 +496,7 @@ function AdminPage() {
   if (!isAuthenticated) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-maroon-ink px-4 text-ivory grain">
-        <div className="w-full max-w-md rounded-2xl border border-gold/40 bg-maroon-deep/90 p-8 shadow-2xl backdrop-blur-xl">
+        <div className="w-full max-w-md rounded-2xl border border-gold/40 bg-maroon-deep/90 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
           <div className="flex flex-col items-center text-center">
             <LogoMark tone="light" className="h-16 w-16" />
             <span className="mt-4 font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
@@ -520,8 +520,7 @@ function AdminPage() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="Enter Password"
-                  className="w-full rounded-xl border border-gold/40 bg-maroon-ink/80 px-4 py-3.5 pl-11 font-sans text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none"
-                  autoFocus
+                  className="w-full rounded-xl border border-gold/40 bg-maroon-ink/80 px-4 py-3.5 pl-11 font-sans text-base sm:text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none"
                 />
                 <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gold/60" />
               </div>
@@ -559,13 +558,13 @@ function AdminPage() {
   return (
     <div className="min-h-screen bg-ivory text-maroon-ink grain">
       {/* Top Admin Header */}
-      <header className="border-b border-gold/30 bg-maroon-ink px-6 py-4 text-ivory">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-4">
-            <LogoMark tone="light" className="h-10 w-10" />
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-lg tracking-widest text-gold uppercase">
+      <header className="border-b border-gold/30 bg-maroon-ink px-4 sm:px-6 py-3.5 sm:py-4 text-ivory">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <LogoMark tone="light" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display text-base sm:text-lg tracking-widest text-gold uppercase">
                   Lalitha Jewellery Mart Admin
                 </h1>
                 <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-sans text-[9px] font-semibold text-emerald-400">
@@ -573,23 +572,23 @@ function AdminPage() {
                 </span>
               </div>
               <p className="font-sans text-[10px] text-ivory/60">
-                Section Photo Manager & Bullion Rates Controller
+                Section Photo Manager &amp; Bullion Rates Controller
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3 shrink-0">
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-4 py-2 font-sans text-[10px] font-medium tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/40 px-4 py-2 font-sans text-[10px] font-medium tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
             >
               <span>View Site</span>
               <ExternalLink className="h-3 w-3" />
             </Link>
             <button
               onClick={() => setIsAuthenticated(false)}
-              className="rounded-full border border-ivory/20 px-4 py-2 font-sans text-[10px] text-ivory/70 transition-colors hover:border-rose-400 hover:text-rose-400"
+              className="min-h-[38px] rounded-full border border-ivory/20 px-4 py-2 font-sans text-[10px] text-ivory/70 transition-colors hover:border-rose-400 hover:text-rose-400"
             >
               Log Out
             </button>
@@ -598,43 +597,43 @@ function AdminPage() {
       </header>
 
       {/* Main Admin Body */}
-      <main className="mx-auto max-w-7xl px-6 py-10">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-10">
         {/* Navigation Tabs & Actions */}
-        <div className="flex flex-col justify-between gap-4 border-b border-gold/30 pb-6 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col justify-between gap-4 border-b border-gold/30 pb-5 sm:pb-6 lg:flex-row lg:items-center">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <button
               onClick={() => setActiveTab("sections")}
-              className={`rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+              className={`shrink-0 min-h-[40px] rounded-full px-4 sm:px-5 py-2 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                 activeTab === "sections"
                   ? "bg-maroon text-ivory shadow-md"
                   : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
               }`}
             >
-              📸 Section Photos & Media
+              📸 Section Photos &amp; Media
             </button>
             <button
               onClick={() => setActiveTab("rates")}
-              className={`rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+              className={`shrink-0 min-h-[40px] rounded-full px-4 sm:px-5 py-2 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                 activeTab === "rates"
                   ? "bg-maroon text-ivory shadow-md"
                   : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
               }`}
             >
-              🪙 Gold & Silver Rates
+              🪙 Gold &amp; Silver Rates
             </button>
             <button
               onClick={() => setActiveTab("collections")}
-              className={`rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+              className={`shrink-0 min-h-[40px] rounded-full px-4 sm:px-5 py-2 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                 activeTab === "collections"
                   ? "bg-maroon text-ivory shadow-md"
                   : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
               }`}
             >
-              🎴 Collections & Layouts
+              🎴 Collections &amp; Layouts
             </button>
             <button
               onClick={() => setActiveTab("payment")}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
+              className={`shrink-0 min-h-[40px] inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                 activeTab === "payment"
                   ? "bg-maroon text-ivory shadow-md"
                   : "border border-gold/40 bg-sandstone/50 text-maroon-ink hover:bg-sandstone"
@@ -645,7 +644,7 @@ function AdminPage() {
               ) : (
                 <Lock className="h-3.5 w-3.5 text-amber-500" />
               )}
-              <span>Payment & QR Code</span>
+              <span>Payment &amp; QR Code</span>
               {isPaymentUnlocked ? (
                 <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9px] font-bold text-emerald-300">
                   Unlocked
@@ -658,17 +657,17 @@ function AdminPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             {savedSuccess && (
-              <span className="flex items-center gap-1.5 font-sans text-xs font-semibold text-emerald-700 animate-in fade-in">
+              <span className="flex items-center justify-center gap-1.5 font-sans text-xs font-semibold text-emerald-700 animate-in fade-in">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Changes Saved & Broadcast!</span>
+                <span>Changes Saved &amp; Broadcast!</span>
               </span>
             )}
             <button
               onClick={handleSave}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-full border border-maroon bg-maroon px-7 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-ivory uppercase shadow-md transition-all hover:bg-maroon-deep hover:shadow-lg disabled:opacity-50"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-maroon bg-maroon px-7 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-ivory uppercase shadow-md transition-all hover:bg-maroon-deep hover:shadow-lg disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? "Publishing..." : "Save & Publish"}</span>
@@ -694,7 +693,7 @@ function AdminPage() {
               </div>
 
               {/* Page Filter Pill Buttons */}
-              <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-gold/30 bg-sandstone/40 p-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-gold/30 bg-sandstone/40 p-1.5">
                 {[
                   { id: "all", label: "All Pages" },
                   { id: "home", label: "Home" },
@@ -954,14 +953,14 @@ function AdminPage() {
                         }
                         onChange={(e) => handleSingleGoldChange(Number(e.target.value), goldBasis)}
                         placeholder="e.g. 8150"
-                        className="w-full rounded-2xl border-2 border-gold/60 bg-white py-4 pl-11 pr-24 font-serif text-3xl font-semibold tracking-wide text-maroon focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/20 shadow-inner"
+                        className="w-full rounded-2xl border-2 border-gold/60 bg-white py-3.5 sm:py-4 pl-10 sm:pl-11 pr-20 sm:pr-24 font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-maroon focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/20 shadow-inner"
                       />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg bg-sandstone px-2.5 py-1 font-sans text-xs font-semibold text-maroon-ink">
+                      <span className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 rounded-lg bg-sandstone px-2 sm:px-2.5 py-1 font-sans text-[11px] sm:text-xs font-semibold text-maroon-ink">
                         / 1 Gram
                       </span>
                     </div>
 
-                    <p className="mt-2 font-sans text-[11px] text-maroon-ink/70 flex items-center justify-between">
+                    <p className="mt-2 font-sans text-[11px] text-maroon-ink/70 flex flex-wrap items-center justify-between gap-1">
                       <span>
                         Entering {goldBasis === "22k" ? "22K Hallmark standard rate" : "24K 99.9% pure rate"}
                       </span>
@@ -1001,14 +1000,14 @@ function AdminPage() {
                         value={formData.rates.silver999.ratePerGram || ""}
                         onChange={(e) => handleSingleSilverChange(Number(e.target.value))}
                         placeholder="e.g. 104"
-                        className="w-full rounded-2xl border-2 border-slate-300 bg-white py-4 pl-11 pr-24 font-serif text-3xl font-semibold tracking-wide text-maroon focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/20 shadow-inner"
+                        className="w-full rounded-2xl border-2 border-slate-300 bg-white py-3.5 sm:py-4 pl-10 sm:pl-11 pr-20 sm:pr-24 font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-maroon focus:border-gold-deep focus:outline-none focus:ring-4 focus:ring-gold/20 shadow-inner"
                       />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg bg-sandstone px-2.5 py-1 font-sans text-xs font-semibold text-maroon-ink">
+                      <span className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 rounded-lg bg-sandstone px-2 sm:px-2.5 py-1 font-sans text-[11px] sm:text-xs font-semibold text-maroon-ink">
                         / 1 Gram
                       </span>
                     </div>
 
-                    <p className="mt-2 font-sans text-[11px] text-maroon-ink/70 flex items-center justify-between">
+                    <p className="mt-2 font-sans text-[11px] text-maroon-ink/70 flex flex-wrap items-center justify-between gap-1">
                       <span>99.9% Fine Silver Bar Standard</span>
                       <span className="font-semibold text-slate-700">
                         ≈ ₹{(formData.rates.silver999.ratePerKg || formData.rates.silver999.ratePerGram * 1000).toLocaleString("en-IN")} / 1 Kg
@@ -1020,7 +1019,7 @@ function AdminPage() {
             </div>
 
             {/* Live Synced Bullion Rates Matrix Preview */}
-            <div className="rounded-3xl border border-gold/30 bg-white/90 p-8 shadow-sm">
+            <div className="rounded-3xl border border-gold/30 bg-white/90 p-5 sm:p-8 shadow-sm">
               <div className="flex flex-col justify-between gap-2 border-b border-gold/20 pb-4 sm:flex-row sm:items-center">
                 <div>
                   <span className="font-sans text-[10px] font-bold text-gold-deep uppercase tracking-widest">
@@ -1392,7 +1391,7 @@ function AdminPage() {
                     }
                   }}
                 >
-                  <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border-2 border-gold/70 bg-ivory p-6 text-maroon-ink shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
+                  <div className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border-2 border-gold/70 bg-ivory p-4 text-maroon-ink shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
                     <div className="flex items-center justify-between border-b border-gold/30 pb-4">
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sandstone">
@@ -1721,21 +1720,21 @@ function AdminPage() {
                         </div>
                       </div>
 
-                      <div className="flex justify-end gap-3 border-t border-gold/20 pt-4">
+                      <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 border-t border-gold/20 pt-4">
                         <button
                           type="button"
                           onClick={() => {
                             setIsAddingLayout(false);
                             setEditingLayoutId(null);
                           }}
-                          className="rounded-full border border-gold/40 px-6 py-2.5 font-sans text-xs font-semibold text-maroon-ink hover:bg-sandstone"
+                          className="min-h-[44px] rounded-full border border-gold/40 px-6 py-2.5 font-sans text-xs font-semibold text-maroon-ink hover:bg-sandstone"
                         >
                           Cancel
                         </button>
                         <button
                           type="button"
                           onClick={handleSaveLayout}
-                          className="rounded-full border border-maroon bg-maroon px-8 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase shadow hover:bg-maroon-deep"
+                          className="min-h-[44px] rounded-full border border-maroon bg-maroon px-8 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase shadow hover:bg-maroon-deep"
                         >
                           {editingLayoutId ? "Update Layout" : "Add Layout to Collections"}
                         </button>

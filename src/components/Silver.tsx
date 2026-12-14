@@ -78,28 +78,28 @@ export function Silver() {
 
   return (
     <section ref={ref} id="silver" className="relative overflow-hidden bg-sandstone grain">
-      <div className="mx-auto max-w-[1500px] px-8 py-28 md:px-16 md:py-40">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 py-16 sm:py-28 md:px-16 md:py-40">
         {showImages ? (
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-12">
             <div className="md:col-span-4 md:pt-24">
-              <span className="silver-reveal block font-sans text-[10px] tracking-[0.5em] text-gold-deep uppercase">
+              <span className="silver-reveal block font-sans text-[10px] tracking-[0.4em] sm:tracking-[0.5em] text-gold-deep uppercase">
                 The Silver Room
               </span>
-              <h2 className="silver-reveal mt-6 font-serif text-5xl font-light leading-[1.05] text-maroon-ink md:text-6xl">
+              <h2 className="silver-reveal mt-4 sm:mt-6 font-serif text-4xl sm:text-5xl font-light leading-[1.05] text-maroon-ink md:text-6xl">
                 Silver,
                 <br />
                 <span className="italic text-gold-brush">Softly.</span>
               </h2>
-              <p className="silver-reveal mt-8 max-w-xs font-sans text-sm font-light leading-relaxed tracking-wide text-maroon-ink/70">
+              <p className="silver-reveal mt-5 sm:mt-8 max-w-xs font-sans text-sm font-light leading-relaxed tracking-wide text-maroon-ink/70">
                 A quieter craft — oxidised silver jewellery and hand-engraved articles, cooled in
                 the same ateliers that fire our gold.
               </p>
-              <span className="silver-reveal gold-hairline mt-10 block h-px w-24" />
-              <div className="silver-reveal mt-10 space-y-4">
+              <span className="silver-reveal gold-hairline mt-7 sm:mt-10 block h-px w-24" />
+              <div className="silver-reveal mt-7 sm:mt-10 space-y-2 sm:space-y-4">
                 <Link
                   to="/collections"
                   data-cursor="view"
-                  className="group flex items-center gap-4 font-sans text-[11px] font-medium tracking-[0.3em] text-maroon uppercase"
+                  className="group flex min-h-[40px] items-center gap-4 py-1 font-sans text-[11px] font-medium tracking-[0.25em] sm:tracking-[0.3em] text-maroon uppercase"
                 >
                   <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />
                   Oxidised Silver Jewellery
@@ -107,7 +107,7 @@ export function Silver() {
                 <Link
                   to="/collections"
                   data-cursor="view"
-                  className="group flex items-center gap-4 font-sans text-[11px] font-medium tracking-[0.3em] text-maroon uppercase"
+                  className="group flex min-h-[40px] items-center gap-4 py-1 font-sans text-[11px] font-medium tracking-[0.25em] sm:tracking-[0.3em] text-maroon uppercase"
                 >
                   <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />
                   Engraved Silver Articles
@@ -157,7 +157,7 @@ export function Silver() {
             <span className="silver-reveal block font-sans text-[10px] tracking-[0.5em] text-gold-deep uppercase">
               The Silver Room · Since 1956
             </span>
-            <h2 className="silver-reveal mt-4 font-serif text-5xl font-light text-maroon-ink md:text-6xl">
+            <h2 className="silver-reveal mt-4 font-serif text-3xl sm:text-5xl font-light text-maroon-ink md:text-6xl">
               Hand-Engraved <span className="italic text-gold-brush">Sterling Silver</span>
             </h2>
             <p className="silver-reveal mt-4 max-w-xl mx-auto font-sans text-sm font-light text-maroon-ink/75">

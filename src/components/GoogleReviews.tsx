@@ -130,7 +130,7 @@ function GoogleIcon() {
 
 function ReviewCard({ item }: { item: GoogleReviewItem }) {
   return (
-    <div className="group relative w-[320px] sm:w-[380px] md:w-[420px] flex-shrink-0 rounded-2xl border border-gold/25 bg-ivory p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_12px_32px_rgba(201,162,39,0.15)] select-none">
+    <div className="group relative w-[280px] sm:w-[360px] md:w-[420px] flex-shrink-0 rounded-2xl border border-gold/25 bg-ivory p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_12px_32px_rgba(201,162,39,0.15)] select-none">
       {/* Top Meta: Google Logo & Rating */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -162,12 +162,12 @@ function ReviewCard({ item }: { item: GoogleReviewItem }) {
       </div>
 
       {/* 5 Stars Rating */}
-      <div className="mt-3 flex items-center gap-1">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {[...Array(item.rating)].map((_, i) => (
           <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
         ))}
         {item.badge && (
-          <span className="ml-2 rounded-full bg-gold/15 px-2.5 py-0.5 font-sans text-[10px] font-semibold text-gold-deep">
+          <span className="sm:ml-1.5 rounded-full bg-gold/15 px-2.5 py-0.5 font-sans text-[10px] font-semibold text-gold-deep">
             {item.badge}
           </span>
         )}
@@ -190,7 +190,7 @@ export function GoogleReviews() {
   const row2Items = [...REVIEWS_ROW_2, ...REVIEWS_ROW_2, ...REVIEWS_ROW_2, ...REVIEWS_ROW_2];
 
   return (
-    <section className="relative overflow-hidden bg-sandstone/30 py-20 md:py-28 text-maroon-ink border-t border-gold/20">
+    <section className="relative overflow-hidden bg-sandstone/30 py-16 md:py-28 text-maroon-ink border-t border-gold/20">
       {/* Background radial highlight */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full opacity-25 blur-[140px]"
@@ -203,14 +203,14 @@ export function GoogleReviews() {
         {/* Section Header */}
         <div className="text-center">
           {/* Trust Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ivory px-4 py-1.5 shadow-sm">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/40 bg-ivory px-3.5 sm:px-4 py-1.5 shadow-sm">
             <GoogleIcon />
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <span className="font-sans text-xs font-semibold text-maroon-ink">
+            <span className="font-sans text-[11px] sm:text-xs font-semibold text-maroon-ink">
               4.9 / 5.0 Rating · 2,850+ Google Reviews
             </span>
           </div>
@@ -242,18 +242,18 @@ export function GoogleReviews() {
         </div>
 
         {/* Soft Left & Right Fade Masks for Smooth Infinite Aesthetic */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-sandstone/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-sandstone/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-32 bg-gradient-to-r from-sandstone/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-32 bg-gradient-to-l from-sandstone/80 to-transparent z-10" />
       </div>
 
       {/* Bottom Action Footer & Trust Hallmark */}
-      <div className="relative mt-12 flex flex-col items-center justify-center gap-5 text-center md:mt-16">
+      <div className="relative mt-10 sm:mt-12 flex flex-col items-center justify-center gap-4 sm:gap-5 px-4 text-center md:mt-16">
         <div className="inline-flex flex-wrap items-center justify-center gap-4">
           <a
             href="https://maps.app.goo.gl/CJoKR429aWZTEHbY9"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ivory px-6 py-2.5 font-sans text-xs font-semibold text-maroon-ink shadow-sm transition-all duration-300 hover:bg-gold/15 hover:border-gold hover:shadow-md sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/40 bg-ivory px-5 sm:px-6 py-2.5 font-sans text-xs font-semibold text-maroon-ink shadow-sm transition-all duration-300 hover:bg-gold/15 hover:border-gold hover:shadow-md sm:text-sm"
           >
             <GoogleIcon />
             <span>Read All 2,850+ Google Reviews</span>
@@ -262,7 +262,7 @@ export function GoogleReviews() {
         </div>
 
         {/* 100% BIS HUID Hallmarked */}
-        <div className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-medium tracking-wide text-maroon-ink/80 bg-ivory/80 border border-gold/30 rounded-full px-5 py-2 shadow-xs">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 font-sans text-[11px] sm:text-sm font-medium tracking-wide text-maroon-ink/80 bg-ivory/80 border border-gold/30 rounded-full px-4 sm:px-5 py-2 shadow-xs">
           <ShieldCheck className="h-4 w-4 text-gold-deep shrink-0" />
           <span>100% BIS HUID Hallmarked · Government Certified Purity</span>
         </div>

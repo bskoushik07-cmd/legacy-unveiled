@@ -6,6 +6,8 @@ import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SearchModal } from "./SearchModal";
+import { RateCardModal } from "./LiveRatesTicker";
+import { startScroll, stopScroll } from "@/lib/smooth-scroll";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 
 const LINKS = [
@@ -21,7 +23,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [ratesModalOpen, setRatesModalOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+  const wasOpenRef = useRef(false);
 
   const { settings } = useStoreSettings();
   const gold22kRate = settings?.rates?.gold22k?.ratePerGram || 6780;
@@ -62,6 +66,17 @@ export function Navbar() {
     setOpen(false);
   }, [currentPath]);
 
+  // Lock background scroll while mobile navigation drawer is open
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      stopScroll();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      startScroll();
+    }
+  }, [open]);
+
   return (
     <>
       <header
@@ -69,28 +84,28 @@ export function Navbar() {
         role="banner"
         className={cn(
           "sticky top-0 left-0 right-0 z-40 w-full transition-all duration-300",
-          "bg-maroon-deep/95 backdrop-blur-md border-b border-gold/30 shadow-md py-3",
+          "bg-maroon-deep/95 backdrop-blur-md border-b border-gold/30 shadow-md pt-2.5 pb-0 md:py-3",
         )}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3.5 pb-2.5 md:pb-0 sm:px-6 lg:px-8 xl:px-12">
           {/* Left Group: Logo + Aesthetic Live Gold & Silver Price Badge */}
-          <div className="flex items-center gap-3 sm:gap-4 lg:gap-4 xl:gap-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-4 lg:gap-4 xl:gap-6">
             <Link
               to="/"
               aria-label="Lalitha Jewellery Mart — Return to Homepage"
-              className="group flex items-center gap-2.5 sm:gap-3 transition-opacity duration-300 hover:opacity-85 shrink-0"
+              className="group flex min-w-0 items-center gap-2 sm:gap-3 transition-opacity duration-300 hover:opacity-85 shrink-0"
             >
-              <LogoMark tone="light" className="h-10 w-10 md:h-11 md:w-11 shrink-0" />
-              <div className="flex items-center gap-2 sm:gap-2.5">
+              <LogoMark tone="light" className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0" />
+              <div className="flex items-center gap-1.5 sm:gap-2.5">
                 <div className="flex flex-col">
-                  <span className="font-display text-lg tracking-[0.3em] uppercase leading-tight transition-colors duration-500 md:text-xl text-ivory whitespace-nowrap">
+                  <span className="font-display text-base sm:text-lg tracking-[0.22em] sm:tracking-[0.3em] uppercase leading-tight transition-colors duration-500 md:text-xl text-ivory whitespace-nowrap">
                     Lalitha
                   </span>
-                  <span className="font-display text-[9.5px] tracking-[0.28em] uppercase leading-tight transition-colors duration-500 md:text-[11px] text-ivory whitespace-nowrap">
+                  <span className="font-display text-[8.5px] sm:text-[9.5px] tracking-[0.2em] sm:tracking-[0.28em] uppercase leading-tight transition-colors duration-500 md:text-[11px] text-ivory whitespace-nowrap">
                     Jewellery Mart
                   </span>
                 </div>
-                <span className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center sm:gap-1 lg:gap-0 xl:gap-1 border-l border-gold/30 pl-2 sm:pl-2.5 font-display text-[7px] leading-tight tracking-[0.28em] uppercase text-gold/90 md:text-[8px] xl:text-[8.5px] xl:tracking-[0.32em] whitespace-nowrap">
+                <span className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center sm:gap-1 lg:gap-0 xl:gap-1 border-l border-gold/30 pl-1.5 sm:pl-2.5 font-display text-[6.5px] sm:text-[7px] font-bold leading-tight tracking-[0.2em] sm:tracking-[0.28em] uppercase text-gold md:text-[8px] xl:text-[8.5px] xl:tracking-[0.32em] whitespace-nowrap">
                   <span>Since</span>
                   <span>1956</span>
                 </span>
@@ -101,29 +116,34 @@ export function Navbar() {
             <span className="hidden md:block h-7 w-px bg-gold/25 shrink-0" />
 
             {/* Aesthetic Minimalist Gold & Silver Price Display */}
-            <div className="hidden md:flex items-center gap-3 xl:gap-4 text-xs tracking-wider select-none shrink-0">
+            <button
+              type="button"
+              onClick={() => setRatesModalOpen(true)}
+              aria-label="View full daily gold and silver bullion rate card"
+              className="hidden md:flex items-center gap-3 xl:gap-4 text-xs tracking-wider select-none shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
+            >
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
+                <span className="text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
                   Gold 22K
                 </span>
-                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
+                <span className="font-serif text-sm font-bold text-ivory drop-shadow-sm">
                   {fmtRate(gold22kRate)}
-                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
+                  <span className="font-sans text-[9.5px] font-semibold text-ivory/75 ml-0.5">/g</span>
                 </span>
               </div>
 
               <span className="h-3 w-px bg-gold/20" />
 
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-medium tracking-[0.2em] text-gold/90 uppercase">
+                <span className="text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
                   Silver
                 </span>
-                <span className="font-serif text-sm font-light text-ivory drop-shadow-sm">
+                <span className="font-serif text-sm font-bold text-ivory drop-shadow-sm">
                   {fmtRate(silverRate)}
-                  <span className="font-sans text-[9.5px] text-ivory/60 ml-0.5">/g</span>
+                  <span className="font-sans text-[9.5px] font-semibold text-ivory/75 ml-0.5">/g</span>
                 </span>
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Right Group: Nav Buttons + Search & Admin Icons */}
@@ -177,47 +197,92 @@ export function Navbar() {
             </nav>
 
             {/* Search Icon & Mobile Hamburger */}
-            <div className="flex items-center gap-3 md:gap-4">
+            <div className="flex items-center gap-1 sm:gap-3 md:gap-4 shrink-0">
               <Magnetic strength={0.25}>
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   aria-label="Search Collections & Schemes (Ctrl+K)"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold focus:outline-none cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-ivory transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-gold focus:outline-none cursor-pointer"
                 >
-                  <Search className="h-[18px] w-[18px]" strokeWidth={1.3} />
+                  <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
                 </button>
               </Magnetic>
 
               <button
+                type="button"
                 aria-label="Open menu"
+                aria-expanded={open}
                 onClick={() => setOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-ivory lg:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-ivory lg:hidden active:bg-white/10"
               >
-                <Menu className="h-6 w-6" strokeWidth={1.3} />
+                <Menu className="h-6 w-6" strokeWidth={1.4} />
               </button>
             </div>
           </div>
         </div>
+
+        {/* Slim Mobile Live Bullion Rate Strip */}
+        <button
+          type="button"
+          onClick={() => setRatesModalOpen(true)}
+          aria-label="Today's Live Gold and Silver Rates — Tap for full rate card"
+          className="flex md:hidden w-full items-center justify-between border-t border-gold/15 bg-maroon-ink/40 px-3.5 py-1.5 text-left active:bg-white/5 transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
+              <span className="font-sans text-[9px] font-bold tracking-[0.18em] text-gold uppercase">
+                22K Gold
+              </span>
+              <span className="font-serif text-xs font-bold text-ivory">
+                {fmtRate(gold22kRate)}
+                <span className="font-sans text-[8.5px] font-semibold text-ivory/75">/g</span>
+              </span>
+            </span>
+            <span className="h-2.5 w-px bg-gold/25 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <span className="font-sans text-[9px] font-bold tracking-[0.18em] text-gold uppercase">
+                Silver
+              </span>
+              <span className="font-serif text-xs font-bold text-ivory">
+                {fmtRate(silverRate)}
+                <span className="font-sans text-[8.5px] font-semibold text-ivory/75">/g</span>
+              </span>
+            </span>
+          </div>
+          <span className="font-sans text-[9px] font-medium tracking-[0.16em] text-gold/90 uppercase shrink-0">
+            Rates ›
+          </span>
+        </button>
       </header>
 
       {/* Mobile full-screen menu */}
       <div
+        aria-hidden={!open}
         className={cn(
-          "pointer-events-auto fixed inset-0 z-[95] flex flex-col bg-maroon-deep transition-all duration-700 ease-[cubic-bezier(0.65,0,0.2,1)] lg:hidden",
+          "pointer-events-auto fixed inset-0 z-[95] flex flex-col overflow-y-auto overscroll-contain bg-maroon-deep transition-all duration-500 ease-[cubic-bezier(0.65,0,0.2,1)] lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
-        <div className="flex items-center justify-between px-6 py-5">
-          <Link to="/" onClick={() => setOpen(false)}>
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4">
+          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
             <LogoMark tone="light" className="h-10 w-10" />
+            <span className="font-display text-xs tracking-[0.25em] text-gold uppercase">
+              Since 1956
+            </span>
           </Link>
-          <button aria-label="Close menu" onClick={() => setOpen(false)} className="text-ivory">
-            <X className="h-7 w-7" strokeWidth={1} />
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-ivory hover:bg-white/10"
+          >
+            <X className="h-7 w-7" strokeWidth={1.2} />
           </button>
         </div>
 
-        <nav className="flex flex-1 flex-col items-center justify-center gap-6">
+        <nav className="flex flex-1 flex-col items-center justify-center gap-4 sm:gap-6 px-5 py-6">
           {LINKS.map((l, i) => {
             const isActive = l.to === "/" ? currentPath === "/" : currentPath.startsWith(l.to);
 
@@ -226,11 +291,11 @@ export function Navbar() {
                 key={l.label}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                style={{ transitionDelay: open ? `${i * 50}ms` : "0ms" }}
+                style={{ transitionDelay: open ? `${i * 45}ms` : "0ms" }}
                 className={cn(
-                  "group relative font-serif text-3xl md:text-4xl transition-all duration-500",
+                  "group relative py-1 font-serif text-2xl sm:text-3xl md:text-4xl transition-all duration-500",
                   open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-                  isActive ? "text-gold font-normal" : "text-ivory/80 hover:text-gold",
+                  isActive ? "text-gold font-normal" : "text-ivory/85 hover:text-gold",
                 )}
               >
                 <span>{l.label}</span>
@@ -243,7 +308,7 @@ export function Navbar() {
               setOpen(false);
               setSearchOpen(true);
             }}
-            className="flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
+            className="mt-2 flex min-h-[44px] items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-ivory uppercase transition-colors hover:bg-gold hover:text-maroon-ink"
           >
             <Search className="h-4 w-4 text-gold" />
             <span>Search Jewellery &amp; Schemes</span>
@@ -253,19 +318,20 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-105"
+            className="flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-105"
           >
             <WhatsAppIcon className="h-4 w-4 text-white" />
             <span>Chat on WhatsApp · 8884448400</span>
           </a>
           <span className="gold-hairline mt-2 h-px w-24" />
-          <span className="font-sans text-[10px] tracking-[0.5em] text-ivory/60 uppercase">
+          <span className="font-sans text-[10px] tracking-[0.4em] text-ivory/60 uppercase text-center">
             House of Lalitha Jewellery Mart
           </span>
         </nav>
       </div>
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      {ratesModalOpen && <RateCardModal onClose={() => setRatesModalOpen(false)} />}
     </>
   );
 }

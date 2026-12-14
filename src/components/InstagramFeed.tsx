@@ -89,7 +89,7 @@ export function InstagramFeed() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#FAF7F2] py-20 md:py-28 text-maroon-ink">
+    <section className="relative w-full overflow-hidden bg-[#FAF7F2] py-16 md:py-28 text-maroon-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header - Brand Typography & Palette */}
         <div className="text-center">
@@ -109,7 +109,12 @@ export function InstagramFeed() {
         </div>
 
         {/* Carousel Container with Desktop Arrow Navigation */}
-        <div className="relative mt-12 md:mt-16">
+        <div className="relative mt-10 md:mt-16">
+          {hasPosts && !isLoading && (
+            <p className="md:hidden mb-3 text-center font-sans text-[10px] font-semibold tracking-[0.22em] text-gold-deep uppercase">
+              ← Swipe posts to explore →
+            </p>
+          )}
           {/* Left Navigation Arrow */}
           {hasPosts && (
             <button

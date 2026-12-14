@@ -99,11 +99,11 @@ export function Hero({ active }: { active: boolean }) {
       <div className="hero-dim absolute inset-0 bg-maroon-ink opacity-0" />
 
       {/* Copy */}
-      <div className="hero-copy relative z-10 flex h-full flex-col items-center justify-end pb-[14vh] text-center px-4">
-        <p className="hero-fade mb-5 font-sans text-[10px] font-semibold tracking-[0.6em] text-gold uppercase opacity-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+      <div className="hero-copy relative z-10 flex h-full flex-col items-center justify-end pb-24 sm:pb-28 md:pb-[14vh] text-center px-4">
+        <p className="hero-fade mb-3 sm:mb-5 font-sans text-[10px] font-semibold tracking-[0.28em] sm:tracking-[0.6em] text-gold uppercase opacity-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
           The House of Legacy · Since 1956
         </p>
-        <h1 className="overflow-hidden font-serif text-[13vw] leading-[0.95] font-light text-ivory md:text-[7.5vw] drop-shadow-[0_4px_35px_rgba(0,0,0,0.95)]">
+        <h1 className="overflow-hidden font-serif text-[10.5vw] sm:text-[11.5vw] leading-[0.98] font-light text-ivory md:text-[7.5vw] drop-shadow-[0_4px_35px_rgba(0,0,0,0.95)]">
           <span className="block overflow-hidden">
             <span className="hero-word inline-block">CRAFTED</span>{" "}
             <span className="hero-word inline-block">THROUGH</span>
@@ -112,7 +112,7 @@ export function Hero({ active }: { active: boolean }) {
             <span className="hero-word inline-block italic text-gold-brush">GENERATIONS</span>
           </span>
         </h1>
-        <div className="hero-fade mt-8 opacity-0 flex items-center justify-center">
+        <div className="hero-fade mt-6 sm:mt-8 opacity-0 flex items-center justify-center">
           <Link to="/collections">
             <GoldButton tone="dark">Explore Collections</GoldButton>
           </Link>
@@ -120,13 +120,13 @@ export function Hero({ active }: { active: boolean }) {
       </div>
 
       {/* Scroll hint */}
-      <div className="hero-fade absolute bottom-8 left-1/2 z-10 -translate-x-1/2 opacity-0">
-        <div className="flex flex-col items-center gap-3">
-          <span className="font-sans text-[9px] tracking-[0.5em] text-ivory/50 uppercase">
+      <div className="hero-fade absolute bottom-4 sm:bottom-8 left-1/2 z-10 -translate-x-1/2 opacity-0">
+        <div className="flex flex-col items-center gap-2 sm:gap-3">
+          <span className="font-sans text-[9px] tracking-[0.4em] sm:tracking-[0.5em] text-ivory/50 uppercase">
             Scroll
           </span>
           <span
-            className="gold-hairline block h-12 w-px origin-top animate-pulse"
+            className="gold-hairline block h-7 sm:h-12 w-px origin-top animate-pulse"
             style={{ background: "linear-gradient(180deg, var(--gold), transparent)" }}
           />
         </div>

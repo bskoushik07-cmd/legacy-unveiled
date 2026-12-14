@@ -14,6 +14,7 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { Finale } from "@/components/Finale";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { EnquiryPopupModal } from "@/components/EnquiryPopupModal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,10 +39,25 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [introDone, setIntroDone] = useState(false);
+  const [showEnquiryPopup, setShowEnquiryPopup] = useState(false);
 
   useEffect(() => {
     initSmoothScroll();
   }, []);
+
+  useEffect(() => {
+    if (!introDone) return;
+    try {
+      if (sessionStorage.getItem("ljm_enquiry_popup_seen")) return;
+      const timer = window.setTimeout(() => {
+        setShowEnquiryPopup(true);
+        sessionStorage.setItem("ljm_enquiry_popup_seen", "1");
+      }, 450);
+      return () => window.clearTimeout(timer);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [introDone]);
 
   return (
     <div className="bg-ivory">
@@ -60,6 +76,7 @@ function Index() {
       </main>
       <Footer />
       <WhatsAppButton />
+      {showEnquiryPopup && <EnquiryPopupModal onClose={() => setShowEnquiryPopup(false)} />}
     </div>
   );
 }

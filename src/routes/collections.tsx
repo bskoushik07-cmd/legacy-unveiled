@@ -9,7 +9,7 @@ import { Collections } from "@/components/Collections";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { GoldButton } from "@/components/Magnetic";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Instagram } from "lucide-react";
 
 import collectionsHeroImg from "@/assets/collections-hero.jpg";
 
@@ -54,6 +54,24 @@ function CollectionsPage() {
           imageOpacity="opacity-100"
         />
 
+        {/* Instagram Follow Strip at the start of Collections */}
+        <div className="border-y border-gold/25 bg-sandstone/60 px-4 py-3.5 text-center sm:px-6">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+            <span className="font-sans text-xs text-maroon-ink/80">
+              Daily new arrivals &amp; bespoke pieces —
+            </span>
+            <a
+              href="https://www.instagram.com/lalithajewellerymart/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-gold/50 bg-maroon px-4 py-1.5 font-sans text-[11px] font-semibold tracking-wider text-gold uppercase shadow-sm transition-all hover:bg-maroon-deep hover:text-ivory"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              <span>Follow us on Instagram</span>
+            </a>
+          </div>
+        </div>
+
         {/* Fullscreen Interactive Pinned Swipe / Scroll Showcase for all 10 Collections */}
         <Collections />
 
@@ -61,7 +79,7 @@ function CollectionsPage() {
         <section className="relative overflow-hidden bg-maroon-deep py-20 text-ivory grain">
           <div className="mx-auto max-w-[1200px] px-6 text-center">
             <span className="font-sans text-[10px] font-semibold tracking-[0.4em] text-gold uppercase">
-              ✦ Personalized Atelier Service
+              ✦ PERSONALISED JEWELLERY SERVICE ✦
             </span>
             <h2 className="mt-4 font-serif text-3xl font-light text-ivory sm:text-5xl">
               Looking for a <span className="italic text-gold-brush">Custom Masterpiece?</span>

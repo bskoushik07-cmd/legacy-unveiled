@@ -333,15 +333,15 @@ export function SearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Search Lalitha Jewellery Mart"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-maroon-deep/80 px-4 pt-16 backdrop-blur-md transition-all duration-300 sm:pt-24"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-maroon-deep/80 px-3 pt-4 sm:px-4 sm:pt-20 backdrop-blur-md transition-all duration-300"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-gold/50 bg-[#FDFBF7] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all animate-in fade-in zoom-in-95 duration-200"
+        className="relative flex max-h-[82dvh] sm:max-h-[80dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-gold/50 bg-[#FDFBF7] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Input Bar */}
-        <div className="flex items-center gap-3 border-b border-gold/30 bg-sandstone/30 px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-2.5 sm:gap-3 border-b border-gold/30 bg-sandstone/30 px-4 py-3 sm:px-6 sm:py-4">
           <Search className="h-5 w-5 shrink-0 text-gold-deep" />
           <input
             ref={inputRef}
@@ -351,8 +351,8 @@ export function SearchModal({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search jewellery, collections, schemes, gold rates, payments..."
-            className="w-full bg-transparent font-serif text-base text-maroon-ink placeholder:font-sans placeholder:text-sm placeholder:text-maroon-ink/45 focus:outline-none sm:text-lg"
+            placeholder="Search jewellery, schemes, rates..."
+            className="w-full min-w-0 bg-transparent font-serif text-base text-maroon-ink placeholder:font-sans placeholder:text-sm placeholder:text-maroon-ink/45 focus:outline-none sm:text-lg"
           />
           {query && (
             <button
@@ -361,7 +361,7 @@ export function SearchModal({
                 setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
-              className="rounded-full p-1 text-maroon-ink/50 transition-colors hover:bg-sandstone hover:text-maroon-ink"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-maroon-ink/50 transition-colors hover:bg-sandstone hover:text-maroon-ink"
               aria-label="Clear search query"
             >
               <X className="h-4 w-4" />
@@ -369,16 +369,17 @@ export function SearchModal({
           )}
           <button
             onClick={onClose}
-            className="rounded-full border border-gold/30 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-maroon-ink/70 transition-colors hover:border-gold hover:text-maroon"
+            className="flex h-9 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-white px-3 font-mono text-[10px] font-semibold text-maroon-ink/70 transition-colors hover:border-gold hover:text-maroon"
             aria-label="Close search"
           >
-            ESC
+            <span className="hidden sm:inline">ESC</span>
+            <X className="h-4 w-4 sm:hidden" />
           </button>
         </div>
 
-        {/* Quick Suggestion Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-gold/15 bg-white px-5 py-2.5 sm:px-6">
-          <span className="font-sans text-[10px] font-semibold tracking-wider text-maroon-ink/50 uppercase">
+        {/* Quick Suggestion Pills — horizontal single-row swipe on phones */}
+        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-gold/15 bg-white px-4 py-2.5 sm:flex-wrap sm:px-6">
+          <span className="shrink-0 font-sans text-[10px] font-semibold tracking-wider text-maroon-ink/50 uppercase">
             Quick:
           </span>
           {quickPills.map((pill) => (
@@ -389,7 +390,7 @@ export function SearchModal({
                 setSelectedIndex(0);
               }}
               className={cn(
-                "rounded-full border border-gold/25 px-2.5 py-0.5 font-sans text-[11px] font-medium transition-all",
+                "shrink-0 rounded-full border border-gold/25 px-3 py-1 font-sans text-[11px] font-medium transition-all",
                 query.toLowerCase() === pill.toLowerCase()
                   ? "border-gold bg-gold text-maroon-ink font-semibold"
                   : "bg-sandstone/30 text-maroon-ink/80 hover:border-gold/50 hover:bg-sandstone",

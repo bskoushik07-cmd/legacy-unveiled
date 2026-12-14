@@ -53,8 +53,8 @@ function PaymentPage() {
 
   const verificationNumber =
     payment.whatsappNumber &&
-    payment.whatsappNumber !== "918884448400" &&
-    payment.whatsappNumber !== "8884448400"
+      payment.whatsappNumber !== "918884448400" &&
+      payment.whatsappNumber !== "8884448400"
       ? payment.whatsappNumber.replace(/\D/g, "").replace(/^91/, "")
       : "8197799994";
   const whatsappNum = `91${verificationNumber}`;
@@ -63,13 +63,13 @@ function PaymentPage() {
     e.preventDefault();
     const text = encodeURIComponent(
       `✦ *LALITHA JEWELLERY MART — PAYMENT / ADVANCE PURCHASE PLAN VERIFICATION*\n\n` +
-        `• *Member / Customer Name:* ${customerName || "Valued Customer"}\n` +
-        (orderSchemeNumber ? `• *Order / Scheme Number:* ${orderSchemeNumber}\n` : "") +
-        `• *Plan / Purpose:* ${paymentPurpose}\n` +
-        `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
-        `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
-        `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
-        `Kindly verify my payment and issue the official confirmation. Thank you.`,
+      `• *Member / Customer Name:* ${customerName || "Valued Customer"}\n` +
+      (orderSchemeNumber ? `• *Order / Scheme Number:* ${orderSchemeNumber}\n` : "") +
+      `• *Plan / Purpose:* ${paymentPurpose}\n` +
+      `• *Amount Paid:* ₹${paymentAmount || "—"}\n` +
+      `• *Transaction Ref / UTR:* ${transactionRef || "—"}\n` +
+      `• *Date:* ${new Date().toLocaleDateString("en-IN")}\n\n` +
+      `Kindly verify my payment and issue the official confirmation. Thank you.`,
     );
     window.open(`https://wa.me/${whatsappNum}?text=${text}`, "_blank");
   };
@@ -143,27 +143,27 @@ function PaymentPage() {
                   This link is NOT VALID FOR SCHEME PAYMENTS
                 </p>
               </div>
-              <div className="mt-5 flex flex-wrap items-center gap-4 font-sans text-xs text-gold">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-xs text-gold">
                 <span className="flex items-center gap-1.5">
                   <Lock className="h-3.5 w-3.5" /> 256-Bit SSL Encrypted
                 </span>
-                <span>•</span>
+                <span className="hidden sm:inline">•</span>
                 <span className="flex items-center gap-1.5">
                   <Building2 className="h-3.5 w-3.5" /> Net Banking
                 </span>
-                <span>•</span>
+                <span className="hidden sm:inline">•</span>
                 <span className="flex items-center gap-1.5">
                   <Check className="h-3.5 w-3.5" /> Direct Merchant Clearance
                 </span>
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="w-full sm:w-auto shrink-0">
               <a
                 href={payment.onlinePortalUrl || "https://form.qfixonline.com/laithamart"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full border-2 border-gold bg-gold px-8 py-4 font-sans text-xs font-bold tracking-[0.2em] text-maroon-ink uppercase shadow-xl transition-all duration-300 hover:bg-transparent hover:text-gold hover:shadow-gold/20"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full border-2 border-gold bg-gold px-6 sm:px-8 py-3.5 sm:py-4 font-sans text-xs font-bold tracking-[0.18em] sm:tracking-[0.2em] text-maroon-ink uppercase shadow-xl transition-all duration-300 hover:bg-transparent hover:text-gold hover:shadow-gold/20"
               >
                 <span>Proceed to Qfix Portal</span>
                 <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -173,10 +173,10 @@ function PaymentPage() {
         </div>
 
         {/* Two-Column Payment Layout */}
-        <div id="upi-qr-section" className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div id="upi-qr-section" className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: QR Code & UPI (5 Cols) */}
           <div className="lg:col-span-5">
-            <div className="sticky top-28 rounded-3xl border border-gold/30 bg-white p-8 shadow-xl">
+            <div className="lg:sticky lg:top-28 rounded-3xl border border-gold/30 bg-white p-5 sm:p-8 shadow-xl">
               <div className="text-center">
                 <span className="font-sans text-xs font-semibold tracking-wide text-gold-deep">
                   For Scheme Payments, Order Advances or for Purchases
@@ -205,12 +205,12 @@ function PaymentPage() {
                   Official UPI ID
                 </span>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-maroon">
+                  <span className="min-w-0 break-all font-mono text-sm font-semibold text-maroon">
                     {payment.upiId}
                   </span>
                   <button
                     onClick={() => copyToClipboard(payment.upiId, "upi")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-white px-3 py-1 font-sans text-[11px] font-medium text-maroon-ink transition-colors hover:bg-gold hover:text-maroon-ink"
+                    className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-gold/50 bg-white px-3 py-1 font-sans text-[11px] font-medium text-maroon-ink transition-colors hover:bg-gold hover:text-maroon-ink"
                   >
                     {copiedField === "upi" ? (
                       <>
@@ -258,7 +258,7 @@ function PaymentPage() {
                   href="https://wa.me/918884144441?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20have%20completed%20a%20UPI%20transfer.%20Sharing%20my%20payment%20details%20and%20receipt%20here."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-2.5 font-sans text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow"
+                  className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-4 py-2.5 font-sans text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-white" />
                   <span>Share Receipt on WhatsApp (8884144441)</span>
@@ -276,12 +276,12 @@ function PaymentPage() {
           {/* Right Column: Bank NEFT/RTGS & Verification (7 Cols) */}
           <div className="space-y-8 lg:col-span-7">
             {/* Bank Details Card */}
-            <div className="rounded-3xl border border-gold/30 bg-white p-8 shadow-sm">
-              <div className="flex items-center justify-between border-b border-gold/20 pb-4">
-                <div className="flex items-center gap-3">
-                  <Building2 className="h-6 w-6 text-gold-deep" />
-                  <div>
-                    <h3 className="font-serif text-2xl font-light text-maroon">
+            <div className="rounded-3xl border border-gold/30 bg-white p-5 sm:p-8 shadow-sm">
+              <div className="flex items-center justify-between gap-3 border-b border-gold/20 pb-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Building2 className="h-6 w-6 shrink-0 text-gold-deep" />
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-xl sm:text-2xl font-light text-maroon">
                       Bank Transfer (NEFT / RTGS / IMPS)
                     </h3>
                     <p className="font-sans text-xs text-maroon-ink/70">
@@ -289,25 +289,25 @@ function PaymentPage() {
                     </p>
                   </div>
                 </div>
-                <span className="hidden sm:inline-block rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-semibold text-maroon uppercase">
+                <span className="hidden sm:inline-block shrink-0 rounded-full bg-sandstone px-3 py-1 font-sans text-[10px] font-semibold text-maroon uppercase">
                   Direct Bank Remittance
                 </span>
               </div>
 
               <div className="mt-6 divide-y divide-gold/15">
                 {/* Account Name */}
-                <div className="flex items-center justify-between py-3.5">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-3.5">
+                  <div className="min-w-0">
                     <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
                       Account Name
                     </span>
-                    <p className="font-serif text-base font-semibold text-maroon-ink">
+                    <p className="font-serif text-base font-semibold text-maroon-ink break-words">
                       {payment.accountName}
                     </p>
                   </div>
                   <button
                     onClick={() => copyToClipboard(payment.accountName, "name")}
-                    className="rounded p-2 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
+                    className="shrink-0 rounded-lg p-2.5 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
                     title="Copy Account Name"
                   >
                     {copiedField === "name" ? (
@@ -319,12 +319,12 @@ function PaymentPage() {
                 </div>
 
                 {/* Bank Name & Branch */}
-                <div className="flex items-center justify-between py-3.5">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-3.5">
+                  <div className="min-w-0">
                     <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
-                      Bank & Branch
+                      Bank &amp; Branch
                     </span>
-                    <p className="font-serif text-base font-semibold text-maroon-ink">
+                    <p className="font-serif text-base font-semibold text-maroon-ink break-words">
                       {payment.bankName} — {payment.branch}
                     </p>
                   </div>
@@ -332,7 +332,7 @@ function PaymentPage() {
                     onClick={() =>
                       copyToClipboard(`${payment.bankName}, ${payment.branch}`, "bank")
                     }
-                    className="rounded p-2 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
+                    className="shrink-0 rounded-lg p-2.5 text-maroon-ink/60 hover:bg-sandstone hover:text-maroon"
                     title="Copy Bank"
                   >
                     {copiedField === "bank" ? (
@@ -344,18 +344,18 @@ function PaymentPage() {
                 </div>
 
                 {/* Account Number */}
-                <div className="flex items-center justify-between py-3.5">
-                  <div>
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 py-3.5">
+                  <div className="min-w-0">
                     <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
                       Account Number
                     </span>
-                    <p className="font-mono text-lg font-bold text-maroon">
+                    <p className="font-mono text-base sm:text-lg font-bold text-maroon break-all">
                       {payment.accountNumber}
                     </p>
                   </div>
                   <button
                     onClick={() => copyToClipboard(payment.accountNumber, "acc")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
+                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
                   >
                     {copiedField === "acc" ? (
                       <>
@@ -372,16 +372,16 @@ function PaymentPage() {
                 </div>
 
                 {/* IFSC Code */}
-                <div className="flex items-center justify-between py-3.5">
-                  <div>
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 py-3.5">
+                  <div className="min-w-0">
                     <span className="font-sans text-[11px] text-maroon-ink/60 uppercase">
                       IFSC Code
                     </span>
-                    <p className="font-mono text-lg font-bold text-maroon">{payment.ifscCode}</p>
+                    <p className="font-mono text-base sm:text-lg font-bold text-maroon">{payment.ifscCode}</p>
                   </div>
                   <button
                     onClick={() => copyToClipboard(payment.ifscCode, "ifsc")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
+                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border border-gold/50 bg-sandstone/60 px-3 py-1.5 font-sans text-xs font-semibold text-maroon hover:bg-gold"
                   >
                     {copiedField === "ifsc" ? (
                       <>
@@ -428,7 +428,7 @@ function PaymentPage() {
                   href="https://wa.me/918884144441?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20have%20completed%20a%20Bank%20Transfer.%20Sharing%20my%20transaction%20receipt%20and%20payment%20details%20here."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-2.5 font-sans text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow"
+                  className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-4 py-2.5 font-sans text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-white" />
                   <span>Share Transfer Receipt on WhatsApp (8884144441)</span>

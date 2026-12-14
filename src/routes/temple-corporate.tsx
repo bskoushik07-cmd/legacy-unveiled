@@ -280,34 +280,34 @@ function TempleCorporatePage() {
         {/* =========================================================================
             REGAL TRUST RIBBON
             ========================================================================= */}
-        <section className="mb-20 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-8 text-ivory shadow-2xl sm:p-12">
-          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">70+</span>
+        <section className="mb-16 sm:mb-20 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-6 text-ivory shadow-2xl sm:p-12">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 text-center md:grid-cols-4 md:gap-8">
+            <div className="border-r border-b border-gold/20 pb-4 pr-3 md:border-b-0 md:pb-0 md:pr-8">
+              <span className="font-display text-3xl sm:text-5xl font-normal text-gold whitespace-nowrap">70+</span>
               <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
                 Years of Trust
               </p>
               <span className="font-sans text-[11px] text-ivory/70">Since 1956</span>
             </div>
 
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">BIS</span>
+            <div className="border-b border-gold/20 pb-4 pl-3 md:border-b-0 md:border-r md:pb-0 md:pl-0 md:pr-8">
+              <span className="font-display text-3xl sm:text-5xl font-normal text-gold whitespace-nowrap">BIS</span>
               <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
                 HUID Hallmarked
               </p>
               <span className="font-sans text-[11px] text-ivory/70">100% Certified Gold &amp; Silver</span>
             </div>
 
-            <div className="border-r border-gold/20 pr-4 last:border-0 sm:pr-8">
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">4.9 ★</span>
+            <div className="border-r border-gold/20 pt-1 pr-3 md:pt-0 md:pr-8">
+              <span className="font-display text-3xl sm:text-5xl font-normal text-gold whitespace-nowrap">4.9 ★</span>
               <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
                 Google Verified
               </p>
               <span className="font-sans text-[11px] text-ivory/70">From 2,850+ Loyal Patrons</span>
             </div>
 
-            <div>
-              <span className="font-display text-4xl font-normal text-gold sm:text-5xl">LIVE</span>
+            <div className="pt-1 pl-3 md:pt-0 md:pl-0">
+              <span className="font-display text-3xl sm:text-5xl font-normal text-gold whitespace-nowrap">LIVE</span>
               <p className="mt-2 font-sans text-xs font-medium tracking-wider text-ivory uppercase sm:text-sm">
                 Transparent Weighing
               </p>
@@ -498,7 +498,7 @@ function TempleCorporatePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-5">
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
             <div className="flex flex-col rounded-3xl border border-gold/30 bg-white p-6 shadow-sm">
               <span className="font-display text-4xl font-normal text-gold-deep">01</span>
               <h4 className="mt-3 font-serif text-lg font-semibold text-maroon">
@@ -563,7 +563,7 @@ function TempleCorporatePage() {
           id="enquiry-section"
           className="scroll-mt-28 overflow-hidden rounded-3xl border-2 border-gold/50 bg-[#FAF7F0] p-6 shadow-xl transition-all sm:p-10 lg:p-12"
         >
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Direct Consultation Info (5 Cols) */}
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
@@ -588,7 +588,7 @@ function TempleCorporatePage() {
                     href="https://wa.me/918884448400?text=Hello%20Lalitha%20Jewellery%20Mart%2C%20I%20would%20like%20to%20discuss%20a%20Temple%20/%20Corporate%20commission."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] py-3 font-sans text-xs font-bold tracking-wider text-white uppercase shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow-md"
+                    className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-4 py-3 font-sans text-xs font-bold tracking-wider text-white uppercase shadow-sm transition-all hover:bg-[#1EBE5D] hover:shadow-md"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-white" />
                     <span>Chat on WhatsApp · 88844 48400</span>
@@ -617,25 +617,25 @@ function TempleCorporatePage() {
             </div>
 
             {/* Right Column: Interactive Form (7 Cols) */}
-            <div className="rounded-2xl border border-gold/30 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+            <div className="rounded-2xl border border-gold/30 bg-white p-5 shadow-sm sm:p-8 lg:col-span-7">
               <form onSubmit={handleEnquirySubmit} className="space-y-5">
                 {/* Segment Switcher Toggle */}
                 <div>
                   <label className="block font-sans text-xs font-semibold text-maroon-ink uppercase tracking-wider">
                     I am enquiring for:
                   </label>
-                  <div className="mt-2 grid grid-cols-2 gap-3">
+                  <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                     <button
                       type="button"
                       onClick={() => setEnquiryType("corporate")}
                       className={cn(
-                        "flex items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
+                        "flex min-h-[44px] items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
                         enquiryType === "corporate"
                           ? "border-maroon bg-maroon text-ivory shadow-sm"
                           : "border-gold/40 bg-sandstone/30 text-maroon hover:bg-sandstone",
                       )}
                     >
-                      <Building2 className="h-3.5 w-3.5" />
+                      <Building2 className="h-4 w-4 shrink-0" />
                       <span>A Company / Institution</span>
                     </button>
 
@@ -643,13 +643,13 @@ function TempleCorporatePage() {
                       type="button"
                       onClick={() => setEnquiryType("temple")}
                       className={cn(
-                        "flex items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
+                        "flex min-h-[44px] items-center justify-center gap-2 rounded-xl border p-3 font-sans text-xs font-semibold transition-all",
                         enquiryType === "temple"
                           ? "border-maroon bg-maroon text-ivory shadow-sm"
                           : "border-gold/40 bg-sandstone/30 text-maroon hover:bg-sandstone",
                       )}
                     >
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <Sparkles className="h-4 w-4 shrink-0" />
                       <span>A Temple / Matha / Trust</span>
                     </button>
                   </div>

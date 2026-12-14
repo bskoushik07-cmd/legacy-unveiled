@@ -1,39 +1,38 @@
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { MapPin, Mail, Clock, Phone, Globe } from "lucide-react";
+import { MapPin, Mail, Clock, Phone, Globe, Instagram } from "lucide-react";
 
 export function Footer() {
   return (
     <footer
       id="contact-footer"
-      className="relative border-t border-gold/20 bg-ivory pt-16 pb-12 text-maroon-ink grain"
+      className="relative border-t border-gold/20 bg-ivory pt-14 pb-24 md:pt-16 md:pb-12 text-maroon-ink grain"
     >
-      <div className="mx-auto max-w-[1500px] px-8 md:px-16">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 md:px-16">
 
         {/* Footer Main 4 Columns */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Identity (3.5 cols) */}
           <div className="lg:col-span-4">
-            <Link to="/" className="flex items-center gap-4">
-              <LogoMark tone="dark" className="h-16 w-16" />
-              <div className="flex items-center gap-3">
+            <Link to="/" className="flex min-w-0 items-center gap-3 sm:gap-4">
+              <LogoMark tone="dark" className="h-12 w-12 sm:h-16 sm:w-16 shrink-0" />
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <div>
-                  <p className="font-display text-2xl tracking-[0.3em] text-maroon uppercase">
+                  <p className="font-display text-xl sm:text-2xl tracking-[0.22em] sm:tracking-[0.3em] text-maroon uppercase">
                     Lalitha
                   </p>
-                  <p className="mt-0.5 font-display text-xs tracking-[0.28em] text-maroon uppercase">
+                  <p className="mt-0.5 font-display text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.28em] text-maroon uppercase">
                     Jewellery Mart
                   </p>
                 </div>
-                <span className="border-l border-gold/40 pl-3 font-display text-[9px] tracking-[0.32em] text-gold-deep uppercase whitespace-nowrap">
+                <span className="border-l border-gold/40 pl-2.5 sm:pl-3 font-display text-[8px] sm:text-[9px] font-bold tracking-[0.22em] sm:tracking-[0.32em] text-gold-deep uppercase whitespace-nowrap">
                   Since 1956
                 </span>
               </div>
             </Link>
             <p className="mt-4 max-w-sm font-sans text-xs font-light leading-relaxed text-maroon-ink/80">
-              Four generations of master goldsmiths crafting bridal Kundan polki, Nakashi temple
-              sculptures, solitaires, and sterling silver articles since 1956.
+              Four generations of craftsmanship and trust. A legacy serving families Since 1956
             </p>
           </div>
 
@@ -42,7 +41,7 @@ export function Footer() {
             <p className="font-sans text-[10px] font-semibold tracking-[0.35em] text-gold-deep uppercase">
               Explore Pages
             </p>
-            <div className="mt-4 flex flex-col gap-2.5">
+            <div className="mt-4 flex flex-col gap-1">
               {[
                 { label: "Home", to: "/" },
                 { label: "Collections", to: "/collections" },
@@ -53,7 +52,7 @@ export function Footer() {
                 <Link
                   key={l.label}
                   to={l.to}
-                  className="nav-link w-fit font-sans text-xs font-medium tracking-wider text-maroon-ink/80 transition-colors hover:text-maroon"
+                  className="nav-link w-fit py-1.5 font-sans text-xs font-medium tracking-wider text-maroon-ink/80 transition-colors hover:text-maroon"
                 >
                   {l.label}
                 </Link>
@@ -114,7 +113,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-gold-deep" />
                 <a
                   href="mailto:ljmmysore@gmail.com"
-                  className="text-maroon hover:text-gold-deep transition-colors"
+                  className="break-all py-1 text-maroon hover:text-gold-deep transition-colors"
                 >
                   ljmmysore@gmail.com
                 </a>
@@ -126,9 +125,21 @@ export function Footer() {
                   href="https://www.lalithajewellerymart.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-maroon hover:text-gold-deep transition-colors"
+                  className="break-all py-1 text-maroon hover:text-gold-deep transition-colors"
                 >
                   www.lalithajewellerymart.com
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Instagram className="h-4 w-4 shrink-0 text-gold-deep" />
+                <a
+                  href="https://www.instagram.com/lalithajewellerymart/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all py-1 text-maroon hover:text-gold-deep transition-colors"
+                >
+                  Follow us on Instagram (@lalithajewellerymart)
                 </a>
               </div>
             </div>
@@ -165,9 +176,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="gold-hairline mt-16 h-px w-full" />
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="font-sans text-[10px] tracking-[0.3em] text-maroon-ink/60 uppercase">
+        <div className="gold-hairline mt-12 sm:mt-16 h-px w-full" />
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:gap-4 text-center md:flex-row md:text-left">
+          <p className="font-sans text-[10px] tracking-[0.2em] sm:tracking-[0.3em] text-maroon-ink/60 uppercase">
             © 1956–2026 Lalitha Jewellery Mart. All rights reserved.
           </p>
           <p className="font-serif text-sm italic text-maroon-ink/70">

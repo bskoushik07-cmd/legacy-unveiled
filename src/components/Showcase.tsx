@@ -106,20 +106,20 @@ export function Showcase() {
   };
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ivory py-28 md:py-40 grain">
-      <div className="mx-auto max-w-[1500px] px-8 md:px-16">
+    <section ref={ref} className="relative overflow-hidden bg-ivory py-16 sm:py-24 md:py-40 grain">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 md:px-16">
         <div className="text-center">
-          <span className="font-sans text-[10px] tracking-[0.5em] text-gold-deep uppercase">
+          <span className="font-sans text-[10px] tracking-[0.4em] sm:tracking-[0.5em] text-gold-deep uppercase">
             Selected Works
           </span>
-          <h2 className="showcase-title mt-6 overflow-hidden font-serif text-5xl font-light text-maroon-ink md:text-7xl">
+          <h2 className="showcase-title mt-4 sm:mt-6 overflow-hidden font-serif text-4xl sm:text-5xl font-light text-maroon-ink md:text-7xl">
             <span className="inline-block">THE&nbsp;</span>
             <span className="inline-block">ATELIER&nbsp;</span>
             <span className="inline-block italic text-gold-brush">EDIT</span>
           </h2>
         </div>
 
-        <div className="mt-20 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-24">
+        <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-12 sm:gap-16 md:grid-cols-2 md:gap-24">
           {PIECES.map((p, i) => {
             const imgSrc = getSectionImage(p.id, settings.sectionImages);
             const hasImg = showImages && !!imgSrc;
@@ -127,8 +127,9 @@ export function Showcase() {
             return (
               <article key={p.id} className={`piece ${i === 1 && hasImg ? "md:mt-32" : ""}`}>
                 {hasImg && imgSrc ? (
-                  <div
-                    className="spotlight relative overflow-hidden bg-sandstone"
+                  <Link
+                    to={p.route}
+                    className="spotlight block relative overflow-hidden bg-sandstone"
                     data-cursor="view"
                     onMouseMove={onSpot}
                     onMouseLeave={offSpot}
@@ -142,44 +143,44 @@ export function Showcase() {
                       className="piece-img aspect-[4/5] w-full object-cover"
                     />
                     <span
-                      className="piece-frame pointer-events-none absolute inset-5 border border-gold/50"
+                      className="piece-frame pointer-events-none absolute inset-4 sm:inset-5 border border-gold/50"
                       aria-hidden
                     />
-                  </div>
+                  </Link>
                 ) : (
-                  <div className="rounded-2xl border border-gold/40 bg-sandstone/60 p-8">
+                  <Link to={p.route} className="block rounded-2xl border border-gold/40 bg-sandstone/60 p-6 sm:p-8">
                     <div className="flex items-center justify-between">
                       <span className="font-sans text-[10px] tracking-[0.3em] text-gold-deep uppercase">
                         {p.no}
                       </span>
                       <Gem className="h-5 w-5 text-gold-deep" />
                     </div>
-                    <h3 className="mt-4 font-serif text-3xl text-maroon-ink">{p.name}</h3>
+                    <h3 className="mt-4 font-serif text-2xl sm:text-3xl text-maroon-ink">{p.name}</h3>
                     <p className="mt-2 font-sans text-xs tracking-wider text-maroon-ink/70 uppercase">
                       {p.spec}
                     </p>
-                  </div>
+                  </Link>
                 )}
 
-                <div className="mt-6 flex items-end justify-between">
-                  <div>
-                    <span className="piece-reveal block font-sans text-[10px] tracking-[0.4em] text-gold-deep uppercase">
+                <div className="mt-5 sm:mt-6 flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <span className="piece-reveal block font-sans text-[10px] tracking-[0.3em] sm:tracking-[0.4em] text-gold-deep uppercase">
                       {p.no}
                     </span>
-                    <h3 className="piece-reveal mt-2 font-serif text-3xl font-light text-maroon-ink">
+                    <h3 className="piece-reveal mt-1.5 sm:mt-2 font-serif text-2xl sm:text-3xl font-light text-maroon-ink">
                       {p.name}
                     </h3>
-                    <p className="piece-reveal mt-1 font-sans text-xs font-light tracking-[0.2em] text-maroon-ink/60 uppercase">
+                    <p className="piece-reveal mt-1 font-sans text-xs font-light tracking-[0.15em] sm:tracking-[0.2em] text-maroon-ink/60 uppercase">
                       {p.spec}
                     </p>
                   </div>
                   <Link
                     to={p.route}
                     data-cursor="cta"
-                    className="piece-reveal group relative hidden h-16 w-16 items-center justify-center rounded-full border border-gold/60 transition-colors duration-500 hover:bg-gold md:flex"
+                    className="piece-reveal group relative flex h-11 px-4 md:h-16 md:w-16 md:px-0 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors duration-500 hover:bg-gold active:bg-gold/20"
                     aria-label={`View ${p.name}`}
                   >
-                    <span className="font-sans text-[9px] tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:text-maroon-ink">
+                    <span className="font-sans text-[10px] md:text-[9px] font-semibold tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:text-maroon-ink">
                       VIEW
                     </span>
                   </Link>
