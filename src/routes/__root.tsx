@@ -4,14 +4,16 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StoreSettingsProvider } from "../context/StoreSettingsContext";
+import { EnquiryPopupModal } from "../components/EnquiryPopupModal";
 
 function NotFoundComponent() {
   return (
@@ -132,12 +134,42 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [showEnquiryPopup, setShowEnquiryPopup] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    if (pathname.startsWith("/admin")) return;
+
+    try {
+      if (sessionStorage.getItem("ljm_enquiry_popup_seen")) return;
+    } catch {
+      // Ignore storage errors
+    }
+
+    const onScroll = () => {
+      const threshold = Math.min(1800, window.innerHeight * 2);
+      if (window.scrollY >= threshold) {
+        try {
+          if (sessionStorage.getItem("ljm_enquiry_popup_seen")) return;
+          sessionStorage.setItem("ljm_enquiry_popup_seen", "1");
+        } catch {
+          // Ignore storage errors
+        }
+        setShowEnquiryPopup(true);
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       <StoreSettingsProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        {showEnquiryPopup && <EnquiryPopupModal onClose={() => setShowEnquiryPopup(false)} />}
       </StoreSettingsProvider>
     </QueryClientProvider>
   );

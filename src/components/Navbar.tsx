@@ -115,32 +115,33 @@ export function Navbar() {
             {/* Subtle Divider */}
             <span className="hidden md:block h-7 w-px bg-gold/25 shrink-0" />
 
-            {/* Aesthetic Minimalist Gold & Silver Price Display */}
+            {/* Highlighted Live Gold & Silver Rate Pill */}
             <button
               type="button"
               onClick={() => setRatesModalOpen(true)}
               aria-label="View full daily gold and silver bullion rate card"
-              className="hidden md:flex items-center gap-3 xl:gap-4 text-xs tracking-wider select-none shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
+              className="hidden md:flex items-center gap-3 xl:gap-3.5 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-1.5 text-xs tracking-wider shadow-[0_0_18px_rgba(212,175,55,0.18)] select-none shrink-0 cursor-pointer hover:bg-gold/25 hover:border-gold transition-all"
             >
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
+                <span className="h-1.5 w-1.5 self-center rounded-full bg-gold animate-pulse shrink-0" />
+                <span className="text-[10px] font-extrabold tracking-[0.18em] text-gold uppercase">
                   Gold 22K
                 </span>
-                <span className="font-serif text-sm font-bold text-ivory drop-shadow-sm">
+                <span className="font-sans text-sm xl:text-[15px] font-extrabold tracking-wide text-white drop-shadow-sm">
                   {fmtRate(gold22kRate)}
-                  <span className="font-sans text-[9.5px] font-semibold text-ivory/75 ml-0.5">/g</span>
+                  <span className="font-sans text-[10px] font-bold text-gold/90 ml-0.5">/g</span>
                 </span>
               </div>
 
-              <span className="h-3 w-px bg-gold/20" />
+              <span className="h-3.5 w-px bg-gold/40" />
 
               <div className="flex items-baseline gap-1.5 font-sans">
-                <span className="text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
+                <span className="text-[10px] font-extrabold tracking-[0.18em] text-gold uppercase">
                   Silver
                 </span>
-                <span className="font-serif text-sm font-bold text-ivory drop-shadow-sm">
+                <span className="font-sans text-sm xl:text-[15px] font-extrabold tracking-wide text-white drop-shadow-sm">
                   {fmtRate(silverRate)}
-                  <span className="font-sans text-[9.5px] font-semibold text-ivory/75 ml-0.5">/g</span>
+                  <span className="font-sans text-[10px] font-bold text-gold/90 ml-0.5">/g</span>
                 </span>
               </div>
             </button>
@@ -227,31 +228,31 @@ export function Navbar() {
           type="button"
           onClick={() => setRatesModalOpen(true)}
           aria-label="Today's Live Gold and Silver Rates — Tap for full rate card"
-          className="flex md:hidden w-full items-center justify-between border-t border-gold/15 bg-maroon-ink/40 px-3.5 py-1.5 text-left active:bg-white/5 transition-colors cursor-pointer"
+          className="flex md:hidden w-full items-center justify-between border-t border-gold/30 bg-maroon-ink/75 px-3.5 py-2 text-left active:bg-white/5 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
             <span className="inline-flex items-center gap-1.5 shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-              <span className="font-sans text-[9px] font-bold tracking-[0.18em] text-gold uppercase">
+              <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
                 22K Gold
               </span>
-              <span className="font-serif text-xs font-bold text-ivory">
+              <span className="font-sans text-xs font-extrabold text-white">
                 {fmtRate(gold22kRate)}
-                <span className="font-sans text-[8.5px] font-semibold text-ivory/75">/g</span>
+                <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
               </span>
             </span>
-            <span className="h-2.5 w-px bg-gold/25 shrink-0" />
+            <span className="h-3 w-px bg-gold/35 shrink-0" />
             <span className="inline-flex items-center gap-1.5 shrink-0">
-              <span className="font-sans text-[9px] font-bold tracking-[0.18em] text-gold uppercase">
+              <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
                 Silver
               </span>
-              <span className="font-serif text-xs font-bold text-ivory">
+              <span className="font-sans text-xs font-extrabold text-white">
                 {fmtRate(silverRate)}
-                <span className="font-sans text-[8.5px] font-semibold text-ivory/75">/g</span>
+                <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
               </span>
             </span>
           </div>
-          <span className="font-sans text-[9px] font-medium tracking-[0.16em] text-gold/90 uppercase shrink-0">
+          <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase shrink-0">
             Rates ›
           </span>
         </button>
