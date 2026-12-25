@@ -67,34 +67,27 @@ export function Finale() {
         );
     });
 
-    // Smooth unpinned entrance on mobile screens
+    // Smooth single fade-in entrance on mobile (no competing clubbed words or stuck opacity-0)
     mm.add("(max-width: 767px)", () => {
       gsap.set(".finale-1956", { opacity: 0.08, scale: 1 });
       gsap.set(".finale-today", { opacity: 0 });
-      gsap
-        .timeline({
-          scrollTrigger: { trigger: ref.current, start: "top 75%" },
-        })
-        .fromTo(
-          ".finale-logo",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
-        )
-        .add(() => {
-          ref.current?.querySelector(".logo-draw")?.classList.add("animate");
-        }, 0.1)
-        .fromTo(
-          ".finale-word",
-          { yPercent: 60, opacity: 0 },
-          { yPercent: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: "power2.out" },
-          0.2,
-        )
-        .fromTo(
-          ".finale-cta",
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
-          0.4,
-        );
+      gsap.fromTo(
+        ".finale-logo",
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 90%",
+            once: true,
+            onEnter: () => ref.current?.querySelector(".logo-draw")?.classList.add("animate"),
+          },
+        },
+      );
+      gsap.set(".finale-cta", { opacity: 1 });
     });
 
     return () => mm.revert();
@@ -103,16 +96,16 @@ export function Finale() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[78svh] md:h-[100svh] items-center justify-center overflow-hidden bg-maroon-ink py-16 md:py-0 grain"
+      className="relative flex min-h-[72svh] md:h-[100svh] items-center justify-center overflow-hidden bg-maroon-ink py-16 md:py-0 grain"
     >
-      <span className="finale-1956 absolute font-display text-[32vw] leading-none text-gold-brush opacity-0 select-none md:text-[24vw]">
+      <span className="finale-1956 absolute font-display text-[32vw] leading-none text-gold-brush opacity-[0.08] md:opacity-0 select-none md:text-[24vw]">
         1956
       </span>
-      <span className="finale-today absolute font-display text-[28vw] leading-none text-gold-brush opacity-0 select-none md:text-[20vw]">
+      <span className="finale-today hidden md:block absolute font-display text-[28vw] leading-none text-gold-brush opacity-0 select-none md:text-[20vw]">
         TODAY
       </span>
 
-      <div className="finale-logo relative z-10 flex flex-col items-center px-5 sm:px-6 text-center opacity-0">
+      <div className="finale-logo relative z-10 flex flex-col items-center px-5 sm:px-6 text-center md:opacity-0">
         <Logo tone="light" className="h-28 w-28 sm:h-36 sm:w-36 md:h-48 md:w-48" showLegacy={false} />
 
         <p className="mt-4 font-sans text-[11px] sm:text-xs font-medium tracking-[0.22em] sm:tracking-[0.4em] text-gold uppercase">
@@ -130,7 +123,7 @@ export function Finale() {
           digital catalogue.
         </p>
 
-        <div className="finale-cta mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 opacity-0">
+        <div className="finale-cta mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 md:opacity-0">
           <Link to="/collections">
             <GoldButton tone="dark">Explore Collections</GoldButton>
           </Link>

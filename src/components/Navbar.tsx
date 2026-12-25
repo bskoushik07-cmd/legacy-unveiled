@@ -6,7 +6,6 @@ import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SearchModal } from "./SearchModal";
-import { RateCardModal } from "./LiveRatesTicker";
 import { startScroll, stopScroll } from "@/lib/smooth-scroll";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
 
@@ -23,7 +22,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [ratesModalOpen, setRatesModalOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const wasOpenRef = useRef(false);
 
@@ -115,12 +113,10 @@ export function Navbar() {
             {/* Subtle Divider */}
             <span className="hidden md:block h-7 w-px bg-gold/25 shrink-0" />
 
-            {/* Highlighted Live Gold & Silver Rate Pill */}
-            <button
-              type="button"
-              onClick={() => setRatesModalOpen(true)}
-              aria-label="View full daily gold and silver bullion rate card"
-              className="hidden md:flex items-center gap-3 xl:gap-3.5 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-1.5 text-xs tracking-wider shadow-[0_0_18px_rgba(212,175,55,0.18)] select-none shrink-0 cursor-pointer hover:bg-gold/25 hover:border-gold transition-all"
+            {/* Highlighted Live Gold & Silver Rate Pill (Matches mobile — 22K Gold & Silver only) */}
+            <div
+              aria-label="Today's live 22K Gold and Silver rates"
+              className="hidden md:flex items-center gap-3 xl:gap-3.5 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-1.5 text-xs tracking-wider shadow-[0_0_18px_rgba(212,175,55,0.18)] select-none shrink-0"
             >
               <div className="flex items-baseline gap-1.5 font-sans">
                 <span className="h-1.5 w-1.5 self-center rounded-full bg-gold animate-pulse shrink-0" />
@@ -144,7 +140,7 @@ export function Navbar() {
                   <span className="font-sans text-[10px] font-bold text-gold/90 ml-0.5">/g</span>
                 </span>
               </div>
-            </button>
+            </div>
           </div>
 
           {/* Right Group: Nav Buttons + Search & Admin Icons */}
@@ -223,39 +219,32 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Slim Mobile Live Bullion Rate Strip */}
-        <button
-          type="button"
-          onClick={() => setRatesModalOpen(true)}
-          aria-label="Today's Live Gold and Silver Rates — Tap for full rate card"
-          className="flex md:hidden w-full items-center justify-between border-t border-gold/30 bg-maroon-ink/75 px-3.5 py-2 text-left active:bg-white/5 transition-colors cursor-pointer"
+        {/* Slim Mobile Live Bullion Rate Strip (22K Gold & Silver only, no popup) */}
+        <div
+          aria-label="Today's live 22K Gold and Silver rates"
+          className="flex md:hidden w-full items-center justify-center gap-3.5 border-t border-gold/30 bg-maroon-ink/75 px-3.5 py-2 select-none"
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex items-center gap-1.5 shrink-0">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-              <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
-                22K Gold
-              </span>
-              <span className="font-sans text-xs font-extrabold text-white">
-                {fmtRate(gold22kRate)}
-                <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
-              </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
+            <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
+              22K Gold
             </span>
-            <span className="h-3 w-px bg-gold/35 shrink-0" />
-            <span className="inline-flex items-center gap-1.5 shrink-0">
-              <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
-                Silver
-              </span>
-              <span className="font-sans text-xs font-extrabold text-white">
-                {fmtRate(silverRate)}
-                <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
-              </span>
+            <span className="font-sans text-xs font-extrabold text-white">
+              {fmtRate(gold22kRate)}
+              <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
             </span>
-          </div>
-          <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase shrink-0">
-            Rates ›
           </span>
-        </button>
+          <span className="h-3 w-px bg-gold/35 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 shrink-0">
+            <span className="font-sans text-[9.5px] font-extrabold tracking-[0.16em] text-gold uppercase">
+              Silver
+            </span>
+            <span className="font-sans text-xs font-extrabold text-white">
+              {fmtRate(silverRate)}
+              <span className="font-sans text-[9px] font-bold text-gold/90">/g</span>
+            </span>
+          </span>
+        </div>
       </header>
 
       {/* Mobile full-screen menu */}
@@ -332,7 +321,6 @@ export function Navbar() {
       </div>
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-      {ratesModalOpen && <RateCardModal onClose={() => setRatesModalOpen(false)} />}
     </>
   );
 }

@@ -19,8 +19,10 @@ export function Bridal() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      /* ivory -> maroon wash */
+    const mm = gsap.matchMedia();
+
+    // Desktop: ivory -> maroon wash + parallax image drift + word reveal
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         ".bridal-wash",
         { opacity: 0 },
@@ -31,7 +33,6 @@ export function Bridal() {
         },
       );
 
-      /* image drifts + expands if shown */
       if (showImages) {
         gsap.fromTo(
           ".bridal-img",
@@ -50,7 +51,6 @@ export function Bridal() {
         );
       }
 
-      /* typography word reveal */
       gsap.fromTo(
         ".bridal-word",
         { yPercent: 120, opacity: 0 },
@@ -63,8 +63,25 @@ export function Bridal() {
           scrollTrigger: { trigger: ref.current, start: "top 55%" },
         },
       );
-    }, ref);
-    return () => ctx.revert();
+    });
+
+    // Mobile: solid maroon background + single gentle fade (no wash/drift collision)
+    mm.add("(max-width: 767px)", () => {
+      gsap.set(".bridal-wash", { opacity: 1 });
+      gsap.fromTo(
+        ".bridal-content",
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+        },
+      );
+    });
+
+    return () => mm.revert();
   }, [showImages]);
 
   return (
@@ -90,7 +107,7 @@ export function Bridal() {
       </div>
 
       <div
-        className={`relative z-20 grid min-h-[82svh] md:min-h-[100svh] items-center gap-8 sm:gap-10 px-5 sm:px-8 py-16 sm:py-24 ${
+        className={`bridal-content relative z-20 grid min-h-[82svh] md:min-h-[100svh] items-center gap-8 sm:gap-10 px-5 sm:px-8 py-16 sm:py-24 ${
           showImages
             ? "grid-cols-1 md:grid-cols-2 md:px-16 lg:px-24"
             : "max-w-4xl mx-auto text-center"
@@ -147,7 +164,7 @@ export function Bridal() {
                 loading="lazy"
                 width={1280}
                 height={1600}
-                className="bridal-img aspect-[4/5] w-full object-cover"
+                className="bridal-img aspect-[4/5] w-full object-cover object-top"
               />
               <span className="absolute inset-3 sm:inset-4 border border-gold/40" aria-hidden />
             </div>

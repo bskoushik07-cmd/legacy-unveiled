@@ -610,7 +610,7 @@ function TempleCorporatePage() {
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Clock className="h-4 w-4 shrink-0 text-gold-deep" />
-                    <span>Open 7 Days a Week · 10:30 AM to 8:30 PM</span>
+                    <span>Mon–Sat: 11:00 AM – 7:15 PM · Sun: 11:00 AM – 3:30 PM</span>
                   </div>
                 </div>
               </div>

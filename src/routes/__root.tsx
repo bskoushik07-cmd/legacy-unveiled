@@ -138,7 +138,7 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    if (pathname.startsWith("/admin")) return;
+    if (pathname.startsWith("/admin") || pathname.startsWith("/temple-corporate")) return;
 
     try {
       if (sessionStorage.getItem("ljm_enquiry_popup_seen")) return;
