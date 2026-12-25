@@ -92,52 +92,24 @@ export function Hero({ active }: { active: boolean }) {
     <section
       ref={ref}
       id="top"
-      className="relative flex min-h-[290px] aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:h-[100svh] w-full flex-col items-center justify-center md:justify-end overflow-hidden bg-[#0D0303] md:bg-maroon-deep py-8 md:py-0 text-ivory grain"
+      className="relative flex aspect-[1376/768] md:aspect-auto md:h-[100svh] w-full flex-col items-center justify-center md:justify-end overflow-hidden bg-[#0D0303] md:bg-maroon-deep text-ivory grain"
     >
-      {/* Hero image layer:
-          - Mobile (< md): glowing ambient fill + FULL un-cropped 16:9 Gandaberunda centered behind text
-          - Desktop (>= md): full-bleed circle-mask reveal */}
+      {/* Hero image layer — exact 1376x768 fit on mobile (zero crop, zero bars), full-bleed on desktop */}
       {showImages && heroImgSrc ? (
         <div className="hero-mask absolute inset-0 z-0">
-          {/* Mobile ambient velvet fill */}
-          <img
-            src={heroImgSrc}
-            alt=""
-            aria-hidden="true"
-            className="md:hidden absolute inset-0 h-full w-full scale-125 object-cover object-center opacity-50 blur-2xl"
-          />
-
-          {/* Mobile crisp FULL un-cropped Gandaberunda centered right behind the text */}
-          <div className="md:hidden absolute inset-0 flex items-center justify-center">
-            <img
-              src={heroImgSrc}
-              alt="Royal Mysore Gandaberunda emblem crafted in antique 22K gold, rubies and polki diamonds"
-              width={1376}
-              height={768}
-              className="w-full h-full object-contain object-center"
-              style={{
-                maskImage: "radial-gradient(ellipse 96% 90% at 50% 50%, black 66%, transparent 100%)",
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 96% 90% at 50% 50%, black 66%, transparent 100%)",
-              }}
-              fetchPriority="high"
-            />
-          </div>
-
-          {/* Desktop full-bleed background image */}
           <img
             src={heroImgSrc}
             alt="Royal Mysore Gandaberunda emblem crafted in antique 22K gold, rubies and polki diamonds"
             width={1376}
             height={768}
-            className="hero-img hidden md:block h-full w-full object-cover object-center"
+            className="hero-img h-full w-full object-cover object-center"
             fetchPriority="high"
           />
 
-          {/* Rich luxury cinematic overlay for crisp text readability right over the jewel */}
-          <div className="absolute inset-0 bg-black/35 md:bg-transparent md:bg-gradient-to-t md:from-black/85 md:via-maroon-deep/45 md:to-black/70" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-14 md:h-44 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 md:h-48 bg-gradient-to-t from-maroon-ink/90 via-black/35 to-transparent" />
+          {/* Rich luxury cinematic overlay for crisp text readability */}
+          <div className="absolute inset-0 bg-black/40 md:bg-transparent md:bg-gradient-to-t md:from-black/85 md:via-maroon-deep/45 md:to-black/70" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-12 md:h-44 bg-gradient-to-b from-black/65 via-black/15 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 md:h-48 bg-gradient-to-t from-maroon-ink/85 via-black/25 to-transparent" />
         </div>
       ) : (
         <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep via-maroon-ink to-maroon-deep">
@@ -156,13 +128,13 @@ export function Hero({ active }: { active: boolean }) {
 
       <div className="hero-dim hidden md:block absolute inset-0 bg-maroon-ink opacity-0" />
 
-      {/* Copy — centered directly on top of the full Gandaberunda on mobile, lower-third on desktop */}
-      <div className="hero-copy relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 md:px-12 pb-2 md:pb-[14vh]">
+      {/* Copy — neatly proportioned inside the exact 1376x768 banner on mobile */}
+      <div className="hero-copy relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 md:px-12 pb-5 md:pb-[14vh]">
         <div className="hero-copy-inner flex flex-col items-center">
-          <p className="hero-fade mb-2 sm:mb-3.5 font-sans text-[9.5px] sm:text-[11px] font-semibold tracking-[0.24em] sm:tracking-[0.5em] text-gold uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+          <p className="hero-fade mb-1.5 sm:mb-3.5 font-sans text-[8.5px] sm:text-[11px] font-semibold tracking-[0.22em] sm:tracking-[0.5em] text-gold uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
             ✦ The House of Legacy · Since 1956 ✦
           </p>
-          <h1 className="overflow-hidden font-serif text-[1.95rem] sm:text-5xl leading-[1.02] font-light text-ivory md:text-[7.5vw] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+          <h1 className="overflow-hidden font-serif text-[1.45rem] sm:text-5xl leading-[1.04] font-light text-ivory md:text-[7.5vw] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             <span className="block overflow-hidden">
               <span className="hero-word inline-block">CRAFTED</span>{" "}
               <span className="hero-word inline-block">THROUGH</span>
@@ -175,26 +147,28 @@ export function Hero({ active }: { active: boolean }) {
           </h1>
 
           {/* Gold hairline ornament matching Collections hero */}
-          <div className="hero-fade flex items-center justify-center gap-3 mt-2.5 sm:mt-4 md:hidden">
+          <div className="hero-fade hidden sm:flex items-center justify-center gap-3 mt-3 md:hidden">
             <div className="h-px w-10 bg-gradient-to-r from-transparent to-gold" />
             <span className="text-gold text-[10px] select-none">✦</span>
             <div className="h-px w-10 bg-gradient-to-l from-transparent to-gold" />
           </div>
 
-          <div className="hero-fade mt-3.5 sm:mt-5 md:mt-8 flex items-center justify-center">
+          <div className="hero-fade mt-3 sm:mt-5 md:mt-8 flex items-center justify-center">
             <Link to="/collections">
-              <GoldButton tone="dark">Explore Collections</GoldButton>
+              <GoldButton tone="dark" className="px-5 py-2 text-[9.5px] tracking-[0.2em] sm:px-8 sm:py-3.5 sm:text-[11px] sm:tracking-[0.3em]">
+                Explore Collections
+              </GoldButton>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Subtle Scroll Prompt — matches Collections PageHeader on mobile */}
-      <div className="hero-fade absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-75 pointer-events-none">
-        <span className="font-sans text-[9px] font-medium tracking-[0.3em] text-gold uppercase">
+      {/* Subtle Scroll Prompt */}
+      <div className="hero-fade absolute bottom-1.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-0.5 opacity-75 pointer-events-none">
+        <span className="font-sans text-[7.5px] sm:text-[9px] font-medium tracking-[0.3em] text-gold uppercase">
           Explore
         </span>
-        <ChevronDown className="h-3.5 w-3.5 text-gold animate-bounce" />
+        <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold animate-bounce" />
       </div>
     </section>
   );
